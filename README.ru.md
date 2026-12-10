@@ -2,6 +2,10 @@
 
 [English](README.md) | [Русский](README.ru.md)
 
+[![Release](https://img.shields.io/github/v/release/OlyoshaOlyosha/youtube-smart-subtitle-downloader)](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Tampermonkey](https://img.shields.io/badge/manager-Tampermonkey-green.svg)](https://www.tampermonkey.net/)
+
 Tampermonkey-юзерскрипт, который добавляет на YouTube панель субтитров и позволяет скачать любой доступный трек в **TXT** или **SRT** — включая субтитры от скрипта голосового перевода VOT, которые YouTube сам никогда не отдаёт.
 
 Работает на обычных видео и в Shorts.
@@ -17,12 +21,16 @@ Tampermonkey-юзерскрипт, который добавляет на YouTub
 
 ## Установка
 
+[![Установить](https://img.shields.io/badge/Install-Tampermonkey-green.svg)](https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/dist/youtube-smart-subtitle-downloader.user.js)
+
 1. Установите [Tampermonkey](https://www.tampermonkey.net/) (или другой менеджер юзерскриптов) в браузер.
 2. Откройте файл скрипта и подтвердите установку:
 
    https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/dist/youtube-smart-subtitle-downloader.user.js
 
 По этому же URL Tampermonkey проверяет обновления.
+
+> **Chrome, Edge, Brave (Tampermonkey 5.2+, MV3):** включите «Режим разработчика» на `chrome://extensions`, а на Chrome 138+ ещё и «Разрешить пользовательские скрипты» в сведениях расширения — иначе скрипт вообще не запустится.
 
 ## Использование
 

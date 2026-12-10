@@ -2,6 +2,10 @@
 
 [English](README.md) | [Русский](README.ru.md)
 
+[![Release](https://img.shields.io/github/v/release/OlyoshaOlyosha/youtube-smart-subtitle-downloader)](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Tampermonkey](https://img.shields.io/badge/manager-Tampermonkey-green.svg)](https://www.tampermonkey.net/)
+
 A Tampermonkey userscript that adds a subtitle panel to YouTube and lets you download any available caption track as **TXT** or **SRT** - including captions produced by the VOT voice-translation script, which YouTube itself never exposes.
 
 Works on regular videos and Shorts.
@@ -17,12 +21,16 @@ Works on regular videos and Shorts.
 
 ## Install
 
+[![Install](https://img.shields.io/badge/Install-Tampermonkey-green.svg)](https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/dist/youtube-smart-subtitle-downloader.user.js)
+
 1. Install [Tampermonkey](https://www.tampermonkey.net/) (or another userscript manager) in your browser.
 2. Open the script file and confirm the installation:
 
    https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/dist/youtube-smart-subtitle-downloader.user.js
 
 Tampermonkey checks the same URL for updates.
+
+> **Chrome, Edge, Brave (Tampermonkey 5.2+, MV3):** enable Developer mode on `chrome://extensions`, and on Chrome 138+ also turn on "Allow user scripts" in the extension details - otherwise the script cannot run at all.
 
 ## Usage
 
