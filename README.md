@@ -69,6 +69,14 @@ If the [VOT (voice-over-translation)](https://github.com/ilyhalight/voice-over-t
 - **Shorts.** They use the same caption endpoint as regular videos. If captions are visible in the Shorts player, the script can download them; if not, the issue is on YouTube's side.
 - **The panel is missing.** Reload the page; on Shorts open the video description first.
 
+## Contributing
+
+Issues and pull requests are welcome.
+
+- **Bug reports** - open an [issue](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/issues) with the browser and Tampermonkey version, the video or Short link, and the console log (`[Sub]` lines). Developer mode in the settings shows the same diagnostics on the page.
+- **Code** - edit `src/` only, `dist/` is generated. Run `npm install`, make the change, then `npm test` and `npm run lint`, and rebuild with `npm run build`.
+- **Pull requests** - keep them small and focused; code, comments and commit messages in English (Conventional Commits).
+
 ## Development
 
 ```bash
