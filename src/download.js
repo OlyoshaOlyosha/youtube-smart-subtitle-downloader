@@ -1,6 +1,6 @@
 import { config } from './settings.js';
 import { t } from './i18n.js';
-import { getTimedTextUrl, extractPot, getOriginalCreateObjectURL } from './intercept.js';
+import { getTimedTextUrl, getTimedTextRequest, getTimedTextVideoIds, extractPot, getOriginalCreateObjectURL } from './intercept.js';
 import { getCurrentVideoId } from './youtube.js';
 import { parseJSON3, parseXML, cleanToTXT, formatTimeSRT } from './parsers.js';
 import { showToast } from './toast.js';
@@ -8,6 +8,12 @@ import { showToast } from './toast.js';
 const notify = (msg) => {
     showToast(msg);
     GM_notification({ text: msg, title: t('app.shortName'), timeout: 3000 });
+};
+
+// Always logged; mirrored on the page when developer mode is on.
+const debug = (msg) => {
+    console.log('[Sub]', msg);
+    if (config.devMode) showToast('[dev] ' + msg);
 };
 
 // The player's CC button has changed markup across YouTube versions: try the
@@ -23,6 +29,10 @@ const captionsOn = (btn) => {
     if (pressed !== null) return pressed === 'true';
     return btn.classList.contains('ytp-button-active');
 };
+
+// After a 429, the whole endpoint is throttled for this session: stop sending
+// requests for a while instead of making the limit worse on every click.
+let rateLimitedUntil = 0;
 
 export async function processAndDownload(captionObj, btnElement) {
     const originalText = btnElement.textContent;
@@ -103,35 +113,49 @@ export async function processAndDownload(captionObj, btnElement) {
         return;
     }
 
+    if (Date.now() < rateLimitedUntil) {
+        notify(t('notify.rateLimited', { seconds: Math.ceil((rateLimitedUntil - Date.now()) / 1000) }));
+        resetBtn();
+        return;
+    }
+
     const videoId = getCurrentVideoId();
-    let pot = videoId ? extractPot(getTimedTextUrl(videoId) || '') : null;
+    const playerRequest = videoId ? getTimedTextRequest(videoId) : null;
+    let pot = playerRequest ? extractPot(playerRequest.url) : null;
+    debug(`Video: ${videoId}, timedtext ids: ${getTimedTextVideoIds().join(', ') || 'none'}, pot: ${pot ? pot.substring(0, 10) + '...' : 'none'}, player method: ${playerRequest ? playerRequest.method : 'none'}`);
 
     if (!pot) {
         console.log('[Sub] PoToken missing. Attempting to auto-enable subtitles to capture it...');
         const ccBtn = findCaptionsButton();
-        let clicked = false;
-        if (ccBtn && !captionsOn(ccBtn)) {
-            ccBtn.click();
-            clicked = true;
-        }
+        const wasOn = ccBtn ? captionsOn(ccBtn) : false;
+        const ccLabel = ccBtn ? (ccBtn.getAttribute('aria-label') || '') : '';
+        const unavailable = /недоступн|unavailable/i.test(ccLabel);
 
-        // Wait up to 2s for the token to be intercepted (works for both regular and Shorts players)
-        const start = Date.now();
-        while (Date.now() - start < 2000) {
-            pot = videoId ? extractPot(getTimedTextUrl(videoId) || '') : null;
-            if (pot) break;
-            await new Promise(r => setTimeout(r, 100));
-        }
-
-        if (clicked && ccBtn) {
+        if (ccBtn) {
+            if (wasOn) {
+                // The player requests a track only once; toggle to force a fresh request.
+                ccBtn.click();
+                await new Promise(r => setTimeout(r, 500));
+            }
             ccBtn.click();
+
+            // Wait up to 2s for the token to be intercepted (works for both regular and Shorts players)
+            const start = Date.now();
+            while (Date.now() - start < 2000) {
+                pot = videoId ? extractPot(getTimedTextUrl(videoId) || '') : null;
+                if (pot) break;
+                await new Promise(r => setTimeout(r, 100));
+            }
+
+            // Restore the user's original caption state.
+            if (!wasOn) ccBtn.click();
         }
 
         if (!pot) {
             const reason = !ccBtn ? t('notify.noTokenNoButton')
-                : captionsOn(ccBtn) ? t('notify.noTokenNotIntercepted')
-                : t('notify.noTokenEnableFailed');
-            console.warn('[Sub] PoToken not captured:', reason, 'CC button:', ccBtn);
+                : unavailable ? t('notify.captionsUnavailable')
+                : t('notify.noTokenNotIntercepted');
+            console.warn('[Sub] PoToken not captured:', reason, 'CC button:', ccBtn, 'label:', ccLabel);
             notify(t('notify.noToken', { reason }));
         }
     }
@@ -161,10 +185,11 @@ export async function processAndDownload(captionObj, btnElement) {
     console.log('[Sub] Fetching URL:', fetchUrl);
 
     // Resolve instead of reject on failure: the caller always has to reset the button.
-    const fetchCaptionText = (url) => new Promise((resolve) => {
+    const fetchCaptionText = (url, method = 'GET', body = null) => new Promise((resolve) => {
         GM_xmlhttpRequest({
-            method: "GET",
+            method: method,
             url: url,
+            ...(typeof body === 'string' && body ? { data: body } : {}),
             headers: {
                 "Referer": "https://www.youtube.com/",
                 "Origin": "https://www.youtube.com"
@@ -178,19 +203,22 @@ export async function processAndDownload(captionObj, btnElement) {
     });
 
     let result = await fetchCaptionText(fetchUrl);
-    console.log('[Sub] Response status:', result.status, 'Length:', result.text.length);
+    debug(`Response: ${result.status}, length ${result.text.length}`);
 
     // Empty 200 with a valid signed baseUrl+pot usually means the request
-    // differs from what the player itself asks for. Retry with the exact
-    // intercepted player URL to tell a script bug from an empty source.
-    const playerUrl = videoId ? getTimedTextUrl(videoId) : null;
-    if (result.status === 200 && !result.text.trim() && playerUrl) {
-        const retryUrl = playerUrl.includes('fmt=')
-            ? playerUrl.replace(/fmt=[^&]+/, 'fmt=json3')
-            : playerUrl + '&fmt=json3';
-        console.log('[Sub] Empty body. Retrying with the player\'s own URL:', retryUrl);
-        result = await fetchCaptionText(retryUrl);
-        console.log('[Sub] Retry status:', result.status, 'Length:', result.text.length);
+    // differs from what the player itself asks for. Retry exactly like the
+    // player (same URL, method and body) to tell a script bug from an empty source.
+    if (result.status === 200 && !result.text.trim() && playerRequest) {
+        console.log('[Sub] Empty body. Retrying exactly like the player:', playerRequest.method, playerRequest.url);
+        result = await fetchCaptionText(playerRequest.url, playerRequest.method, playerRequest.body);
+        debug(`Retry like the player: ${result.status}, length ${result.text.length}`);
+    }
+
+    if (result.status === 429) {
+        rateLimitedUntil = Date.now() + 60_000;
+        notify(t('notify.rateLimited', { seconds: 60 }));
+        resetBtn();
+        return;
     }
 
     if (result.status === 200) {

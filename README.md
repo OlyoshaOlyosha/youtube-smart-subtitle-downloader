@@ -55,6 +55,12 @@ The second interception (`URL.createObjectURL`) is what makes the VOT integratio
 
 If the [VOT (voice-over-translation)](https://github.com/ilyhalight/voice-over-translation) userscript is active, its subtitles are captured automatically and appear as an orange `VOT` button. The integration works by intercepting the blob URLs that script creates in the page - no shared API or configuration is needed.
 
+## Troubleshooting
+
+- **Nothing downloads and the page says the response is empty.** YouTube rate-limits caption requests (`HTTP 429`); the script shows the remaining cooldown. Wait (minutes up to hours) and try again - repeated attempts extend the limit. If YouTube's own player cannot show captions for the video, there is nothing to download.
+- **Shorts.** They use the same caption endpoint as regular videos. If captions are visible in the Shorts player, the script can download them; if not, the issue is on YouTube's side.
+- **The panel is missing.** Reload the page; on Shorts open the video description first.
+
 ## Development
 
 ```bash

@@ -6,6 +6,8 @@ let votChangeHandler = () => {};
 let originalCreateObjectURL = null;
 
 export const getTimedTextUrl = (videoId) => timedTextUrls.get(videoId)?.url || null;
+export const getTimedTextRequest = (videoId) => timedTextUrls.get(videoId) || null;
+export const getTimedTextVideoIds = () => [...timedTextUrls.keys()];
 export const clearTimedTextUrls = () => timedTextUrls.clear();
 export const setVotChangeHandler = (fn) => { votChangeHandler = fn; };
 export const getOriginalCreateObjectURL = () => originalCreateObjectURL;
@@ -29,14 +31,23 @@ export function installInterceptors() {
                 const urlObj = new URL(urlStr, window.location.origin);
                 const videoId = urlObj.searchParams.get('v');
                 if (videoId) {
-                    timedTextUrls.set(videoId, { url: urlStr });
-                    console.log('[Sub] Intercepted PoToken URL (XHR) for video:', videoId);
+                    const entry = { url: urlStr, method: (method || 'GET').toUpperCase(), body: null };
+                    timedTextUrls.set(videoId, entry);
+                    // Tag the XHR so send() can attach the request body to the same entry.
+                    this.__subTimedText = entry;
+                    console.log('[Sub] Intercepted PoToken URL (XHR) for video:', videoId, 'method:', entry.method);
                 }
             } catch (e) {
                 console.error('[Sub] XHR URL parse error:', e);
             }
         }
         return origOpen.apply(this, arguments);
+    };
+
+    const origSend = XMLHttpRequest.prototype.send;
+    XMLHttpRequest.prototype.send = function(body) {
+        if (this.__subTimedText) this.__subTimedText.body = body;
+        return origSend.apply(this, arguments);
     };
 
     const origFetch = window.fetch;

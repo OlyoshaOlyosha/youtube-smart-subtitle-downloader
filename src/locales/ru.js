@@ -15,9 +15,10 @@ export default {
     'notify.noToken': 'Токен не получен ({reason}). Включи субтитры вручную и нажми язык снова.',
     'notify.noTokenNoButton': 'кнопка субтитров не найдена',
     'notify.noTokenNotIntercepted': 'субтитры включены, но запрос не перехвачен',
-    'notify.noTokenEnableFailed': 'не удалось включить субтитры',
+    'notify.captionsUnavailable': 'у этого видео нет доступных субтитров',
     'notify.empty': 'Пустой ответ. Включите субтитры вручную и попробуйте снова.',
     'notify.httpError': 'Ошибка HTTP: {status}',
+    'notify.rateLimited': 'YouTube ограничил запросы к субтитрам (осталось {seconds} с). Подожди и попробуй снова.',
 
     'settings.menu': '⚙️ Настройки субтитров',
     'settings.title': '⚙️ Настройки субтитров',
@@ -31,5 +32,7 @@ export default {
     'settings.colorAutoDesc': 'авто',
     'settings.colorVot': 'Оранжевый',
     'settings.colorVotDesc': 'VOT',
-    'settings.language': 'Язык'
+    'settings.language': 'Язык',
+    'settings.devMode': 'Режим разработчика',
+    'settings.devModeHint': 'Показывать диагностику на странице'
 };

@@ -15,9 +15,10 @@ export default {
     'notify.noToken': 'No token received ({reason}). Enable subtitles manually and click the language again.',
     'notify.noTokenNoButton': 'caption button not found',
     'notify.noTokenNotIntercepted': 'subtitles are on but the request was not intercepted',
-    'notify.noTokenEnableFailed': 'could not enable subtitles',
+    'notify.captionsUnavailable': 'this video has no captions available',
     'notify.empty': 'Empty response. Enable subtitles manually and try again.',
     'notify.httpError': 'HTTP error: {status}',
+    'notify.rateLimited': 'YouTube is rate-limiting caption requests ({seconds}s left). Wait and try again.',
 
     'settings.menu': '⚙️ Subtitle settings',
     'settings.title': '⚙️ Subtitle settings',
@@ -31,5 +32,7 @@ export default {
     'settings.colorAutoDesc': 'auto',
     'settings.colorVot': 'Orange',
     'settings.colorVotDesc': 'VOT',
-    'settings.language': 'Language'
+    'settings.language': 'Language',
+    'settings.devMode': 'Developer mode',
+    'settings.devModeHint': 'Show diagnostics on the page'
 };

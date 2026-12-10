@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Smart Subtitle Downloader
 // @namespace    https://github.com/OlyoshaOlyosha
-// @version      1.0.0
+// @version      1.0.1
 // @description  Compact subtitle list for YouTube videos and Shorts with TXT/SRT download, PoToken capture and support for captions from the VOT voice-translation script.
 // @author       OlyoshaOlyosha
 // @match        *://*.youtube.com/*
@@ -42,9 +42,10 @@
     "notify.noToken": "No token received ({reason}). Enable subtitles manually and click the language again.",
     "notify.noTokenNoButton": "caption button not found",
     "notify.noTokenNotIntercepted": "subtitles are on but the request was not intercepted",
-    "notify.noTokenEnableFailed": "could not enable subtitles",
+    "notify.captionsUnavailable": "this video has no captions available",
     "notify.empty": "Empty response. Enable subtitles manually and try again.",
     "notify.httpError": "HTTP error: {status}",
+    "notify.rateLimited": "YouTube is rate-limiting caption requests ({seconds}s left). Wait and try again.",
     "settings.menu": "⚙️ Subtitle settings",
     "settings.title": "⚙️ Subtitle settings",
     "settings.placement": "Placement",
@@ -57,7 +58,9 @@
     "settings.colorAutoDesc": "auto",
     "settings.colorVot": "Orange",
     "settings.colorVotDesc": "VOT",
-    "settings.language": "Language"
+    "settings.language": "Language",
+    "settings.devMode": "Developer mode",
+    "settings.devModeHint": "Show diagnostics on the page"
   };
 
   // src/locales/ru.js
@@ -75,9 +78,10 @@
     "notify.noToken": "Токен не получен ({reason}). Включи субтитры вручную и нажми язык снова.",
     "notify.noTokenNoButton": "кнопка субтитров не найдена",
     "notify.noTokenNotIntercepted": "субтитры включены, но запрос не перехвачен",
-    "notify.noTokenEnableFailed": "не удалось включить субтитры",
+    "notify.captionsUnavailable": "у этого видео нет доступных субтитров",
     "notify.empty": "Пустой ответ. Включите субтитры вручную и попробуйте снова.",
     "notify.httpError": "Ошибка HTTP: {status}",
+    "notify.rateLimited": "YouTube ограничил запросы к субтитрам (осталось {seconds} с). Подожди и попробуй снова.",
     "settings.menu": "⚙️ Настройки субтитров",
     "settings.title": "⚙️ Настройки субтитров",
     "settings.placement": "Расположение",
@@ -90,7 +94,9 @@
     "settings.colorAutoDesc": "авто",
     "settings.colorVot": "Оранжевый",
     "settings.colorVotDesc": "VOT",
-    "settings.language": "Язык"
+    "settings.language": "Язык",
+    "settings.devMode": "Режим разработчика",
+    "settings.devModeHint": "Показывать диагностику на странице"
   };
 
   // src/i18n.js
@@ -122,6 +128,8 @@
   };
   var originalCreateObjectURL = null;
   var getTimedTextUrl = (videoId) => timedTextUrls.get(videoId)?.url || null;
+  var getTimedTextRequest = (videoId) => timedTextUrls.get(videoId) || null;
+  var getTimedTextVideoIds = () => [...timedTextUrls.keys()];
   var clearTimedTextUrls = () => timedTextUrls.clear();
   var setVotChangeHandler = (fn) => {
     votChangeHandler = fn;
@@ -143,14 +151,21 @@
           const urlObj = new URL(urlStr, window.location.origin);
           const videoId = urlObj.searchParams.get("v");
           if (videoId) {
-            timedTextUrls.set(videoId, { url: urlStr });
-            console.log("[Sub] Intercepted PoToken URL (XHR) for video:", videoId);
+            const entry = { url: urlStr, method: (method || "GET").toUpperCase(), body: null };
+            timedTextUrls.set(videoId, entry);
+            this.__subTimedText = entry;
+            console.log("[Sub] Intercepted PoToken URL (XHR) for video:", videoId, "method:", entry.method);
           }
         } catch (e) {
           console.error("[Sub] XHR URL parse error:", e);
         }
       }
       return origOpen.apply(this, arguments);
+    };
+    const origSend = XMLHttpRequest.prototype.send;
+    XMLHttpRequest.prototype.send = function(body) {
+      if (this.__subTimedText) this.__subTimedText.body = body;
+      return origSend.apply(this, arguments);
     };
     const origFetch = window.fetch;
     window.fetch = function(...args) {
@@ -257,6 +272,7 @@
   var config = {
     format: GM_getValue("subFormat", "txt"),
     placement: GM_getValue("subPlacement", "middle"),
+    devMode: GM_getValue("devMode", false),
     expanded: false
   };
   function saveFormat(value) {
@@ -266,6 +282,10 @@
   function savePlacement(value) {
     config.placement = value;
     GM_setValue("subPlacement", value);
+  }
+  function saveDevMode(value) {
+    config.devMode = value;
+    GM_setValue("devMode", value);
   }
 
   // src/parsers.js
@@ -351,12 +371,17 @@ ${content}
     showToast(msg);
     GM_notification({ text: msg, title: t("app.shortName"), timeout: 3e3 });
   };
+  var debug = (msg) => {
+    console.log("[Sub]", msg);
+    if (config.devMode) showToast("[dev] " + msg);
+  };
   var findCaptionsButton = () => document.querySelector(".ytp-subtitles-button") || document.querySelector('button[aria-keyshortcuts="c"]') || document.querySelector('button[aria-label*="убтитр" i]') || document.querySelector('button[aria-label*="caption" i]');
   var captionsOn = (btn) => {
     const pressed = btn.getAttribute("aria-pressed");
     if (pressed !== null) return pressed === "true";
     return btn.classList.contains("ytp-button-active");
   };
+  var rateLimitedUntil = 0;
   async function processAndDownload(captionObj, btnElement) {
     const originalText = btnElement.textContent;
     btnElement.textContent = "⏳";
@@ -423,28 +448,38 @@ ${p.text}`).join("\n\n");
       finishDownload(captionObj.data, captionObj.type);
       return;
     }
+    if (Date.now() < rateLimitedUntil) {
+      notify(t("notify.rateLimited", { seconds: Math.ceil((rateLimitedUntil - Date.now()) / 1e3) }));
+      resetBtn();
+      return;
+    }
     const videoId = getCurrentVideoId();
-    let pot = videoId ? extractPot(getTimedTextUrl(videoId) || "") : null;
+    const playerRequest = videoId ? getTimedTextRequest(videoId) : null;
+    let pot = playerRequest ? extractPot(playerRequest.url) : null;
+    debug(`Video: ${videoId}, timedtext ids: ${getTimedTextVideoIds().join(", ") || "none"}, pot: ${pot ? pot.substring(0, 10) + "..." : "none"}, player method: ${playerRequest ? playerRequest.method : "none"}`);
     if (!pot) {
       console.log("[Sub] PoToken missing. Attempting to auto-enable subtitles to capture it...");
       const ccBtn = findCaptionsButton();
-      let clicked = false;
-      if (ccBtn && !captionsOn(ccBtn)) {
+      const wasOn = ccBtn ? captionsOn(ccBtn) : false;
+      const ccLabel = ccBtn ? ccBtn.getAttribute("aria-label") || "" : "";
+      const unavailable = /недоступн|unavailable/i.test(ccLabel);
+      if (ccBtn) {
+        if (wasOn) {
+          ccBtn.click();
+          await new Promise((r) => setTimeout(r, 500));
+        }
         ccBtn.click();
-        clicked = true;
-      }
-      const start = Date.now();
-      while (Date.now() - start < 2e3) {
-        pot = videoId ? extractPot(getTimedTextUrl(videoId) || "") : null;
-        if (pot) break;
-        await new Promise((r) => setTimeout(r, 100));
-      }
-      if (clicked && ccBtn) {
-        ccBtn.click();
+        const start = Date.now();
+        while (Date.now() - start < 2e3) {
+          pot = videoId ? extractPot(getTimedTextUrl(videoId) || "") : null;
+          if (pot) break;
+          await new Promise((r) => setTimeout(r, 100));
+        }
+        if (!wasOn) ccBtn.click();
       }
       if (!pot) {
-        const reason = !ccBtn ? t("notify.noTokenNoButton") : captionsOn(ccBtn) ? t("notify.noTokenNotIntercepted") : t("notify.noTokenEnableFailed");
-        console.warn("[Sub] PoToken not captured:", reason, "CC button:", ccBtn);
+        const reason = !ccBtn ? t("notify.noTokenNoButton") : unavailable ? t("notify.captionsUnavailable") : t("notify.noTokenNotIntercepted");
+        console.warn("[Sub] PoToken not captured:", reason, "CC button:", ccBtn, "label:", ccLabel);
         notify(t("notify.noToken", { reason }));
       }
     }
@@ -467,10 +502,11 @@ ${p.text}`).join("\n\n");
       console.warn("[Sub] PoToken still not found. Fetching baseUrl (may be empty).");
     }
     console.log("[Sub] Fetching URL:", fetchUrl);
-    const fetchCaptionText = (url) => new Promise((resolve) => {
+    const fetchCaptionText = (url, method = "GET", body = null) => new Promise((resolve) => {
       GM_xmlhttpRequest({
-        method: "GET",
+        method,
         url,
+        ...typeof body === "string" && body ? { data: body } : {},
         headers: {
           "Referer": "https://www.youtube.com/",
           "Origin": "https://www.youtube.com"
@@ -483,13 +519,17 @@ ${p.text}`).join("\n\n");
       });
     });
     let result = await fetchCaptionText(fetchUrl);
-    console.log("[Sub] Response status:", result.status, "Length:", result.text.length);
-    const playerUrl = videoId ? getTimedTextUrl(videoId) : null;
-    if (result.status === 200 && !result.text.trim() && playerUrl) {
-      const retryUrl = playerUrl.includes("fmt=") ? playerUrl.replace(/fmt=[^&]+/, "fmt=json3") : playerUrl + "&fmt=json3";
-      console.log("[Sub] Empty body. Retrying with the player's own URL:", retryUrl);
-      result = await fetchCaptionText(retryUrl);
-      console.log("[Sub] Retry status:", result.status, "Length:", result.text.length);
+    debug(`Response: ${result.status}, length ${result.text.length}`);
+    if (result.status === 200 && !result.text.trim() && playerRequest) {
+      console.log("[Sub] Empty body. Retrying exactly like the player:", playerRequest.method, playerRequest.url);
+      result = await fetchCaptionText(playerRequest.url, playerRequest.method, playerRequest.body);
+      debug(`Retry like the player: ${result.status}, length ${result.text.length}`);
+    }
+    if (result.status === 429) {
+      rateLimitedUntil = Date.now() + 6e4;
+      notify(t("notify.rateLimited", { seconds: 60 }));
+      resetBtn();
+      return;
     }
     if (result.status === 200) {
       if (!result.text.trim()) {
@@ -715,6 +755,11 @@ ${p.text}`).join("\n\n");
         <select id="yt-sub-language" style="background: #181818; color: #fff; border: 1px solid #444; border-radius: 6px; padding: 6px 8px; width: 100%; font-size: 14px;">
             ${Object.keys(locales).map((code) => `<option value="${code}" ${getLanguage() === code ? "selected" : ""}>${code.toUpperCase()}</option>`).join("")}
         </select>
+        <h3 style="font-size: 12px; color: #aaa; text-transform: uppercase; margin: 20px 0 8px;">${t("settings.devMode")}</h3>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" id="yt-sub-devmode" ${config.devMode ? "checked" : ""}>
+            <span style="font-size: 14px;">${t("settings.devModeHint")}</span>
+        </label>
         <h3 style="font-size: 12px; color: #aaa; text-transform: uppercase; margin: 20px 0 8px;">${t("settings.colors")}</h3>
         <div style="font-size: 12px; color: #aaa; line-height: 1.6;">
             <span style="color: #3ea6ff; font-weight: bold;">${t("settings.colorManual")}</span> — ${t("settings.colorManualDesc")}<br>
@@ -742,6 +787,7 @@ ${p.text}`).join("\n\n");
       closeModal();
       renderUI();
     };
+    document.getElementById("yt-sub-devmode").onchange = (e) => saveDevMode(e.target.checked);
   }
 
   // src/main.js

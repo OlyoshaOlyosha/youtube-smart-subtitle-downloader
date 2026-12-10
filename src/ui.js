@@ -1,5 +1,5 @@
 import { state } from './state.js';
-import { config, saveFormat, savePlacement } from './settings.js';
+import { config, saveFormat, savePlacement, saveDevMode } from './settings.js';
 import { t, locales, getLanguage, setLanguage } from './i18n.js';
 import { isShortsPage } from './youtube.js';
 import { processAndDownload } from './download.js';
@@ -237,6 +237,11 @@ export function openSettingsModal() {
         <select id="yt-sub-language" style="background: #181818; color: #fff; border: 1px solid #444; border-radius: 6px; padding: 6px 8px; width: 100%; font-size: 14px;">
             ${Object.keys(locales).map(code => `<option value="${code}" ${getLanguage() === code ? 'selected' : ''}>${code.toUpperCase()}</option>`).join('')}
         </select>
+        <h3 style="font-size: 12px; color: #aaa; text-transform: uppercase; margin: 20px 0 8px;">${t('settings.devMode')}</h3>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" id="yt-sub-devmode" ${config.devMode ? 'checked' : ''}>
+            <span style="font-size: 14px;">${t('settings.devModeHint')}</span>
+        </label>
         <h3 style="font-size: 12px; color: #aaa; text-transform: uppercase; margin: 20px 0 8px;">${t('settings.colors')}</h3>
         <div style="font-size: 12px; color: #aaa; line-height: 1.6;">
             <span style="color: #3ea6ff; font-weight: bold;">${t('settings.colorManual')}</span> — ${t('settings.colorManualDesc')}<br>
@@ -265,4 +270,6 @@ export function openSettingsModal() {
         closeModal();
         renderUI();
     };
+
+    document.getElementById('yt-sub-devmode').onchange = (e) => saveDevMode(e.target.checked);
 }
