@@ -2,6 +2,7 @@
 // @name         YouTube Smart Subtitle Downloader
 // @namespace    https://github.com/OlyoshaOlyosha
 // @version      1.0.1
+// @icon         https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/img/icon.svg
 // @description  Compact subtitle list for YouTube videos and Shorts with TXT/SRT download, PoToken capture and support for captions from the VOT voice-translation script.
 // @author       OlyoshaOlyosha
 // @match        *://*.youtube.com/*
