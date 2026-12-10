@@ -10,6 +10,8 @@ A Tampermonkey userscript that adds a subtitle panel to YouTube and lets you dow
 
 Works on regular videos and Shorts.
 
+![Subtitle panel on a YouTube video](img/panel.png)
+
 ## Features
 
 - Download YouTube subtitles / captions with one click
@@ -17,7 +19,7 @@ Works on regular videos and Shorts.
 - Every caption track is listed: manual captions (blue), automatic captions (gray), VOT voice translation (orange)
 - Captures the PoToken from the player's own requests, so downloads work even when a bare caption URL returns an empty response
 - Survives YouTube SPA navigation and works on Shorts
-- English and Russian UI: auto-detected from the browser, switchable in the settings
+- UI in English, Russian, Spanish, Portuguese, Hindi, Indonesian, German and French: auto-detected from the browser, switchable in the settings
 
 ## Install
 
@@ -39,6 +41,8 @@ Open a YouTube video (or a Short). A compact panel appears under the video - `Su
 - Click a language button to download that track.
 - `TXT` / `SRT` switches the output format.
 - The gear opens the settings: panel placement, UI language, color legend.
+
+![Subtitle settings](img/settings.png)
 
 Files are saved as `<video title> - <language>.<ext>`.
 
