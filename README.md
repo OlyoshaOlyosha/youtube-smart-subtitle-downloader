@@ -1,0 +1,72 @@
+# YouTube Smart Subtitle Downloader
+
+[English](README.md) | [Русский](README.ru.md)
+
+A Tampermonkey userscript that adds a subtitle panel to YouTube and lets you download any available caption track as **TXT** or **SRT** - including captions produced by the VOT voice-translation script, which YouTube itself never exposes.
+
+Works on regular videos and Shorts.
+
+## Features
+
+- Download YouTube subtitles / captions with one click
+- TXT (plain text) or SRT (timed subtitles)
+- Every caption track is listed: manual captions (blue), automatic captions (gray), VOT voice translation (orange)
+- Captures the PoToken from the player's own requests, so downloads work even when a bare caption URL returns an empty response
+- Survives YouTube SPA navigation and works on Shorts
+- English and Russian UI: auto-detected from the browser, switchable in the settings
+
+## Install
+
+1. Install [Tampermonkey](https://www.tampermonkey.net/) (or another userscript manager) in your browser.
+2. Open the script file and confirm the installation:
+
+   https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/dist/youtube-smart-subtitle-downloader.user.js
+
+Tampermonkey checks the same URL for updates.
+
+## Usage
+
+Open a YouTube video (or a Short). A compact panel appears under the video - `Subtitles:` with a format selector and one button per language.
+
+- Click a language button to download that track.
+- `TXT` / `SRT` switches the output format.
+- The gear opens the settings: panel placement, UI language, color legend.
+
+Files are saved as `<video title> - <language>.<ext>`.
+
+## Formats
+
+| Format | Content |
+|---|---|
+| TXT | Plain text, one caption line per row |
+| SRT | Numbered cues with `HH:MM:SS,mmm --> HH:MM:SS,mmm` timings |
+
+## How it works
+
+1. The script runs at `document-start` and wraps three browser APIs: `XMLHttpRequest.open`, `fetch` and `URL.createObjectURL`.
+2. When the YouTube player requests captions (`/api/timedtext`), the wrapper remembers that URL - it carries the **PoToken**, which YouTube now requires; without it the caption endpoint answers `200` with an empty body.
+3. The caption track list comes from the player response (`ytInitialPlayerResponse` / `getPlayerResponse()`) - each track has a signed base URL.
+4. Clicking a language button rebuilds that URL (`fmt=json3` + the captured token), downloads it with `GM_xmlhttpRequest`, parses XML / VTT / JSON3 and saves TXT or SRT.
+5. For Shorts the same happens inside the Shorts player; a guard ignores caption tracks that belong to the preloaded next video.
+
+The second interception (`URL.createObjectURL`) is what makes the VOT integration possible: the voice-translation script creates its captions as in-memory Blobs, and the script reads them before they disappear.
+
+## VOT integration
+
+If the [VOT (voice-over-translation)](https://github.com/ilyhalight/voice-over-translation) userscript is active, its subtitles are captured automatically and appear as an orange `VOT` button. The integration works by intercepting the blob URLs that script creates in the page - no shared API or configuration is needed.
+
+## Development
+
+```bash
+npm install
+npm run build   # bundle src/ -> dist/youtube-smart-subtitle-downloader.user.js
+npm run watch   # rebuild on change
+npm test        # node:test suites for the parsers
+npm run lint    # eslint
+```
+
+Source lives in `src/` as ES modules; the bundled `dist/` file is the only artifact users install. The UserScript metadata header is `src/header.txt` and its `@version` comes from `package.json`.
+
+## License
+
+MIT - see [LICENSE](LICENSE).

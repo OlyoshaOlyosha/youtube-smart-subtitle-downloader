@@ -1,0 +1,9 @@
+# Local-only agent docs (never committed)
+AGENTS.md
+.memory/
+
+# Dependencies
+node_modules/
+
+# Local runtime state
+.opencode/
