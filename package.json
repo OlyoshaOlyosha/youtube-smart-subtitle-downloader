@@ -3,6 +3,23 @@
   "version": "1.0.1",
   "private": true,
   "description": "Tampermonkey userscript: download YouTube subtitles as TXT/SRT, with PoToken capture and VOT integration.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader.git"
+  },
+  "homepage": "https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader#readme",
+  "bugs": {
+    "url": "https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/issues"
+  },
+  "keywords": [
+    "youtube",
+    "subtitles",
+    "captions",
+    "tampermonkey",
+    "userscript",
+    "srt",
+    "txt"
+  ],
   "type": "module",
   "scripts": {
     "build": "node build.mjs",

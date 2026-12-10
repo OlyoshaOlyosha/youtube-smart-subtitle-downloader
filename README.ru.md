@@ -77,6 +77,8 @@ Issues и pull requests приветствуются.
 - **Код** — правьте только `src/`, `dist/` генерируется. `npm install`, вносите изменение, затем `npm test` и `npm run lint`, пересборка через `npm run build`.
 - **Pull requests** — маленькими и по одной задаче; код, комментарии и сообщения коммитов на английском (Conventional Commits).
 
+Подробнее — в [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Разработка
 
 ```bash

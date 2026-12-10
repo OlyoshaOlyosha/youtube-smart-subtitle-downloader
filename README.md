@@ -77,6 +77,8 @@ Issues and pull requests are welcome.
 - **Code** - edit `src/` only, `dist/` is generated. Run `npm install`, make the change, then `npm test` and `npm run lint`, and rebuild with `npm run build`.
 - **Pull requests** - keep them small and focused; code, comments and commit messages in English (Conventional Commits).
 
+More details in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Development
 
 ```bash
