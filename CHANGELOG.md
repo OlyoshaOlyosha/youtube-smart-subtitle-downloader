@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here.
 
+## [1.0.2] - 2026-12-10
+
+### Added
+
+- UI languages: Spanish, Portuguese (Brazil), Hindi, Indonesian, German and French.
+- The language select shows native language names instead of two-letter codes.
+
+### Fixed
+
+- An unknown stored language value falls back to the detected language instead of leaving the select empty.
+
 ## [1.0.1] - 2026-12-10
 
 ### Added

@@ -1,6 +1,6 @@
 import { state } from './state.js';
 import { config, saveFormat, savePlacement, saveDevMode } from './settings.js';
-import { t, locales, getLanguage, setLanguage } from './i18n.js';
+import { t, locales, languageNames, getLanguage, setLanguage } from './i18n.js';
 import { isShortsPage } from './youtube.js';
 import { processAndDownload } from './download.js';
 
@@ -235,7 +235,7 @@ export function openSettingsModal() {
         </label>
         <h3 style="font-size: 12px; color: #aaa; text-transform: uppercase; margin: 20px 0 8px;">${t('settings.language')}</h3>
         <select id="yt-sub-language" style="background: #181818; color: #fff; border: 1px solid #444; border-radius: 6px; padding: 6px 8px; width: 100%; font-size: 14px;">
-            ${Object.keys(locales).map(code => `<option value="${code}" ${getLanguage() === code ? 'selected' : ''}>${code.toUpperCase()}</option>`).join('')}
+            ${Object.keys(locales).map(code => `<option value="${code}" ${getLanguage() === code ? 'selected' : ''}>${languageNames[code] || code}</option>`).join('')}
         </select>
         <h3 style="font-size: 12px; color: #aaa; text-transform: uppercase; margin: 20px 0 8px;">${t('settings.devMode')}</h3>
         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">

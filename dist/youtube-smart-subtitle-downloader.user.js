@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Smart Subtitle Downloader
 // @namespace    https://github.com/OlyoshaOlyosha
-// @version      1.0.1
+// @version      1.0.2
 // @icon         https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/img/icon.svg
 // @description  Compact subtitle list for YouTube videos and Shorts with TXT/SRT download, PoToken capture and support for captions from the VOT voice-translation script.
 // @author       OlyoshaOlyosha
@@ -100,13 +100,240 @@
     "settings.devModeHint": "Показывать диагностику на странице"
   };
 
+  // src/locales/es.js
+  var es_default = {
+    "app.shortName": "Subtítulos",
+    "captions.vot": "VOT (Traducción)",
+    "captions.votSrt": "VOT (SRT)",
+    "captions.votShort": "VOT",
+    "captions.autoSuffix": " (auto)",
+    "ui.subtitles": "Subtítulos:",
+    "ui.collapse": "▲ Contraer",
+    "ui.more": "▼ Más ({count})",
+    "notify.saved": "Archivo guardado como .{ext}",
+    "notify.fileError": "Error al procesar el archivo: {message}",
+    "notify.noToken": "No se recibió el token ({reason}). Activa los subtítulos manualmente y vuelve a pulsar el idioma.",
+    "notify.noTokenNoButton": "botón de subtítulos no encontrado",
+    "notify.noTokenNotIntercepted": "los subtítulos están activados pero la petición no se interceptó",
+    "notify.captionsUnavailable": "este vídeo no tiene subtítulos disponibles",
+    "notify.empty": "Respuesta vacía. Activa los subtítulos manualmente e inténtalo de nuevo.",
+    "notify.httpError": "Error HTTP: {status}",
+    "notify.rateLimited": "YouTube está limitando las peticiones de subtítulos (quedan {seconds} s). Espera e inténtalo de nuevo.",
+    "settings.menu": "⚙️ Ajustes de subtítulos",
+    "settings.title": "⚙️ Ajustes de subtítulos",
+    "settings.placement": "Ubicación",
+    "settings.placementLikes": "A la izquierda de los me gusta (desplegable)",
+    "settings.placementMiddle": "Debajo del nombre del canal",
+    "settings.colors": "Colores",
+    "settings.colorManual": "Azul",
+    "settings.colorManualDesc": "manuales",
+    "settings.colorAuto": "Gris",
+    "settings.colorAutoDesc": "automáticos",
+    "settings.colorVot": "Naranja",
+    "settings.colorVotDesc": "VOT",
+    "settings.language": "Idioma",
+    "settings.devMode": "Modo desarrollador",
+    "settings.devModeHint": "Mostrar diagnóstico en la página"
+  };
+
+  // src/locales/pt.js
+  var pt_default = {
+    "app.shortName": "Legendas",
+    "captions.vot": "VOT (Tradução)",
+    "captions.votSrt": "VOT (SRT)",
+    "captions.votShort": "VOT",
+    "captions.autoSuffix": " (auto)",
+    "ui.subtitles": "Legendas:",
+    "ui.collapse": "▲ Recolher",
+    "ui.more": "▼ Mais ({count})",
+    "notify.saved": "Arquivo salvo como .{ext}",
+    "notify.fileError": "Erro ao processar o arquivo: {message}",
+    "notify.noToken": "Token não recebido ({reason}). Ative as legendas manualmente e clique no idioma novamente.",
+    "notify.noTokenNoButton": "botão de legendas não encontrado",
+    "notify.noTokenNotIntercepted": "as legendas estão ativas, mas a requisição não foi interceptada",
+    "notify.captionsUnavailable": "este vídeo não tem legendas disponíveis",
+    "notify.empty": "Resposta vazia. Ative as legendas manualmente e tente novamente.",
+    "notify.httpError": "Erro HTTP: {status}",
+    "notify.rateLimited": "O YouTube está limitando as requisições de legendas ({seconds} s restantes). Aguarde e tente novamente.",
+    "settings.menu": "⚙️ Configurações de legendas",
+    "settings.title": "⚙️ Configurações de legendas",
+    "settings.placement": "Posição",
+    "settings.placementLikes": "À esquerda dos gostei (menu suspenso)",
+    "settings.placementMiddle": "Abaixo do nome do canal",
+    "settings.colors": "Cores",
+    "settings.colorManual": "Azul",
+    "settings.colorManualDesc": "manuais",
+    "settings.colorAuto": "Cinza",
+    "settings.colorAutoDesc": "automáticas",
+    "settings.colorVot": "Laranja",
+    "settings.colorVotDesc": "VOT",
+    "settings.language": "Idioma",
+    "settings.devMode": "Modo desenvolvedor",
+    "settings.devModeHint": "Mostrar diagnóstico na página"
+  };
+
+  // src/locales/hi.js
+  var hi_default = {
+    "app.shortName": "सबटाइटल",
+    "captions.vot": "VOT (अनुवाद)",
+    "captions.votSrt": "VOT (SRT)",
+    "captions.votShort": "VOT",
+    "captions.autoSuffix": " (ऑटो)",
+    "ui.subtitles": "सबटाइटल:",
+    "ui.collapse": "▲ छोटा करें",
+    "ui.more": "▼ और ({count})",
+    "notify.saved": "फ़ाइल .{ext} के रूप में सहेजी गई",
+    "notify.fileError": "फ़ाइल प्रोसेस करने में त्रुटि: {message}",
+    "notify.noToken": "टोकन नहीं मिला ({reason}). सबटाइटल मैन्युअली चालू करें और भाषा पर फिर क्लिक करें।",
+    "notify.noTokenNoButton": "सबटाइटल बटन नहीं मिला",
+    "notify.noTokenNotIntercepted": "सबटाइटल चालू हैं, लेकिन अनुरोध पकड़ा नहीं गया",
+    "notify.captionsUnavailable": "इस वीडियो में सबटाइटल उपलब्ध नहीं हैं",
+    "notify.empty": "खाली जवाब। सबटाइटल मैन्युअली चालू करें और फिर कोशिश करें।",
+    "notify.httpError": "HTTP त्रुटि: {status}",
+    "notify.rateLimited": "YouTube सबटाइटल अनुरोध सीमित कर रहा है ({seconds} सेकंड बाकी)। प्रतीक्षा करें और फिर कोशिश करें।",
+    "settings.menu": "⚙️ सबटाइटल सेटिंग्स",
+    "settings.title": "⚙️ सबटाइटल सेटिंग्स",
+    "settings.placement": "स्थान",
+    "settings.placementLikes": "लाइक के बाईं ओर (ड्रॉपडाउन)",
+    "settings.placementMiddle": "चैनल नाम के नीचे",
+    "settings.colors": "रंग",
+    "settings.colorManual": "नीला",
+    "settings.colorManualDesc": "मैन्युअल",
+    "settings.colorAuto": "धूसर",
+    "settings.colorAutoDesc": "ऑटो",
+    "settings.colorVot": "नारंगी",
+    "settings.colorVotDesc": "VOT",
+    "settings.language": "भाषा",
+    "settings.devMode": "डेवलपर मोड",
+    "settings.devModeHint": "पेज पर डायग्नोस्टिक्स दिखाएँ"
+  };
+
+  // src/locales/id.js
+  var id_default = {
+    "app.shortName": "Subtitle",
+    "captions.vot": "VOT (Terjemahan)",
+    "captions.votSrt": "VOT (SRT)",
+    "captions.votShort": "VOT",
+    "captions.autoSuffix": " (otomatis)",
+    "ui.subtitles": "Subtitle:",
+    "ui.collapse": "▲ Ringkas",
+    "ui.more": "▼ Lainnya ({count})",
+    "notify.saved": "Berkas disimpan sebagai .{ext}",
+    "notify.fileError": "Gagal memproses berkas: {message}",
+    "notify.noToken": "Token tidak diterima ({reason}). Aktifkan subtitle secara manual lalu klik bahasanya lagi.",
+    "notify.noTokenNoButton": "tombol subtitle tidak ditemukan",
+    "notify.noTokenNotIntercepted": "subtitle aktif tetapi permintaan tidak tertangkap",
+    "notify.captionsUnavailable": "video ini tidak punya subtitle",
+    "notify.empty": "Respons kosong. Aktifkan subtitle secara manual lalu coba lagi.",
+    "notify.httpError": "Kesalahan HTTP: {status}",
+    "notify.rateLimited": "YouTube membatasi permintaan subtitle ({seconds} dtk tersisa). Tunggu lalu coba lagi.",
+    "settings.menu": "⚙️ Pengaturan subtitle",
+    "settings.title": "⚙️ Pengaturan subtitle",
+    "settings.placement": "Posisi",
+    "settings.placementLikes": "Di kiri tombol suka (dropdown)",
+    "settings.placementMiddle": "Di bawah nama kanal",
+    "settings.colors": "Warna",
+    "settings.colorManual": "Biru",
+    "settings.colorManualDesc": "manual",
+    "settings.colorAuto": "Abu-abu",
+    "settings.colorAutoDesc": "otomatis",
+    "settings.colorVot": "Oranye",
+    "settings.colorVotDesc": "VOT",
+    "settings.language": "Bahasa",
+    "settings.devMode": "Mode pengembang",
+    "settings.devModeHint": "Tampilkan diagnostik di halaman"
+  };
+
+  // src/locales/de.js
+  var de_default = {
+    "app.shortName": "Untertitel",
+    "captions.vot": "VOT (Übersetzung)",
+    "captions.votSrt": "VOT (SRT)",
+    "captions.votShort": "VOT",
+    "captions.autoSuffix": " (auto)",
+    "ui.subtitles": "Untertitel:",
+    "ui.collapse": "▲ Einklappen",
+    "ui.more": "▼ Mehr ({count})",
+    "notify.saved": "Datei gespeichert als .{ext}",
+    "notify.fileError": "Fehler bei der Dateiverarbeitung: {message}",
+    "notify.noToken": "Kein Token erhalten ({reason}). Untertitel manuell einschalten und die Sprache erneut anklicken.",
+    "notify.noTokenNoButton": "Untertitel-Schaltfläche nicht gefunden",
+    "notify.noTokenNotIntercepted": "Untertitel sind an, aber die Anfrage wurde nicht abgefangen",
+    "notify.captionsUnavailable": "für dieses Video sind keine Untertitel verfügbar",
+    "notify.empty": "Leere Antwort. Untertitel manuell einschalten und erneut versuchen.",
+    "notify.httpError": "HTTP-Fehler: {status}",
+    "notify.rateLimited": "YouTube begrenzt Untertitel-Anfragen ({seconds} s übrig). Warten und erneut versuchen.",
+    "settings.menu": "⚙️ Untertitel-Einstellungen",
+    "settings.title": "⚙️ Untertitel-Einstellungen",
+    "settings.placement": "Position",
+    "settings.placementLikes": "Links neben den Likes (Dropdown)",
+    "settings.placementMiddle": "Unter dem Kanalnamen",
+    "settings.colors": "Farben",
+    "settings.colorManual": "Blau",
+    "settings.colorManualDesc": "manuell",
+    "settings.colorAuto": "Grau",
+    "settings.colorAutoDesc": "automatisch",
+    "settings.colorVot": "Orange",
+    "settings.colorVotDesc": "VOT",
+    "settings.language": "Sprache",
+    "settings.devMode": "Entwicklermodus",
+    "settings.devModeHint": "Diagnose auf der Seite anzeigen"
+  };
+
+  // src/locales/fr.js
+  var fr_default = {
+    "app.shortName": "Sous-titres",
+    "captions.vot": "VOT (Traduction)",
+    "captions.votSrt": "VOT (SRT)",
+    "captions.votShort": "VOT",
+    "captions.autoSuffix": " (auto)",
+    "ui.subtitles": "Sous-titres :",
+    "ui.collapse": "▲ Réduire",
+    "ui.more": "▼ Plus ({count})",
+    "notify.saved": "Fichier enregistré en .{ext}",
+    "notify.fileError": "Erreur lors du traitement du fichier : {message}",
+    "notify.noToken": "Jeton non reçu ({reason}). Activez les sous-titres manuellement et cliquez à nouveau sur la langue.",
+    "notify.noTokenNoButton": "bouton des sous-titres introuvable",
+    "notify.noTokenNotIntercepted": "les sous-titres sont activés mais la requête n’a pas été interceptée",
+    "notify.captionsUnavailable": "cette vidéo n’a pas de sous-titres disponibles",
+    "notify.empty": "Réponse vide. Activez les sous-titres manuellement et réessayez.",
+    "notify.httpError": "Erreur HTTP : {status}",
+    "notify.rateLimited": "YouTube limite les requêtes de sous-titres ({seconds} s restantes). Attendez et réessayez.",
+    "settings.menu": "⚙️ Paramètres des sous-titres",
+    "settings.title": "⚙️ Paramètres des sous-titres",
+    "settings.placement": "Emplacement",
+    "settings.placementLikes": "À gauche des « J’aime » (menu déroulant)",
+    "settings.placementMiddle": "Sous le nom de la chaîne",
+    "settings.colors": "Couleurs",
+    "settings.colorManual": "Bleu",
+    "settings.colorManualDesc": "manuels",
+    "settings.colorAuto": "Gris",
+    "settings.colorAutoDesc": "automatiques",
+    "settings.colorVot": "Orange",
+    "settings.colorVotDesc": "VOT",
+    "settings.language": "Langue",
+    "settings.devMode": "Mode développeur",
+    "settings.devModeHint": "Afficher les diagnostics sur la page"
+  };
+
   // src/i18n.js
-  var locales = { en: en_default, ru: ru_default };
+  var locales = { en: en_default, ru: ru_default, es: es_default, pt: pt_default, hi: hi_default, id: id_default, de: de_default, fr: fr_default };
+  var languageNames = {
+    en: "English",
+    ru: "Русский",
+    es: "Español",
+    pt: "Português (BR)",
+    hi: "हिन्दी",
+    id: "Bahasa Indonesia",
+    de: "Deutsch",
+    fr: "Français"
+  };
   function detectLanguage() {
     const nav = (navigator.language || "en").slice(0, 2).toLowerCase();
     return locales[nav] ? nav : "en";
   }
-  var language = GM_getValue("language", "") || detectLanguage();
+  var storedLanguage = GM_getValue("language", "");
+  var language = locales[storedLanguage] ? storedLanguage : detectLanguage();
   var getLanguage = () => language;
   function setLanguage(value) {
     language = locales[value] ? value : "en";
@@ -754,7 +981,7 @@ ${p.text}`).join("\n\n");
         </label>
         <h3 style="font-size: 12px; color: #aaa; text-transform: uppercase; margin: 20px 0 8px;">${t("settings.language")}</h3>
         <select id="yt-sub-language" style="background: #181818; color: #fff; border: 1px solid #444; border-radius: 6px; padding: 6px 8px; width: 100%; font-size: 14px;">
-            ${Object.keys(locales).map((code) => `<option value="${code}" ${getLanguage() === code ? "selected" : ""}>${code.toUpperCase()}</option>`).join("")}
+            ${Object.keys(locales).map((code) => `<option value="${code}" ${getLanguage() === code ? "selected" : ""}>${languageNames[code] || code}</option>`).join("")}
         </select>
         <h3 style="font-size: 12px; color: #aaa; text-transform: uppercase; margin: 20px 0 8px;">${t("settings.devMode")}</h3>
         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
