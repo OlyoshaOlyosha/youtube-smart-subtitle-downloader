@@ -5,6 +5,7 @@
 [![Release](https://img.shields.io/github/v/release/OlyoshaOlyosha/youtube-smart-subtitle-downloader)](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Tampermonkey](https://img.shields.io/badge/manager-Tampermonkey-green.svg)](https://www.tampermonkey.net/)
+[![GreasyFork](https://img.shields.io/badge/GreasyFork-install-brightgreen.svg)](https://greasyfork.org/en/scripts/610376-youtube-smart-subtitle-downloader)
 
 Tampermonkey-юзерскрипт, который добавляет на YouTube панель субтитров и позволяет скачать любой доступный трек в **TXT** или **SRT** — включая субтитры от скрипта голосового перевода VOT, которые YouTube сам никогда не отдаёт.
 
