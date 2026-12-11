@@ -1,24 +1,24 @@
 // ==UserScript==
 // @name         YouTube Smart Subtitle Downloader
 // @namespace    https://github.com/OlyoshaOlyosha
-// @version      1.0.2
-// @icon         https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/img/icon.svg
 // @description  Compact subtitle list for YouTube videos and Shorts with TXT/SRT download, PoToken capture and support for captions from the VOT voice-translation script.
 // @author       OlyoshaOlyosha
+// @version      1.0.2
+// @license      MIT
+// @icon         https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/img/icon.svg
+// @homepageURL  https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader
+// @supportURL   https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/issues
+// @updateURL    https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/dist/youtube-smart-subtitle-downloader.user.js
+// @downloadURL  https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/dist/youtube-smart-subtitle-downloader.user.js
 // @match        *://*.youtube.com/*
 // @grant        GM_xmlhttpRequest
 // @grant        GM_setValue
 // @grant        GM_getValue
 // @grant        GM_notification
 // @grant        GM_registerMenuCommand
+// @run-at       document-start
 // @connect      youtube.com
 // @connect      googlevideo.com
-// @run-at       document-start
-// @homepageURL  https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader
-// @supportURL   https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/issues
-// @updateURL    https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/dist/youtube-smart-subtitle-downloader.user.js
-// @downloadURL  https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/dist/youtube-smart-subtitle-downloader.user.js
-// @license      MIT
 // ==/UserScript==
 (() => {
   // src/state.js
