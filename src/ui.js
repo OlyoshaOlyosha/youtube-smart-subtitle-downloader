@@ -223,6 +223,8 @@ export function openSettingsModal() {
     if (document.getElementById('yt-sub-settings-modal')) return;
     const overlay = document.createElement('div');
     overlay.id = 'yt-sub-settings-modal';
+    overlay.setAttribute('translate', 'no');
+    overlay.classList.add('notranslate');
     overlay.style.cssText = `position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); z-index: 9999999; display: flex; align-items: center; justify-content: center; font-family: 'Roboto', sans-serif; color: #fff;`;
     const modal = document.createElement('div');
     modal.style.cssText = `background: #212121; border-radius: 12px; padding: 20px; width: 340px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); max-height: 90vh; overflow-y: auto;`;
@@ -344,8 +346,9 @@ export function openSettingsModal() {
 
     document.getElementById('yt-sub-language').onchange = (e) => {
         setLanguage(e.target.value);
-        closeModal();
+        // Re-render in the new language and reopen the modal instead of closing it.
         renderUI();
+        openSettingsModal();
     };
 
     document.getElementById('yt-sub-devmode').onchange = (e) => saveDevMode(e.target.checked);
