@@ -21,6 +21,7 @@ Works on regular videos and Shorts.
 - Captures the PoToken from the player's own requests, so downloads work even when a bare caption URL returns an empty response
 - Survives YouTube SPA navigation and works on Shorts
 - UI in English, Russian, Spanish, Portuguese, Hindi, Indonesian, German and French: auto-detected from the browser, switchable in the settings
+- Optional [SponsorBlock](https://sponsor.ajay.app/) filter: skip sponsor, intro, outro and other segments when downloading native captions (off by default, categories selectable)
 
 ## Install
 

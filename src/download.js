@@ -2,9 +2,10 @@ import { config } from './settings.js';
 import { t } from './i18n.js';
 import { getTimedTextUrl, getTimedTextRequest, getTimedTextVideoIds, extractPot, getOriginalCreateObjectURL } from './intercept.js';
 import { getCurrentVideoId } from './youtube.js';
-import { parseJSON3, parseXML, cleanToTXT, formatTimeSRT } from './parsers.js';
+import { parseJSON3, parseXML, parseVTT, cleanToTXT, linesToTXT, linesToSRT } from './parsers.js';
 import { showToast } from './toast.js';
 import { logLine } from './diagnostics.js';
+import { fetchSegments, filterLines } from './sponsorblock.js';
 
 const notify = (msg) => {
     showToast(msg);
@@ -45,18 +46,24 @@ export async function processAndDownload(captionObj, btnElement) {
         btnElement.disabled = false;
     };
 
-    const finishDownload = (text, type) => {
+    const finishDownload = (text, type, segments = []) => {
         try {
             let finalText = "";
             const ext = config.format;
 
             if (type === 'xml') {
-                const { srt, txt } = parseXML(text);
-                if (!srt) throw new Error("Empty subtitles");
-                finalText = config.format === 'txt' ? txt : srt;
+                const kept = filterLines(parseXML(text), segments);
+                if (kept.length === 0) throw new Error("Empty subtitles");
+                finalText = config.format === 'txt' ? linesToTXT(kept) : linesToSRT(kept);
             }
             else if (type === 'vtt') {
-                finalText = config.format === 'txt' ? cleanToTXT(text, 'vtt') : text;
+                if (segments.length) {
+                    const kept = filterLines(parseVTT(text), segments);
+                    if (kept.length === 0) throw new Error("Empty subtitles");
+                    finalText = config.format === 'txt' ? linesToTXT(kept) : linesToSRT(kept);
+                } else {
+                    finalText = config.format === 'txt' ? cleanToTXT(text, 'vtt') : text;
+                }
             }
             else if (type === 'json') {
                 if (typeof captionObj.data === 'object' && captionObj.data.subtitles) {
@@ -71,12 +78,10 @@ export async function processAndDownload(captionObj, btnElement) {
                     // YouTube JSON3 format
                     const parsed = parseJSON3(text);
                     if (parsed.length === 0) throw new Error("Empty subtitles");
+                    const kept = filterLines(parsed, segments);
+                    if (kept.length === 0) throw new Error("Empty subtitles");
 
-                    if (config.format === 'txt') {
-                        finalText = parsed.map(p => p.text).join('\n');
-                    } else {
-                        finalText = parsed.map((p, i) => `${i + 1}\n${formatTimeSRT(p.start)} --> ${formatTimeSRT(p.start + p.dur)}\n${p.text}`).join('\n\n');
-                    }
+                    finalText = config.format === 'txt' ? linesToTXT(kept) : linesToSRT(kept);
                 }
             }
             else {
@@ -233,7 +238,9 @@ export async function processAndDownload(captionObj, btnElement) {
         if (result.text.trim().startsWith('WEBVTT')) type = 'vtt';
         else if (result.text.trim().startsWith('{')) type = 'json';
 
-        finishDownload(result.text, type);
+        // Only native tracks have timings to filter; VOT captions are handled above.
+        const segments = config.sbEnabled ? await fetchSegments(videoId) : [];
+        finishDownload(result.text, type, segments);
     } else {
         notify(t('notify.httpError', { status: result.status }));
         resetBtn();

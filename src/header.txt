@@ -21,4 +21,5 @@
 // @run-at       document-start
 // @connect      youtube.com
 // @connect      googlevideo.com
+// @connect      sponsor.ajay.app
 // ==/UserScript==

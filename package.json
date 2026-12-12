@@ -1,6 +1,6 @@
 {
   "name": "youtube-smart-subtitle-downloader",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Tampermonkey userscript: download YouTube subtitles as TXT/SRT, with PoToken capture and VOT integration.",
   "repository": {

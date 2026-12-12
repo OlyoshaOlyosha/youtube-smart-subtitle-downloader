@@ -27,22 +27,51 @@ export function formatTimeSRT(seconds) {
     return `${h}:${m}:${s},${ms}`;
 }
 
+const parseTimestamp = (value) => {
+    const parts = value.split(':').map(parseFloat);
+    while (parts.length < 3) parts.unshift(0);
+    const [h, m, s] = parts;
+    return h * 3600 + m * 60 + s;
+};
+
+// Every parser returns the same shape - { start, dur, text } in seconds - so
+// SponsorBlock filtering works on any caption format.
 export function parseXML(xmlText) {
     const parser = new DOMParser();
     const xmlDoc = parser.parseFromString(xmlText, "text/xml");
     const texts = xmlDoc.getElementsByTagName("text");
-    let srt = "";
-    let txt = "";
+    const lines = [];
     for (let i = 0; i < texts.length; i++) {
         const start = parseFloat(texts[i].getAttribute("start"));
-        const dur = parseFloat(texts[i].getAttribute("dur"));
+        const dur = parseFloat(texts[i].getAttribute("dur")) || 0;
         const content = texts[i].textContent.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
         if (!content.trim()) continue;
-        srt += `${i + 1}\n${formatTimeSRT(start)} --> ${formatTimeSRT(start + dur)}\n${content}\n\n`;
-        txt += `${content}\n`;
+        lines.push({ start, dur, text: content });
     }
-    return { srt, txt };
+    return lines;
 }
+
+export function parseVTT(text) {
+    const lines = [];
+    const blocks = text.replace(/\r/g, '').split(/\n{2,}/);
+    for (const block of blocks) {
+        const rows = block.split('\n').filter(row => row.trim());
+        const timeIndex = rows.findIndex(row => row.includes('-->'));
+        if (timeIndex === -1) continue;
+        const [from, to] = rows[timeIndex].split('-->').map(part => part.trim().split(/\s+/)[0]);
+        const start = parseTimestamp(from);
+        const end = parseTimestamp(to);
+        const content = rows.slice(timeIndex + 1).join(' ').replace(/<[^>]+>/g, '').trim();
+        if (content) lines.push({ start, dur: Math.max(0, end - start), text: content });
+    }
+    return lines;
+}
+
+export const linesToTXT = (lines) => lines.map(line => line.text).join('\n');
+
+export const linesToSRT = (lines) => lines
+    .map((line, i) => `${i + 1}\n${formatTimeSRT(line.start)} --> ${formatTimeSRT(line.start + line.dur)}\n${line.text}`)
+    .join('\n\n');
 
 export function cleanToTXT(text, type) {
     let rawLines = [];
