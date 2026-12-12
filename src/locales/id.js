@@ -33,6 +33,8 @@ export default {
     'settings.colorVot': 'Oranye',
     'settings.colorVotDesc': 'VOT',
     'settings.language': 'Bahasa',
+    'settings.sectionInterface': 'Antarmuka',
+    'settings.suggestIdea': 'Usulkan ide',
     'settings.devMode': 'Mode pengembang',
     'settings.devModeHint': 'Tampilkan diagnostik di halaman',
     'settings.diagnostics': 'Diagnostik',

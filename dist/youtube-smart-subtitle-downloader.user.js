@@ -63,6 +63,8 @@
     "settings.colorVot": "Orange",
     "settings.colorVotDesc": "VOT",
     "settings.language": "Language",
+    "settings.sectionInterface": "Interface",
+    "settings.suggestIdea": "Suggest an idea",
     "settings.devMode": "Developer mode",
     "settings.devModeHint": "Show diagnostics on the page",
     "settings.diagnostics": "Diagnostics",
@@ -115,6 +117,8 @@
     "settings.colorVot": "Оранжевый",
     "settings.colorVotDesc": "VOT",
     "settings.language": "Язык",
+    "settings.sectionInterface": "Интерфейс",
+    "settings.suggestIdea": "Предложить идею",
     "settings.devMode": "Режим разработчика",
     "settings.devModeHint": "Показывать диагностику на странице",
     "settings.diagnostics": "Диагностика",
@@ -167,6 +171,8 @@
     "settings.colorVot": "Naranja",
     "settings.colorVotDesc": "VOT",
     "settings.language": "Idioma",
+    "settings.sectionInterface": "Interfaz",
+    "settings.suggestIdea": "Sugerir una idea",
     "settings.devMode": "Modo desarrollador",
     "settings.devModeHint": "Mostrar diagnóstico en la página",
     "settings.diagnostics": "Diagnóstico",
@@ -219,6 +225,8 @@
     "settings.colorVot": "Laranja",
     "settings.colorVotDesc": "VOT",
     "settings.language": "Idioma",
+    "settings.sectionInterface": "Interface",
+    "settings.suggestIdea": "Sugerir uma ideia",
     "settings.devMode": "Modo desenvolvedor",
     "settings.devModeHint": "Mostrar diagnóstico na página",
     "settings.diagnostics": "Diagnóstico",
@@ -271,6 +279,8 @@
     "settings.colorVot": "नारंगी",
     "settings.colorVotDesc": "VOT",
     "settings.language": "भाषा",
+    "settings.sectionInterface": "इंटरफ़ेस",
+    "settings.suggestIdea": "आइडिया सुझाएँ",
     "settings.devMode": "डेवलपर मोड",
     "settings.devModeHint": "पेज पर डायग्नोस्टिक्स दिखाएँ",
     "settings.diagnostics": "डायग्नोस्टिक्स",
@@ -323,6 +333,8 @@
     "settings.colorVot": "Oranye",
     "settings.colorVotDesc": "VOT",
     "settings.language": "Bahasa",
+    "settings.sectionInterface": "Antarmuka",
+    "settings.suggestIdea": "Usulkan ide",
     "settings.devMode": "Mode pengembang",
     "settings.devModeHint": "Tampilkan diagnostik di halaman",
     "settings.diagnostics": "Diagnostik",
@@ -375,6 +387,8 @@
     "settings.colorVot": "Orange",
     "settings.colorVotDesc": "VOT",
     "settings.language": "Sprache",
+    "settings.sectionInterface": "Oberfläche",
+    "settings.suggestIdea": "Idee vorschlagen",
     "settings.devMode": "Entwicklermodus",
     "settings.devModeHint": "Diagnose auf der Seite anzeigen",
     "settings.diagnostics": "Diagnose",
@@ -427,6 +441,8 @@
     "settings.colorVot": "Orange",
     "settings.colorVotDesc": "VOT",
     "settings.language": "Langue",
+    "settings.sectionInterface": "Interface",
+    "settings.suggestIdea": "Proposer une idée",
     "settings.devMode": "Mode développeur",
     "settings.devModeHint": "Afficher les diagnostics sur la page",
     "settings.diagnostics": "Diagnostic",
@@ -1036,8 +1052,93 @@ ${p.text}`).join("\n\n");
     }
   }
 
+  // src/icons.js
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  var ICONS = {
+    github: {
+      fill: true,
+      shapes: [
+        ["path", { d: "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" }]
+      ]
+    },
+    bug: {
+      shapes: [
+        ["path", { d: "M12 20v-9" }],
+        ["path", { d: "M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" }],
+        ["path", { d: "M14.12 3.88 16 2" }],
+        ["path", { d: "M21 21a4 4 0 0 0-3.81-4" }],
+        ["path", { d: "M21 5a4 4 0 0 1-3.55 3.97" }],
+        ["path", { d: "M22 13h-4" }],
+        ["path", { d: "M3 21a4 4 0 0 1 3.81-4" }],
+        ["path", { d: "M3 5a4 4 0 0 0 3.55 3.97" }],
+        ["path", { d: "M6 13H2" }],
+        ["path", { d: "m8 2 1.88 1.88" }],
+        ["path", { d: "M9 7.13V6a3 3 0 1 1 6 0v1.13" }]
+      ]
+    },
+    lightbulb: {
+      shapes: [
+        ["path", { d: "M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" }],
+        ["path", { d: "M9 18h6" }],
+        ["path", { d: "M10 22h4" }]
+      ]
+    },
+    clipboard: {
+      shapes: [
+        ["rect", { width: "8", height: "4", x: "8", y: "2", rx: "1", ry: "1" }],
+        ["path", { d: "M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" }]
+      ]
+    },
+    globe: {
+      shapes: [
+        ["circle", { cx: "12", cy: "12", r: "10" }],
+        ["path", { d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" }],
+        ["path", { d: "M2 12h20" }]
+      ]
+    },
+    skipForward: {
+      shapes: [
+        ["path", { d: "M21 4v16" }],
+        ["path", { d: "M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" }]
+      ]
+    },
+    externalLink: {
+      shapes: [
+        ["path", { d: "M15 3h6v6" }],
+        ["path", { d: "M10 14 21 3" }],
+        ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" }]
+      ]
+    }
+  };
+  var createIcon = (name, size = 16) => {
+    const icon = ICONS[name];
+    if (!icon) return null;
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", size);
+    svg.setAttribute("height", size);
+    svg.setAttribute("aria-hidden", "true");
+    svg.style.flexShrink = "0";
+    if (icon.fill) {
+      svg.setAttribute("fill", "currentColor");
+    } else {
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+    }
+    for (const [tag, attrs] of icon.shapes) {
+      const shape = document.createElementNS(SVG_NS, tag);
+      for (const [key, value] of Object.entries(attrs)) shape.setAttribute(key, value);
+      svg.appendChild(shape);
+    }
+    return svg;
+  };
+
   // src/ui.js
   var ISSUE_URL = "https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/issues/new?template=bug_report.yml";
+  var IDEA_URL = "https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/issues/new?template=feature_request.yml";
   function renderUI() {
     if (state.uiContainer) state.uiContainer.remove();
     const oldModal = document.getElementById("yt-sub-settings-modal");
@@ -1233,43 +1334,55 @@ ${p.text}`).join("\n\n");
     overlay.classList.add("notranslate");
     overlay.style.cssText = `position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); z-index: 9999999; display: flex; align-items: center; justify-content: center; font-family: 'Roboto', sans-serif; color: #fff;`;
     const modal = document.createElement("div");
-    modal.style.cssText = `background: #212121; border-radius: 12px; padding: 20px; width: 340px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); max-height: 90vh; overflow-y: auto;`;
+    modal.style.cssText = `background: #1c1c1c; border: 1px solid #2e2e2e; border-radius: 14px; padding: 18px 18px 14px; width: 360px; box-shadow: 0 24px 70px rgba(0,0,0,0.7); max-height: 88vh; overflow-y: auto;`;
     const make = (tag, style, text) => {
       const node = document.createElement(tag);
       if (style) node.style.cssText = style;
       if (text != null) node.textContent = text;
       return node;
     };
-    const sectionTitle = (text) => make("h3", "font-size: 12px; color: #aaa; text-transform: uppercase; margin: 20px 0 8px;", text);
-    const row = (extra = "") => make("label", "display: flex; align-items: center; gap: 8px; cursor: pointer;" + extra);
-    const actionButton = (id, text) => {
-      const node = make("button", "background: #181818; color: #fff; border: 1px solid #444; border-radius: 6px; padding: 6px 10px; font-size: 13px; cursor: pointer;", text);
+    const card = (title, iconName) => {
+      const box = make("div", "background: #141414; border: 1px solid #2a2a2a; border-radius: 10px; padding: 12px 14px; margin-top: 10px;");
+      if (title) {
+        const head = make("h3", "display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .08em; color: #8a8a8a; text-transform: uppercase;");
+        const icon = iconName ? createIcon(iconName, 13) : null;
+        if (icon) head.appendChild(icon);
+        head.appendChild(document.createTextNode(title));
+        box.appendChild(head);
+      }
+      return box;
+    };
+    const row = (extra = "") => make("label", "display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 3px 0;" + extra);
+    const checkbox = (id, checked) => {
+      const box = make("input", "accent-color: #3ea6ff; cursor: pointer;");
+      box.type = "checkbox";
+      if (id) box.id = id;
+      box.checked = checked;
+      return box;
+    };
+    const actionButton = (id, text, iconName, external = false) => {
+      const node = make("button", "display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex: 1 1 auto; background: #272727; color: #f1f1f1; border: 1px solid #3f3f3f; border-radius: 8px; padding: 7px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer; white-space: nowrap;", null);
+      const icon = iconName ? createIcon(iconName) : null;
+      if (icon) node.appendChild(icon);
+      node.appendChild(make("span", "", text));
+      if (external) {
+        const arrow = createIcon("externalLink", 12);
+        if (arrow) {
+          arrow.style.opacity = "0.6";
+          node.appendChild(arrow);
+        }
+      }
       node.id = id;
       return node;
     };
-    const header = make("div", "display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;");
-    header.appendChild(make("h2", "margin: 0; font-size: 16px; font-weight: 500;", t("settings.title")));
-    const closeBtn = make("button", "background: none; border: none; color: #aaa; font-size: 18px; cursor: pointer;", "✖");
+    const header = make("div", "display: flex; justify-content: space-between; align-items: center;");
+    header.appendChild(make("h2", "margin: 0; font-size: 17px; font-weight: 500;", t("settings.title")));
+    const closeBtn = make("button", "background: none; border: none; color: #aaa; font-size: 18px; cursor: pointer; padding: 0 4px;", "✖");
     closeBtn.id = "yt-sub-close";
     header.appendChild(closeBtn);
     modal.appendChild(header);
-    modal.appendChild(make("h3", "font-size: 12px; color: #aaa; text-transform: uppercase; margin: 12px 0 8px;", t("settings.placement")));
-    for (const [value, label, margin] of [
-      ["likes", t("settings.placementLikes"), "margin-bottom: 8px;"],
-      ["middle", t("settings.placementMiddle"), ""]
-    ]) {
-      const line = row(margin);
-      const radio = make("input");
-      radio.type = "radio";
-      radio.name = "placement";
-      radio.value = value;
-      radio.checked = config.placement === value;
-      line.appendChild(radio);
-      line.appendChild(make("span", "font-size: 14px;", label));
-      modal.appendChild(line);
-    }
-    modal.appendChild(sectionTitle(t("settings.language")));
-    const langSelect = make("select", "background: #181818; color: #fff; border: 1px solid #444; border-radius: 6px; padding: 6px 8px; width: 100%; font-size: 14px;");
+    const interfaceCard = card(t("settings.sectionInterface"), "globe");
+    const langSelect = make("select", "width: 100%; background: #272727; color: #fff; border: 1px solid #3f3f3f; border-radius: 8px; padding: 7px 9px; font: 14px Roboto, sans-serif;");
     langSelect.id = "yt-sub-language";
     for (const code of Object.keys(locales)) {
       const option = make("option", "", languageNames[code] || code);
@@ -1277,54 +1390,66 @@ ${p.text}`).join("\n\n");
       option.selected = getLanguage() === code;
       langSelect.appendChild(option);
     }
-    modal.appendChild(langSelect);
-    modal.appendChild(sectionTitle(t("settings.devMode")));
-    const devLine = row();
-    const devBox = make("input");
-    devBox.type = "checkbox";
-    devBox.id = "yt-sub-devmode";
-    devBox.checked = config.devMode;
-    devLine.appendChild(devBox);
-    devLine.appendChild(make("span", "font-size: 14px;", t("settings.devModeHint")));
-    modal.appendChild(devLine);
-    modal.appendChild(sectionTitle("SponsorBlock"));
+    interfaceCard.appendChild(langSelect);
+    interfaceCard.appendChild(make("div", "font-size: 12px; color: #8a8a8a; margin: 10px 0 2px;", t("settings.placement")));
+    for (const [value, label] of [
+      ["likes", t("settings.placementLikes")],
+      ["middle", t("settings.placementMiddle")]
+    ]) {
+      const line = row();
+      const radio = make("input", "accent-color: #3ea6ff; cursor: pointer;");
+      radio.type = "radio";
+      radio.name = "placement";
+      radio.value = value;
+      radio.checked = config.placement === value;
+      line.appendChild(radio);
+      line.appendChild(make("span", "font-size: 13px;", label));
+      interfaceCard.appendChild(line);
+    }
+    const legend = make("div", "display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid #2a2a2a; font-size: 12px; color: #8a8a8a;");
+    const legendItem = (color, label) => {
+      const item = make("span", "display: inline-flex; align-items: center; gap: 5px;");
+      item.appendChild(make("span", `width: 9px; height: 9px; border-radius: 50%; background: ${color};`));
+      item.appendChild(document.createTextNode(label));
+      return item;
+    };
+    legend.appendChild(legendItem("#3ea6ff", t("settings.colorManualDesc")));
+    legend.appendChild(legendItem("#fff", t("settings.colorAutoDesc")));
+    legend.appendChild(legendItem("#ff9800", t("settings.colorVotDesc")));
+    interfaceCard.appendChild(legend);
+    modal.appendChild(interfaceCard);
+    const sbCard = card("SponsorBlock", "skipForward");
     const sbLine = row();
-    const sbBox = make("input");
-    sbBox.type = "checkbox";
-    sbBox.id = "yt-sub-sb";
-    sbBox.checked = config.sbEnabled;
+    const sbBox = checkbox("yt-sub-sb", config.sbEnabled);
     sbLine.appendChild(sbBox);
-    sbLine.appendChild(make("span", "font-size: 14px;", t("settings.sbHint")));
-    modal.appendChild(sbLine);
-    const categoryGrid = make("div", "display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin-top: 8px;");
+    sbLine.appendChild(make("span", "font-size: 13px; line-height: 1.35;", t("settings.sbHint")));
+    sbCard.appendChild(sbLine);
+    const categoryGrid = make("div", "display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; margin-top: 6px;");
     for (const category of SB_CATEGORIES) {
       const categoryLine = row();
-      const categoryBox = make("input");
-      categoryBox.type = "checkbox";
+      const categoryBox = checkbox(null, config.sbCategories.includes(category));
       categoryBox.dataset.category = category;
-      categoryBox.checked = config.sbCategories.includes(category);
       categoryBox.disabled = !config.sbEnabled;
+      categoryBox.style.opacity = config.sbEnabled ? "1" : ".45";
       categoryLine.appendChild(categoryBox);
       categoryLine.appendChild(make("span", "font-size: 13px;", t("sb.cat." + category)));
       categoryGrid.appendChild(categoryLine);
     }
-    modal.appendChild(categoryGrid);
-    modal.appendChild(sectionTitle(t("settings.diagnostics")));
-    const diagnostics = make("div", "display: flex; gap: 8px; flex-wrap: wrap;");
-    diagnostics.appendChild(actionButton("yt-sub-copy", t("settings.copyDiagnostics")));
-    diagnostics.appendChild(actionButton("yt-sub-report", t("settings.reportIssue")));
-    modal.appendChild(diagnostics);
-    modal.appendChild(sectionTitle(t("settings.colors")));
-    const colors = make("div", "font-size: 12px; color: #aaa; line-height: 1.6;");
-    const colorLine = (color, name, desc) => {
-      if (colors.childNodes.length) colors.appendChild(document.createElement("br"));
-      colors.appendChild(make("span", `color: ${color}; font-weight: bold;`, name));
-      colors.appendChild(document.createTextNode(` — ${desc}`));
-    };
-    colorLine("#3ea6ff", t("settings.colorManual"), t("settings.colorManualDesc"));
-    colorLine("#fff", t("settings.colorAuto"), t("settings.colorAutoDesc"));
-    colorLine("#ff9800", t("settings.colorVot"), t("settings.colorVotDesc"));
-    modal.appendChild(colors);
+    sbCard.appendChild(categoryGrid);
+    modal.appendChild(sbCard);
+    const diagCard = card(t("settings.diagnostics"), "github");
+    const devLine = row();
+    const devBox = checkbox("yt-sub-devmode", config.devMode);
+    devLine.appendChild(devBox);
+    devLine.appendChild(make("span", "font-size: 13px;", t("settings.devModeHint")));
+    diagCard.appendChild(devLine);
+    const diagnostics = make("div", "display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;");
+    diagnostics.appendChild(actionButton("yt-sub-copy", t("settings.copyDiagnostics"), "clipboard"));
+    diagnostics.appendChild(actionButton("yt-sub-report", t("settings.reportIssue"), "bug", true));
+    diagnostics.appendChild(actionButton("yt-sub-idea", t("settings.suggestIdea"), "lightbulb", true));
+    diagCard.appendChild(diagnostics);
+    modal.appendChild(diagCard);
+    modal.appendChild(make("div", "margin-top: 10px; text-align: right; font-size: 11px; color: #555;", "v" + GM_info.script.version));
     overlay.appendChild(modal);
     document.body.appendChild(overlay);
     const closeModal = () => overlay.remove();
@@ -1337,7 +1462,7 @@ ${p.text}`).join("\n\n");
         savePlacement(e.target.value);
         config.expanded = false;
         renderUI();
-        closeModal();
+        openSettingsModal();
       };
     });
     document.getElementById("yt-sub-language").onchange = (e) => {
@@ -1350,6 +1475,7 @@ ${p.text}`).join("\n\n");
       saveSbEnabled(e.target.checked);
       categoryGrid.querySelectorAll("input").forEach((box) => {
         box.disabled = !e.target.checked;
+        box.style.opacity = e.target.checked ? "1" : ".45";
       });
     };
     categoryGrid.querySelectorAll("input").forEach((box) => {
@@ -1365,6 +1491,9 @@ ${p.text}`).join("\n\n");
     document.getElementById("yt-sub-report").onclick = async () => {
       await copyDiagnostics();
       window.open(ISSUE_URL, "_blank", "noopener");
+    };
+    document.getElementById("yt-sub-idea").onclick = () => {
+      window.open(IDEA_URL, "_blank", "noopener");
     };
   }
 

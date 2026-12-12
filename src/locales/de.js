@@ -33,6 +33,8 @@ export default {
     'settings.colorVot': 'Orange',
     'settings.colorVotDesc': 'VOT',
     'settings.language': 'Sprache',
+    'settings.sectionInterface': 'Oberfläche',
+    'settings.suggestIdea': 'Idee vorschlagen',
     'settings.devMode': 'Entwicklermodus',
     'settings.devModeHint': 'Diagnose auf der Seite anzeigen',
     'settings.diagnostics': 'Diagnose',

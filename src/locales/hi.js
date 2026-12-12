@@ -33,6 +33,8 @@ export default {
     'settings.colorVot': 'नारंगी',
     'settings.colorVotDesc': 'VOT',
     'settings.language': 'भाषा',
+    'settings.sectionInterface': 'इंटरफ़ेस',
+    'settings.suggestIdea': 'आइडिया सुझाएँ',
     'settings.devMode': 'डेवलपर मोड',
     'settings.devModeHint': 'पेज पर डायग्नोस्टिक्स दिखाएँ',
     'settings.diagnostics': 'डायग्नोस्टिक्स',

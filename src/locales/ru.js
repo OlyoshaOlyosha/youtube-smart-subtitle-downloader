@@ -33,6 +33,8 @@ export default {
     'settings.colorVot': 'Оранжевый',
     'settings.colorVotDesc': 'VOT',
     'settings.language': 'Язык',
+    'settings.sectionInterface': 'Интерфейс',
+    'settings.suggestIdea': 'Предложить идею',
     'settings.devMode': 'Режим разработчика',
     'settings.devModeHint': 'Показывать диагностику на странице',
     'settings.diagnostics': 'Диагностика',

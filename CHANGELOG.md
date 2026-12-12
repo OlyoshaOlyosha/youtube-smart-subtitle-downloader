@@ -7,6 +7,8 @@ All notable changes to this project are documented here.
 ### Added
 
 - Optional SponsorBlock filter: downloaded native captions skip the segments the user selects (sponsor, self-promotion, intro, outro, interaction, music off-topic and more). Off by default; the video ID is hashed before the request, so the server never learns which video is watched.
+- Redesigned settings modal grouped into Interface, SponsorBlock and Diagnostics cards, with icons and a "Suggest an idea" button.
+- The settings modal stays open and re-renders when the language or the panel placement changes.
 
 ## [1.1.0] - 2026-12-12
 

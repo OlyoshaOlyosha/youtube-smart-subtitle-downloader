@@ -33,6 +33,8 @@ export default {
     'settings.colorVot': 'Naranja',
     'settings.colorVotDesc': 'VOT',
     'settings.language': 'Idioma',
+    'settings.sectionInterface': 'Interfaz',
+    'settings.suggestIdea': 'Sugerir una idea',
     'settings.devMode': 'Modo desarrollador',
     'settings.devModeHint': 'Mostrar diagnóstico en la página',
     'settings.diagnostics': 'Diagnóstico',
