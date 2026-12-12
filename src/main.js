@@ -5,13 +5,25 @@ import { state } from './state.js';
 import { config } from './settings.js';
 import { t } from './i18n.js';
 import { isShortsPage, getCurrentVideoId, getPlayerResponse } from './youtube.js';
+import { logLine } from './diagnostics.js';
+import { showToast } from './toast.js';
+
+// One bad selector or API change should surface as a toast, not a dead click.
+const safe = (label, fn) => {
+    try {
+        return fn();
+    } catch (e) {
+        logLine(`${label} failed: ${e.message}`);
+        showToast(`${label} failed: ${e.message}`);
+    }
+};
 
 installInterceptors();
 setVotChangeHandler(() => {
     if (state.uiContainer) renderUI();
 });
 
-GM_registerMenuCommand(t('settings.menu'), openSettingsModal);
+GM_registerMenuCommand(t('settings.menu'), () => safe('settings', openSettingsModal));
 
 let shortsObserver = null;
 let shortsDebounce = null;
@@ -73,8 +85,8 @@ function observeShortsNavigation() {
 function init() {
     clearTimedTextUrls();
     setTimeout(() => {
-        fetchNativeCaptions();
-        renderUI();
+        safe('captions', fetchNativeCaptions);
+        safe('ui', renderUI);
         observeShortsNavigation();
     }, 1500);
 }

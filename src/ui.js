@@ -3,6 +3,10 @@ import { config, saveFormat, savePlacement, saveDevMode } from './settings.js';
 import { t, locales, languageNames, getLanguage, setLanguage } from './i18n.js';
 import { isShortsPage } from './youtube.js';
 import { processAndDownload } from './download.js';
+import { showToast } from './toast.js';
+import { copyDiagnostics } from './diagnostics.js';
+
+const ISSUE_URL = 'https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/issues/new?template=bug_report.yml';
 
 export function renderUI() {
     if (state.uiContainer) state.uiContainer.remove();
@@ -48,12 +52,17 @@ export function renderUI() {
 
     const formatSelect = document.createElement('select');
     formatSelect.style.cssText = `background: transparent; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 2px 4px; font-size: 12px; cursor: pointer; outline: none;`;
-    formatSelect.innerHTML = '<option value="txt">TXT</option><option value="srt">SRT</option>';
+    for (const value of ['txt', 'srt']) {
+        const option = document.createElement('option');
+        option.value = value;
+        option.textContent = value.toUpperCase();
+        formatSelect.appendChild(option);
+    }
     formatSelect.value = config.format;
     formatSelect.onchange = (e) => saveFormat(e.target.value);
 
     const settingsBtn = document.createElement('button');
-    settingsBtn.innerHTML = '⚙️';
+    settingsBtn.textContent = '⚙️';
     settingsBtn.title = t('settings.menu');
     settingsBtn.style.cssText = `background: none; border: none; color: #aaa; cursor: pointer; font-size: 14px; padding: 0;`;
     settingsBtn.onclick = openSettingsModal;
@@ -216,39 +225,83 @@ export function openSettingsModal() {
     overlay.id = 'yt-sub-settings-modal';
     overlay.style.cssText = `position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); z-index: 9999999; display: flex; align-items: center; justify-content: center; font-family: 'Roboto', sans-serif; color: #fff;`;
     const modal = document.createElement('div');
-    modal.style.cssText = `background: #212121; border-radius: 12px; padding: 20px; width: 340px; box-shadow: 0 20px 60px rgba(0,0,0,0.6);`;
-    // Static markup; the only interpolated values are our own locale strings.
-    // eslint-disable-next-line no-unsanitized/property
-    modal.innerHTML = `
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-            <h2 style="margin: 0; font-size: 16px; font-weight: 500;">${t('settings.title')}</h2>
-            <button id="yt-sub-close" style="background: none; border: none; color: #aaa; font-size: 18px; cursor: pointer;">✖</button>
-        </div>
-        <h3 style="font-size: 12px; color: #aaa; text-transform: uppercase; margin: 12px 0 8px;">${t('settings.placement')}</h3>
-        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-bottom: 8px;">
-            <input type="radio" name="placement" value="likes" ${config.placement === 'likes' ? 'checked' : ''}>
-            <span style="font-size: 14px;">${t('settings.placementLikes')}</span>
-        </label>
-        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-            <input type="radio" name="placement" value="middle" ${config.placement === 'middle' ? 'checked' : ''}>
-            <span style="font-size: 14px;">${t('settings.placementMiddle')}</span>
-        </label>
-        <h3 style="font-size: 12px; color: #aaa; text-transform: uppercase; margin: 20px 0 8px;">${t('settings.language')}</h3>
-        <select id="yt-sub-language" style="background: #181818; color: #fff; border: 1px solid #444; border-radius: 6px; padding: 6px 8px; width: 100%; font-size: 14px;">
-            ${Object.keys(locales).map(code => `<option value="${code}" ${getLanguage() === code ? 'selected' : ''}>${languageNames[code] || code}</option>`).join('')}
-        </select>
-        <h3 style="font-size: 12px; color: #aaa; text-transform: uppercase; margin: 20px 0 8px;">${t('settings.devMode')}</h3>
-        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-            <input type="checkbox" id="yt-sub-devmode" ${config.devMode ? 'checked' : ''}>
-            <span style="font-size: 14px;">${t('settings.devModeHint')}</span>
-        </label>
-        <h3 style="font-size: 12px; color: #aaa; text-transform: uppercase; margin: 20px 0 8px;">${t('settings.colors')}</h3>
-        <div style="font-size: 12px; color: #aaa; line-height: 1.6;">
-            <span style="color: #3ea6ff; font-weight: bold;">${t('settings.colorManual')}</span> — ${t('settings.colorManualDesc')}<br>
-            <span style="color: #fff; font-weight: bold;">${t('settings.colorAuto')}</span> — ${t('settings.colorAutoDesc')}<br>
-            <span style="color: #ff9800; font-weight: bold;">${t('settings.colorVot')}</span> — ${t('settings.colorVotDesc')}
-        </div>
-    `;
+    modal.style.cssText = `background: #212121; border-radius: 12px; padding: 20px; width: 340px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); max-height: 90vh; overflow-y: auto;`;
+    // Built with DOM APIs, not innerHTML: YouTube's Trusted Types policy rejects string HTML in Chrome.
+    const make = (tag, style, text) => {
+        const node = document.createElement(tag);
+        if (style) node.style.cssText = style;
+        if (text != null) node.textContent = text;
+        return node;
+    };
+    const sectionTitle = (text) => make('h3', 'font-size: 12px; color: #aaa; text-transform: uppercase; margin: 20px 0 8px;', text);
+    const row = (extra = '') => make('label', 'display: flex; align-items: center; gap: 8px; cursor: pointer;' + extra);
+    const actionButton = (id, text) => {
+        const node = make('button', 'background: #181818; color: #fff; border: 1px solid #444; border-radius: 6px; padding: 6px 10px; font-size: 13px; cursor: pointer;', text);
+        node.id = id;
+        return node;
+    };
+
+    const header = make('div', 'display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;');
+    header.appendChild(make('h2', 'margin: 0; font-size: 16px; font-weight: 500;', t('settings.title')));
+    const closeBtn = make('button', 'background: none; border: none; color: #aaa; font-size: 18px; cursor: pointer;', '✖');
+    closeBtn.id = 'yt-sub-close';
+    header.appendChild(closeBtn);
+    modal.appendChild(header);
+
+    modal.appendChild(make('h3', 'font-size: 12px; color: #aaa; text-transform: uppercase; margin: 12px 0 8px;', t('settings.placement')));
+    for (const [value, label, margin] of [
+        ['likes', t('settings.placementLikes'), 'margin-bottom: 8px;'],
+        ['middle', t('settings.placementMiddle'), '']
+    ]) {
+        const line = row(margin);
+        const radio = make('input');
+        radio.type = 'radio';
+        radio.name = 'placement';
+        radio.value = value;
+        radio.checked = config.placement === value;
+        line.appendChild(radio);
+        line.appendChild(make('span', 'font-size: 14px;', label));
+        modal.appendChild(line);
+    }
+
+    modal.appendChild(sectionTitle(t('settings.language')));
+    const langSelect = make('select', 'background: #181818; color: #fff; border: 1px solid #444; border-radius: 6px; padding: 6px 8px; width: 100%; font-size: 14px;');
+    langSelect.id = 'yt-sub-language';
+    for (const code of Object.keys(locales)) {
+        const option = make('option', '', languageNames[code] || code);
+        option.value = code;
+        option.selected = getLanguage() === code;
+        langSelect.appendChild(option);
+    }
+    modal.appendChild(langSelect);
+
+    modal.appendChild(sectionTitle(t('settings.devMode')));
+    const devLine = row();
+    const devBox = make('input');
+    devBox.type = 'checkbox';
+    devBox.id = 'yt-sub-devmode';
+    devBox.checked = config.devMode;
+    devLine.appendChild(devBox);
+    devLine.appendChild(make('span', 'font-size: 14px;', t('settings.devModeHint')));
+    modal.appendChild(devLine);
+
+    modal.appendChild(sectionTitle(t('settings.diagnostics')));
+    const diagnostics = make('div', 'display: flex; gap: 8px; flex-wrap: wrap;');
+    diagnostics.appendChild(actionButton('yt-sub-copy', t('settings.copyDiagnostics')));
+    diagnostics.appendChild(actionButton('yt-sub-report', t('settings.reportIssue')));
+    modal.appendChild(diagnostics);
+
+    modal.appendChild(sectionTitle(t('settings.colors')));
+    const colors = make('div', 'font-size: 12px; color: #aaa; line-height: 1.6;');
+    const colorLine = (color, name, desc) => {
+        if (colors.childNodes.length) colors.appendChild(document.createElement('br'));
+        colors.appendChild(make('span', `color: ${color}; font-weight: bold;`, name));
+        colors.appendChild(document.createTextNode(` — ${desc}`));
+    };
+    colorLine('#3ea6ff', t('settings.colorManual'), t('settings.colorManualDesc'));
+    colorLine('#fff', t('settings.colorAuto'), t('settings.colorAutoDesc'));
+    colorLine('#ff9800', t('settings.colorVot'), t('settings.colorVotDesc'));
+    modal.appendChild(colors);
     overlay.appendChild(modal);
     document.body.appendChild(overlay);
 
@@ -272,4 +325,14 @@ export function openSettingsModal() {
     };
 
     document.getElementById('yt-sub-devmode').onchange = (e) => saveDevMode(e.target.checked);
+
+    document.getElementById('yt-sub-copy').onclick = async () => {
+        const ok = await copyDiagnostics();
+        showToast(t(ok ? 'notify.copied' : 'notify.copyFailed'));
+    };
+
+    document.getElementById('yt-sub-report').onclick = async () => {
+        await copyDiagnostics();
+        window.open(ISSUE_URL, '_blank', 'noopener');
+    };
 }

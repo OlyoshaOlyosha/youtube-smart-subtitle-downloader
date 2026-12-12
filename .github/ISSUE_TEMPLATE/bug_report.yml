@@ -18,6 +18,15 @@ body:
       required: true
 
   - type: input
+    id: version
+    attributes:
+      label: Script version
+      description: Shown in Tampermonkey's dashboard or in the settings dialog.
+      placeholder: the version shown in Tampermonkey's dashboard
+    validations:
+      required: true
+
+  - type: input
     id: tampermonkey
     attributes:
       label: Tampermonkey version
@@ -28,10 +37,8 @@ body:
   - type: input
     id: link
     attributes:
-      label: Video or Short link
-      placeholder: https://www.youtube.com/watch?v=...
-    validations:
-      required: true
+      label: Video or Short link (optional)
+      description: Helps reproduce the problem. Skip it if you do not want to share the video.
 
   - type: input
     id: language

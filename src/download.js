@@ -4,6 +4,7 @@ import { getTimedTextUrl, getTimedTextRequest, getTimedTextVideoIds, extractPot,
 import { getCurrentVideoId } from './youtube.js';
 import { parseJSON3, parseXML, cleanToTXT, formatTimeSRT } from './parsers.js';
 import { showToast } from './toast.js';
+import { logLine } from './diagnostics.js';
 
 const notify = (msg) => {
     showToast(msg);
@@ -12,7 +13,7 @@ const notify = (msg) => {
 
 // Always logged; mirrored on the page when developer mode is on.
 const debug = (msg) => {
-    console.log('[Sub]', msg);
+    logLine(msg);
     if (config.devMode) showToast('[dev] ' + msg);
 };
 
@@ -125,7 +126,7 @@ export async function processAndDownload(captionObj, btnElement) {
     debug(`Video: ${videoId}, timedtext ids: ${getTimedTextVideoIds().join(', ') || 'none'}, pot: ${pot ? pot.substring(0, 10) + '...' : 'none'}, player method: ${playerRequest ? playerRequest.method : 'none'}`);
 
     if (!pot) {
-        console.log('[Sub] PoToken missing. Attempting to auto-enable subtitles to capture it...');
+        logLine('PoToken missing. Attempting to auto-enable subtitles to capture it...');
         const ccBtn = findCaptionsButton();
         const wasOn = ccBtn ? captionsOn(ccBtn) : false;
         const ccLabel = ccBtn ? (ccBtn.getAttribute('aria-label') || '') : '';
@@ -177,12 +178,12 @@ export async function processAndDownload(captionObj, btnElement) {
     if (!fetchUrl.includes('c=WEB')) fetchUrl += '&c=WEB';
 
     if (pot) {
-        console.log('[Sub] Appended PoToken to URL:', pot.substring(0, 10) + '...');
+        logLine('Appended PoToken to URL: ' + pot.substring(0, 10) + '...');
     } else {
         console.warn('[Sub] PoToken still not found. Fetching baseUrl (may be empty).');
     }
 
-    console.log('[Sub] Fetching URL:', fetchUrl);
+    logLine('Fetching URL: ' + fetchUrl);
 
     // Resolve instead of reject on failure: the caller always has to reset the button.
     const fetchCaptionText = (url, method = 'GET', body = null) => new Promise((resolve) => {
@@ -209,7 +210,7 @@ export async function processAndDownload(captionObj, btnElement) {
     // differs from what the player itself asks for. Retry exactly like the
     // player (same URL, method and body) to tell a script bug from an empty source.
     if (result.status === 200 && !result.text.trim() && playerRequest) {
-        console.log('[Sub] Empty body. Retrying exactly like the player:', playerRequest.method, playerRequest.url);
+        logLine('Empty body. Retrying exactly like the player: ' + playerRequest.method + ' ' + playerRequest.url);
         result = await fetchCaptionText(playerRequest.url, playerRequest.method, playerRequest.body);
         debug(`Retry like the player: ${result.status}, length ${result.text.length}`);
     }

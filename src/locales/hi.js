@@ -34,5 +34,10 @@ export default {
     'settings.colorVotDesc': 'VOT',
     'settings.language': 'भाषा',
     'settings.devMode': 'डेवलपर मोड',
-    'settings.devModeHint': 'पेज पर डायग्नोस्टिक्स दिखाएँ'
+    'settings.devModeHint': 'पेज पर डायग्नोस्टिक्स दिखाएँ',
+    'settings.diagnostics': 'डायग्नोस्टिक्स',
+    'settings.copyDiagnostics': 'डायग्नोस्टिक्स कॉपी करें',
+    'settings.reportIssue': 'समस्या की रिपोर्ट करें',
+    'notify.copied': 'डायग्नोस्टिक्स कॉपी हो गया - इसे issue में पेस्ट करें',
+    'notify.copyFailed': 'डायग्नोस्टिक्स कॉपी नहीं हो सका'
 };

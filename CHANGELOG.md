@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented here.
 
+## [1.1.0] - 2026-12-12
+
+### Added
+
+- Diagnostics in the settings: a log buffer of the last 30 `[Sub]` lines, a "Copy diagnostics" button (PoToken and signature values are masked) and a "Report an issue" button that copies them and opens the bug report form.
+- The `[Sub]` console output is printed only in developer mode; the buffer fills either way.
+
+### Changed
+
+- The subtitle panel is placed left of the likes by default.
+
+### Fixed
+
+- The panel and the settings did not render at all in Chrome: YouTube enforces Trusted Types and rejects string HTML in `innerHTML`. The UI is now built with DOM APIs.
+
 ## [1.0.2] - 2026-12-10
 
 ### Added

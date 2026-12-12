@@ -3,7 +3,7 @@
 // @namespace    https://github.com/OlyoshaOlyosha
 // @description  Compact subtitle list for YouTube videos and Shorts with TXT/SRT download, PoToken capture and support for captions from the VOT voice-translation script.
 // @author       OlyoshaOlyosha
-// @version      1.0.2
+// @version      1.1.0
 // @license      MIT
 // @icon         https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/img/icon.svg
 // @homepageURL  https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader
@@ -61,7 +61,12 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Language",
     "settings.devMode": "Developer mode",
-    "settings.devModeHint": "Show diagnostics on the page"
+    "settings.devModeHint": "Show diagnostics on the page",
+    "settings.diagnostics": "Diagnostics",
+    "settings.copyDiagnostics": "Copy diagnostics",
+    "settings.reportIssue": "Report an issue",
+    "notify.copied": "Diagnostics copied - paste them into the issue",
+    "notify.copyFailed": "Could not copy the diagnostics"
   };
 
   // src/locales/ru.js
@@ -97,7 +102,12 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Язык",
     "settings.devMode": "Режим разработчика",
-    "settings.devModeHint": "Показывать диагностику на странице"
+    "settings.devModeHint": "Показывать диагностику на странице",
+    "settings.diagnostics": "Диагностика",
+    "settings.copyDiagnostics": "Скопировать диагностику",
+    "settings.reportIssue": "Сообщить о проблеме",
+    "notify.copied": "Диагностика скопирована — вставь её в issue",
+    "notify.copyFailed": "Не удалось скопировать диагностику"
   };
 
   // src/locales/es.js
@@ -133,7 +143,12 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Idioma",
     "settings.devMode": "Modo desarrollador",
-    "settings.devModeHint": "Mostrar diagnóstico en la página"
+    "settings.devModeHint": "Mostrar diagnóstico en la página",
+    "settings.diagnostics": "Diagnóstico",
+    "settings.copyDiagnostics": "Copiar diagnóstico",
+    "settings.reportIssue": "Informar de un problema",
+    "notify.copied": "Diagnóstico copiado: pégalo en la incidencia",
+    "notify.copyFailed": "No se pudo copiar el diagnóstico"
   };
 
   // src/locales/pt.js
@@ -169,7 +184,12 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Idioma",
     "settings.devMode": "Modo desenvolvedor",
-    "settings.devModeHint": "Mostrar diagnóstico na página"
+    "settings.devModeHint": "Mostrar diagnóstico na página",
+    "settings.diagnostics": "Diagnóstico",
+    "settings.copyDiagnostics": "Copiar diagnóstico",
+    "settings.reportIssue": "Reportar um problema",
+    "notify.copied": "Diagnóstico copiado: cole na issue",
+    "notify.copyFailed": "Não foi possível copiar o diagnóstico"
   };
 
   // src/locales/hi.js
@@ -205,7 +225,12 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "भाषा",
     "settings.devMode": "डेवलपर मोड",
-    "settings.devModeHint": "पेज पर डायग्नोस्टिक्स दिखाएँ"
+    "settings.devModeHint": "पेज पर डायग्नोस्टिक्स दिखाएँ",
+    "settings.diagnostics": "डायग्नोस्टिक्स",
+    "settings.copyDiagnostics": "डायग्नोस्टिक्स कॉपी करें",
+    "settings.reportIssue": "समस्या की रिपोर्ट करें",
+    "notify.copied": "डायग्नोस्टिक्स कॉपी हो गया - इसे issue में पेस्ट करें",
+    "notify.copyFailed": "डायग्नोस्टिक्स कॉपी नहीं हो सका"
   };
 
   // src/locales/id.js
@@ -241,7 +266,12 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Bahasa",
     "settings.devMode": "Mode pengembang",
-    "settings.devModeHint": "Tampilkan diagnostik di halaman"
+    "settings.devModeHint": "Tampilkan diagnostik di halaman",
+    "settings.diagnostics": "Diagnostik",
+    "settings.copyDiagnostics": "Salin diagnostik",
+    "settings.reportIssue": "Laporkan masalah",
+    "notify.copied": "Diagnostik disalin - tempel ke issue",
+    "notify.copyFailed": "Gagal menyalin diagnostik"
   };
 
   // src/locales/de.js
@@ -277,7 +307,12 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Sprache",
     "settings.devMode": "Entwicklermodus",
-    "settings.devModeHint": "Diagnose auf der Seite anzeigen"
+    "settings.devModeHint": "Diagnose auf der Seite anzeigen",
+    "settings.diagnostics": "Diagnose",
+    "settings.copyDiagnostics": "Diagnose kopieren",
+    "settings.reportIssue": "Problem melden",
+    "notify.copied": "Diagnose kopiert - in das Issue einfügen",
+    "notify.copyFailed": "Diagnose konnte nicht kopiert werden"
   };
 
   // src/locales/fr.js
@@ -313,7 +348,12 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Langue",
     "settings.devMode": "Mode développeur",
-    "settings.devModeHint": "Afficher les diagnostics sur la page"
+    "settings.devModeHint": "Afficher les diagnostics sur la page",
+    "settings.diagnostics": "Diagnostic",
+    "settings.copyDiagnostics": "Copier le diagnostic",
+    "settings.reportIssue": "Signaler un problème",
+    "notify.copied": "Diagnostic copié - collez-le dans l’issue",
+    "notify.copyFailed": "Impossible de copier le diagnostic"
   };
 
   // src/i18n.js
@@ -350,6 +390,60 @@
     return text;
   }
 
+  // src/settings.js
+  var config = {
+    format: GM_getValue("subFormat", "txt"),
+    placement: GM_getValue("subPlacement", "likes"),
+    devMode: GM_getValue("devMode", false),
+    expanded: false
+  };
+  function saveFormat(value) {
+    config.format = value;
+    GM_setValue("subFormat", value);
+  }
+  function savePlacement(value) {
+    config.placement = value;
+    GM_setValue("subPlacement", value);
+  }
+  function saveDevMode(value) {
+    config.devMode = value;
+    GM_setValue("devMode", value);
+  }
+
+  // src/diagnostics.js
+  var MAX_LINES = 30;
+  var buffer = [];
+  var logLine = (msg) => {
+    if (config.devMode) console.log("[Sub]", msg);
+    buffer.push(String(msg));
+    if (buffer.length > MAX_LINES) buffer.shift();
+  };
+  var sanitize = (text) => text.replace(/([?&]pot=)[^&\s]+/g, "$1***").replace(/([?&]signature=)[^&\s]+/g, "$1***");
+  var getDiagnostics = () => sanitize([
+    `${GM_info.script.name} ${GM_info.script.version}`,
+    `${GM_info.scriptHandler} ${GM_info.scriptHandlerVersion || ""}`.trim(),
+    navigator.userAgent,
+    `Page: ${location.href}`,
+    "",
+    ...buffer
+  ].join("\n"));
+  var copyDiagnostics = async () => {
+    const text = getDiagnostics();
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.cssText = "position: fixed; opacity: 0;";
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      return ok;
+    }
+  };
+
   // src/intercept.js
   var timedTextUrls = /* @__PURE__ */ new Map();
   var votChangeHandler = () => {
@@ -382,7 +476,7 @@
             const entry = { url: urlStr, method: (method || "GET").toUpperCase(), body: null };
             timedTextUrls.set(videoId, entry);
             this.__subTimedText = entry;
-            console.log("[Sub] Intercepted PoToken URL (XHR) for video:", videoId, "method:", entry.method);
+            logLine("Intercepted PoToken URL (XHR) for video: " + videoId + " method: " + entry.method);
           }
         } catch (e) {
           console.error("[Sub] XHR URL parse error:", e);
@@ -405,7 +499,7 @@
           const videoId = urlObj.searchParams.get("v");
           if (videoId) {
             timedTextUrls.set(videoId, { url });
-            console.log("[Sub] Intercepted PoToken URL (fetch) for video:", videoId);
+            logLine("Intercepted PoToken URL (fetch) for video: " + videoId);
           }
         } catch (e) {
           console.error("[Sub] Fetch URL parse error:", e);
@@ -496,26 +590,6 @@
     });
   }
 
-  // src/settings.js
-  var config = {
-    format: GM_getValue("subFormat", "txt"),
-    placement: GM_getValue("subPlacement", "middle"),
-    devMode: GM_getValue("devMode", false),
-    expanded: false
-  };
-  function saveFormat(value) {
-    config.format = value;
-    GM_setValue("subFormat", value);
-  }
-  function savePlacement(value) {
-    config.placement = value;
-    GM_setValue("subPlacement", value);
-  }
-  function saveDevMode(value) {
-    config.devMode = value;
-    GM_setValue("devMode", value);
-  }
-
   // src/parsers.js
   function parseJSON3(text) {
     try {
@@ -600,7 +674,7 @@ ${content}
     GM_notification({ text: msg, title: t("app.shortName"), timeout: 3e3 });
   };
   var debug = (msg) => {
-    console.log("[Sub]", msg);
+    logLine(msg);
     if (config.devMode) showToast("[dev] " + msg);
   };
   var findCaptionsButton = () => document.querySelector(".ytp-subtitles-button") || document.querySelector('button[aria-keyshortcuts="c"]') || document.querySelector('button[aria-label*="убтитр" i]') || document.querySelector('button[aria-label*="caption" i]');
@@ -686,7 +760,7 @@ ${p.text}`).join("\n\n");
     let pot = playerRequest ? extractPot(playerRequest.url) : null;
     debug(`Video: ${videoId}, timedtext ids: ${getTimedTextVideoIds().join(", ") || "none"}, pot: ${pot ? pot.substring(0, 10) + "..." : "none"}, player method: ${playerRequest ? playerRequest.method : "none"}`);
     if (!pot) {
-      console.log("[Sub] PoToken missing. Attempting to auto-enable subtitles to capture it...");
+      logLine("PoToken missing. Attempting to auto-enable subtitles to capture it...");
       const ccBtn = findCaptionsButton();
       const wasOn = ccBtn ? captionsOn(ccBtn) : false;
       const ccLabel = ccBtn ? ccBtn.getAttribute("aria-label") || "" : "";
@@ -725,11 +799,11 @@ ${p.text}`).join("\n\n");
     if (!fetchUrl.includes("fromExt=")) fetchUrl += "&fromExt=true";
     if (!fetchUrl.includes("c=WEB")) fetchUrl += "&c=WEB";
     if (pot) {
-      console.log("[Sub] Appended PoToken to URL:", pot.substring(0, 10) + "...");
+      logLine("Appended PoToken to URL: " + pot.substring(0, 10) + "...");
     } else {
       console.warn("[Sub] PoToken still not found. Fetching baseUrl (may be empty).");
     }
-    console.log("[Sub] Fetching URL:", fetchUrl);
+    logLine("Fetching URL: " + fetchUrl);
     const fetchCaptionText = (url, method = "GET", body = null) => new Promise((resolve) => {
       GM_xmlhttpRequest({
         method,
@@ -749,7 +823,7 @@ ${p.text}`).join("\n\n");
     let result = await fetchCaptionText(fetchUrl);
     debug(`Response: ${result.status}, length ${result.text.length}`);
     if (result.status === 200 && !result.text.trim() && playerRequest) {
-      console.log("[Sub] Empty body. Retrying exactly like the player:", playerRequest.method, playerRequest.url);
+      logLine("Empty body. Retrying exactly like the player: " + playerRequest.method + " " + playerRequest.url);
       result = await fetchCaptionText(playerRequest.url, playerRequest.method, playerRequest.body);
       debug(`Retry like the player: ${result.status}, length ${result.text.length}`);
     }
@@ -776,6 +850,7 @@ ${p.text}`).join("\n\n");
   }
 
   // src/ui.js
+  var ISSUE_URL = "https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/issues/new?template=bug_report.yml";
   function renderUI() {
     if (state.uiContainer) state.uiContainer.remove();
     const oldModal = document.getElementById("yt-sub-settings-modal");
@@ -812,11 +887,16 @@ ${p.text}`).join("\n\n");
     label.style.cssText = "font-size: 13px; color: #aaa;";
     const formatSelect = document.createElement("select");
     formatSelect.style.cssText = `background: transparent; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 2px 4px; font-size: 12px; cursor: pointer; outline: none;`;
-    formatSelect.innerHTML = '<option value="txt">TXT</option><option value="srt">SRT</option>';
+    for (const value of ["txt", "srt"]) {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value.toUpperCase();
+      formatSelect.appendChild(option);
+    }
     formatSelect.value = config.format;
     formatSelect.onchange = (e) => saveFormat(e.target.value);
     const settingsBtn = document.createElement("button");
-    settingsBtn.innerHTML = "⚙️";
+    settingsBtn.textContent = "⚙️";
     settingsBtn.title = t("settings.menu");
     settingsBtn.style.cssText = `background: none; border: none; color: #aaa; cursor: pointer; font-size: 14px; padding: 0;`;
     settingsBtn.onclick = openSettingsModal;
@@ -964,37 +1044,76 @@ ${p.text}`).join("\n\n");
     overlay.id = "yt-sub-settings-modal";
     overlay.style.cssText = `position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); z-index: 9999999; display: flex; align-items: center; justify-content: center; font-family: 'Roboto', sans-serif; color: #fff;`;
     const modal = document.createElement("div");
-    modal.style.cssText = `background: #212121; border-radius: 12px; padding: 20px; width: 340px; box-shadow: 0 20px 60px rgba(0,0,0,0.6);`;
-    modal.innerHTML = `
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-            <h2 style="margin: 0; font-size: 16px; font-weight: 500;">${t("settings.title")}</h2>
-            <button id="yt-sub-close" style="background: none; border: none; color: #aaa; font-size: 18px; cursor: pointer;">✖</button>
-        </div>
-        <h3 style="font-size: 12px; color: #aaa; text-transform: uppercase; margin: 12px 0 8px;">${t("settings.placement")}</h3>
-        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-bottom: 8px;">
-            <input type="radio" name="placement" value="likes" ${config.placement === "likes" ? "checked" : ""}>
-            <span style="font-size: 14px;">${t("settings.placementLikes")}</span>
-        </label>
-        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-            <input type="radio" name="placement" value="middle" ${config.placement === "middle" ? "checked" : ""}>
-            <span style="font-size: 14px;">${t("settings.placementMiddle")}</span>
-        </label>
-        <h3 style="font-size: 12px; color: #aaa; text-transform: uppercase; margin: 20px 0 8px;">${t("settings.language")}</h3>
-        <select id="yt-sub-language" style="background: #181818; color: #fff; border: 1px solid #444; border-radius: 6px; padding: 6px 8px; width: 100%; font-size: 14px;">
-            ${Object.keys(locales).map((code) => `<option value="${code}" ${getLanguage() === code ? "selected" : ""}>${languageNames[code] || code}</option>`).join("")}
-        </select>
-        <h3 style="font-size: 12px; color: #aaa; text-transform: uppercase; margin: 20px 0 8px;">${t("settings.devMode")}</h3>
-        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-            <input type="checkbox" id="yt-sub-devmode" ${config.devMode ? "checked" : ""}>
-            <span style="font-size: 14px;">${t("settings.devModeHint")}</span>
-        </label>
-        <h3 style="font-size: 12px; color: #aaa; text-transform: uppercase; margin: 20px 0 8px;">${t("settings.colors")}</h3>
-        <div style="font-size: 12px; color: #aaa; line-height: 1.6;">
-            <span style="color: #3ea6ff; font-weight: bold;">${t("settings.colorManual")}</span> — ${t("settings.colorManualDesc")}<br>
-            <span style="color: #fff; font-weight: bold;">${t("settings.colorAuto")}</span> — ${t("settings.colorAutoDesc")}<br>
-            <span style="color: #ff9800; font-weight: bold;">${t("settings.colorVot")}</span> — ${t("settings.colorVotDesc")}
-        </div>
-    `;
+    modal.style.cssText = `background: #212121; border-radius: 12px; padding: 20px; width: 340px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); max-height: 90vh; overflow-y: auto;`;
+    const make = (tag, style, text) => {
+      const node = document.createElement(tag);
+      if (style) node.style.cssText = style;
+      if (text != null) node.textContent = text;
+      return node;
+    };
+    const sectionTitle = (text) => make("h3", "font-size: 12px; color: #aaa; text-transform: uppercase; margin: 20px 0 8px;", text);
+    const row = (extra = "") => make("label", "display: flex; align-items: center; gap: 8px; cursor: pointer;" + extra);
+    const actionButton = (id, text) => {
+      const node = make("button", "background: #181818; color: #fff; border: 1px solid #444; border-radius: 6px; padding: 6px 10px; font-size: 13px; cursor: pointer;", text);
+      node.id = id;
+      return node;
+    };
+    const header = make("div", "display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;");
+    header.appendChild(make("h2", "margin: 0; font-size: 16px; font-weight: 500;", t("settings.title")));
+    const closeBtn = make("button", "background: none; border: none; color: #aaa; font-size: 18px; cursor: pointer;", "✖");
+    closeBtn.id = "yt-sub-close";
+    header.appendChild(closeBtn);
+    modal.appendChild(header);
+    modal.appendChild(make("h3", "font-size: 12px; color: #aaa; text-transform: uppercase; margin: 12px 0 8px;", t("settings.placement")));
+    for (const [value, label, margin] of [
+      ["likes", t("settings.placementLikes"), "margin-bottom: 8px;"],
+      ["middle", t("settings.placementMiddle"), ""]
+    ]) {
+      const line = row(margin);
+      const radio = make("input");
+      radio.type = "radio";
+      radio.name = "placement";
+      radio.value = value;
+      radio.checked = config.placement === value;
+      line.appendChild(radio);
+      line.appendChild(make("span", "font-size: 14px;", label));
+      modal.appendChild(line);
+    }
+    modal.appendChild(sectionTitle(t("settings.language")));
+    const langSelect = make("select", "background: #181818; color: #fff; border: 1px solid #444; border-radius: 6px; padding: 6px 8px; width: 100%; font-size: 14px;");
+    langSelect.id = "yt-sub-language";
+    for (const code of Object.keys(locales)) {
+      const option = make("option", "", languageNames[code] || code);
+      option.value = code;
+      option.selected = getLanguage() === code;
+      langSelect.appendChild(option);
+    }
+    modal.appendChild(langSelect);
+    modal.appendChild(sectionTitle(t("settings.devMode")));
+    const devLine = row();
+    const devBox = make("input");
+    devBox.type = "checkbox";
+    devBox.id = "yt-sub-devmode";
+    devBox.checked = config.devMode;
+    devLine.appendChild(devBox);
+    devLine.appendChild(make("span", "font-size: 14px;", t("settings.devModeHint")));
+    modal.appendChild(devLine);
+    modal.appendChild(sectionTitle(t("settings.diagnostics")));
+    const diagnostics = make("div", "display: flex; gap: 8px; flex-wrap: wrap;");
+    diagnostics.appendChild(actionButton("yt-sub-copy", t("settings.copyDiagnostics")));
+    diagnostics.appendChild(actionButton("yt-sub-report", t("settings.reportIssue")));
+    modal.appendChild(diagnostics);
+    modal.appendChild(sectionTitle(t("settings.colors")));
+    const colors = make("div", "font-size: 12px; color: #aaa; line-height: 1.6;");
+    const colorLine = (color, name, desc) => {
+      if (colors.childNodes.length) colors.appendChild(document.createElement("br"));
+      colors.appendChild(make("span", `color: ${color}; font-weight: bold;`, name));
+      colors.appendChild(document.createTextNode(` — ${desc}`));
+    };
+    colorLine("#3ea6ff", t("settings.colorManual"), t("settings.colorManualDesc"));
+    colorLine("#fff", t("settings.colorAuto"), t("settings.colorAutoDesc"));
+    colorLine("#ff9800", t("settings.colorVot"), t("settings.colorVotDesc"));
+    modal.appendChild(colors);
     overlay.appendChild(modal);
     document.body.appendChild(overlay);
     const closeModal = () => overlay.remove();
@@ -1016,14 +1135,30 @@ ${p.text}`).join("\n\n");
       renderUI();
     };
     document.getElementById("yt-sub-devmode").onchange = (e) => saveDevMode(e.target.checked);
+    document.getElementById("yt-sub-copy").onclick = async () => {
+      const ok = await copyDiagnostics();
+      showToast(t(ok ? "notify.copied" : "notify.copyFailed"));
+    };
+    document.getElementById("yt-sub-report").onclick = async () => {
+      await copyDiagnostics();
+      window.open(ISSUE_URL, "_blank", "noopener");
+    };
   }
 
   // src/main.js
+  var safe = (label, fn) => {
+    try {
+      return fn();
+    } catch (e) {
+      logLine(`${label} failed: ${e.message}`);
+      showToast(`${label} failed: ${e.message}`);
+    }
+  };
   installInterceptors();
   setVotChangeHandler(() => {
     if (state.uiContainer) renderUI();
   });
-  GM_registerMenuCommand(t("settings.menu"), openSettingsModal);
+  GM_registerMenuCommand(t("settings.menu"), () => safe("settings", openSettingsModal));
   var shortsObserver = null;
   var shortsDebounce = null;
   var lastShortsId = null;
@@ -1078,8 +1213,8 @@ ${p.text}`).join("\n\n");
   function init() {
     clearTimedTextUrls();
     setTimeout(() => {
-      fetchNativeCaptions();
-      renderUI();
+      safe("captions", fetchNativeCaptions);
+      safe("ui", renderUI);
       observeShortsNavigation();
     }, 1500);
   }

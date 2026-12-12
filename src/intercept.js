@@ -1,5 +1,6 @@
 import { state } from './state.js';
 import { t } from './i18n.js';
+import { logLine } from './diagnostics.js';
 
 const timedTextUrls = new Map();
 let votChangeHandler = () => {};
@@ -35,7 +36,7 @@ export function installInterceptors() {
                     timedTextUrls.set(videoId, entry);
                     // Tag the XHR so send() can attach the request body to the same entry.
                     this.__subTimedText = entry;
-                    console.log('[Sub] Intercepted PoToken URL (XHR) for video:', videoId, 'method:', entry.method);
+                    logLine('Intercepted PoToken URL (XHR) for video: ' + videoId + ' method: ' + entry.method);
                 }
             } catch (e) {
                 console.error('[Sub] XHR URL parse error:', e);
@@ -60,7 +61,7 @@ export function installInterceptors() {
                 const videoId = urlObj.searchParams.get('v');
                 if (videoId) {
                     timedTextUrls.set(videoId, { url: url });
-                    console.log('[Sub] Intercepted PoToken URL (fetch) for video:', videoId);
+                    logLine('Intercepted PoToken URL (fetch) for video: ' + videoId);
                 }
             } catch (e) {
                 console.error('[Sub] Fetch URL parse error:', e);

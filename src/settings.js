@@ -1,6 +1,6 @@
 export const config = {
     format: GM_getValue('subFormat', 'txt'),
-    placement: GM_getValue('subPlacement', 'middle'),
+    placement: GM_getValue('subPlacement', 'likes'),
     devMode: GM_getValue('devMode', false),
     expanded: false
 };

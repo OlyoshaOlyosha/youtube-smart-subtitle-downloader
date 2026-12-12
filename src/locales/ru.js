@@ -34,5 +34,10 @@ export default {
     'settings.colorVotDesc': 'VOT',
     'settings.language': 'Язык',
     'settings.devMode': 'Режим разработчика',
-    'settings.devModeHint': 'Показывать диагностику на странице'
+    'settings.devModeHint': 'Показывать диагностику на странице',
+    'settings.diagnostics': 'Диагностика',
+    'settings.copyDiagnostics': 'Скопировать диагностику',
+    'settings.reportIssue': 'Сообщить о проблеме',
+    'notify.copied': 'Диагностика скопирована — вставь её в issue',
+    'notify.copyFailed': 'Не удалось скопировать диагностику'
 };

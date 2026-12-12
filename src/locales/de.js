@@ -34,5 +34,10 @@ export default {
     'settings.colorVotDesc': 'VOT',
     'settings.language': 'Sprache',
     'settings.devMode': 'Entwicklermodus',
-    'settings.devModeHint': 'Diagnose auf der Seite anzeigen'
+    'settings.devModeHint': 'Diagnose auf der Seite anzeigen',
+    'settings.diagnostics': 'Diagnose',
+    'settings.copyDiagnostics': 'Diagnose kopieren',
+    'settings.reportIssue': 'Problem melden',
+    'notify.copied': 'Diagnose kopiert - in das Issue einfügen',
+    'notify.copyFailed': 'Diagnose konnte nicht kopiert werden'
 };

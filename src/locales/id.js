@@ -34,5 +34,10 @@ export default {
     'settings.colorVotDesc': 'VOT',
     'settings.language': 'Bahasa',
     'settings.devMode': 'Mode pengembang',
-    'settings.devModeHint': 'Tampilkan diagnostik di halaman'
+    'settings.devModeHint': 'Tampilkan diagnostik di halaman',
+    'settings.diagnostics': 'Diagnostik',
+    'settings.copyDiagnostics': 'Salin diagnostik',
+    'settings.reportIssue': 'Laporkan masalah',
+    'notify.copied': 'Diagnostik disalin - tempel ke issue',
+    'notify.copyFailed': 'Gagal menyalin diagnostik'
 };
