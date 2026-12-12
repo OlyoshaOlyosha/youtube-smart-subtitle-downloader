@@ -5,7 +5,7 @@
 // @description  Compact subtitle list for YouTube videos and Shorts with TXT/SRT download, PoToken capture and support for captions from the VOT voice-translation script.
 // @description:ru Компактный список субтитров для видео и Shorts на YouTube со скачиванием в TXT/SRT, перехватом PoToken и поддержкой субтитров из скрипта голосового перевода VOT.
 // @author       OlyoshaOlyosha
-// @version      1.1.0
+// @version      1.2.0
 // @license      MIT
 // @icon         https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/img/icon.svg
 // @homepageURL  https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader
@@ -21,6 +21,7 @@
 // @run-at       document-start
 // @connect      youtube.com
 // @connect      googlevideo.com
+// @connect      sponsor.ajay.app
 // ==/UserScript==
 (() => {
   // src/state.js
@@ -68,7 +69,18 @@
     "settings.copyDiagnostics": "Copy diagnostics",
     "settings.reportIssue": "Report an issue",
     "notify.copied": "Diagnostics copied - paste them into the issue",
-    "notify.copyFailed": "Could not copy the diagnostics"
+    "notify.copyFailed": "Could not copy the diagnostics",
+    "settings.sbHint": "Skip SponsorBlock segments when downloading (native captions only)",
+    "sb.cat.sponsor": "Sponsor",
+    "sb.cat.selfpromo": "Self-promotion",
+    "sb.cat.exclusive_access": "Exclusive access",
+    "sb.cat.interaction": "Interaction",
+    "sb.cat.intro": "Intro",
+    "sb.cat.outro": "Outro",
+    "sb.cat.preview": "Preview",
+    "sb.cat.hook": "Hook",
+    "sb.cat.filler": "Filler",
+    "sb.cat.music_offtopic": "Music off-topic"
   };
 
   // src/locales/ru.js
@@ -109,7 +121,18 @@
     "settings.copyDiagnostics": "Скопировать диагностику",
     "settings.reportIssue": "Сообщить о проблеме",
     "notify.copied": "Диагностика скопирована — вставь её в issue",
-    "notify.copyFailed": "Не удалось скопировать диагностику"
+    "notify.copyFailed": "Не удалось скопировать диагностику",
+    "settings.sbHint": "Пропускать сегменты SponsorBlock при скачивании (только родные субтитры)",
+    "sb.cat.sponsor": "Спонсор",
+    "sb.cat.selfpromo": "Самореклама",
+    "sb.cat.exclusive_access": "Эксклюзив",
+    "sb.cat.interaction": "Взаимодействие",
+    "sb.cat.intro": "Интро",
+    "sb.cat.outro": "Аутро",
+    "sb.cat.preview": "Превью",
+    "sb.cat.hook": "Хук",
+    "sb.cat.filler": "Фиоллер",
+    "sb.cat.music_offtopic": "Музыка"
   };
 
   // src/locales/es.js
@@ -150,7 +173,18 @@
     "settings.copyDiagnostics": "Copiar diagnóstico",
     "settings.reportIssue": "Informar de un problema",
     "notify.copied": "Diagnóstico copiado: pégalo en la incidencia",
-    "notify.copyFailed": "No se pudo copiar el diagnóstico"
+    "notify.copyFailed": "No se pudo copiar el diagnóstico",
+    "settings.sbHint": "Omitir segmentos de SponsorBlock al descargar (solo subtítulos nativos)",
+    "sb.cat.sponsor": "Patrocinio",
+    "sb.cat.selfpromo": "Autopromoción",
+    "sb.cat.exclusive_access": "Acceso exclusivo",
+    "sb.cat.interaction": "Interacción",
+    "sb.cat.intro": "Intro",
+    "sb.cat.outro": "Outro",
+    "sb.cat.preview": "Vista previa",
+    "sb.cat.hook": "Gancho",
+    "sb.cat.filler": "Relleno",
+    "sb.cat.music_offtopic": "Música fuera de tema"
   };
 
   // src/locales/pt.js
@@ -191,7 +225,18 @@
     "settings.copyDiagnostics": "Copiar diagnóstico",
     "settings.reportIssue": "Reportar um problema",
     "notify.copied": "Diagnóstico copiado: cole na issue",
-    "notify.copyFailed": "Não foi possível copiar o diagnóstico"
+    "notify.copyFailed": "Não foi possível copiar o diagnóstico",
+    "settings.sbHint": "Pular segmentos do SponsorBlock ao baixar (somente legendas nativas)",
+    "sb.cat.sponsor": "Patrocínio",
+    "sb.cat.selfpromo": "Autopromoção",
+    "sb.cat.exclusive_access": "Acesso exclusivo",
+    "sb.cat.interaction": "Interação",
+    "sb.cat.intro": "Intro",
+    "sb.cat.outro": "Outro",
+    "sb.cat.preview": "Prévia",
+    "sb.cat.hook": "Gancho",
+    "sb.cat.filler": "Enchimento",
+    "sb.cat.music_offtopic": "Música fora do tema"
   };
 
   // src/locales/hi.js
@@ -232,7 +277,18 @@
     "settings.copyDiagnostics": "डायग्नोस्टिक्स कॉपी करें",
     "settings.reportIssue": "समस्या की रिपोर्ट करें",
     "notify.copied": "डायग्नोस्टिक्स कॉपी हो गया - इसे issue में पेस्ट करें",
-    "notify.copyFailed": "डायग्नोस्टिक्स कॉपी नहीं हो सका"
+    "notify.copyFailed": "डायग्नोस्टिक्स कॉपी नहीं हो सका",
+    "settings.sbHint": "डाउनलोड करते समय SponsorBlock सेगमेंट छोड़ें (केवल मूल सबटाइटल)",
+    "sb.cat.sponsor": "स्पॉन्सर",
+    "sb.cat.selfpromo": "स्व-प्रचार",
+    "sb.cat.exclusive_access": "विशेष एक्सेस",
+    "sb.cat.interaction": "इंटरैक्शन",
+    "sb.cat.intro": "इंट्रो",
+    "sb.cat.outro": "आउट्रो",
+    "sb.cat.preview": "प्रीव्यू",
+    "sb.cat.hook": "हुक",
+    "sb.cat.filler": "भराव",
+    "sb.cat.music_offtopic": "असंबद्ध संगीत"
   };
 
   // src/locales/id.js
@@ -273,7 +329,18 @@
     "settings.copyDiagnostics": "Salin diagnostik",
     "settings.reportIssue": "Laporkan masalah",
     "notify.copied": "Diagnostik disalin - tempel ke issue",
-    "notify.copyFailed": "Gagal menyalin diagnostik"
+    "notify.copyFailed": "Gagal menyalin diagnostik",
+    "settings.sbHint": "Lewati segmen SponsorBlock saat mengunduh (hanya subtitle asli)",
+    "sb.cat.sponsor": "Sponsor",
+    "sb.cat.selfpromo": "Promosi diri",
+    "sb.cat.exclusive_access": "Akses eksklusif",
+    "sb.cat.interaction": "Interaksi",
+    "sb.cat.intro": "Intro",
+    "sb.cat.outro": "Outro",
+    "sb.cat.preview": "Pratinjau",
+    "sb.cat.hook": "Hook",
+    "sb.cat.filler": "Pengisi",
+    "sb.cat.music_offtopic": "Musik di luar topik"
   };
 
   // src/locales/de.js
@@ -314,7 +381,18 @@
     "settings.copyDiagnostics": "Diagnose kopieren",
     "settings.reportIssue": "Problem melden",
     "notify.copied": "Diagnose kopiert - in das Issue einfügen",
-    "notify.copyFailed": "Diagnose konnte nicht kopiert werden"
+    "notify.copyFailed": "Diagnose konnte nicht kopiert werden",
+    "settings.sbHint": "SponsorBlock-Abschnitte beim Herunterladen überspringen (nur native Untertitel)",
+    "sb.cat.sponsor": "Sponsor",
+    "sb.cat.selfpromo": "Eigenwerbung",
+    "sb.cat.exclusive_access": "Exklusiver Zugang",
+    "sb.cat.interaction": "Interaktion",
+    "sb.cat.intro": "Intro",
+    "sb.cat.outro": "Outro",
+    "sb.cat.preview": "Vorschau",
+    "sb.cat.hook": "Hook",
+    "sb.cat.filler": "Füller",
+    "sb.cat.music_offtopic": "Musik off-topic"
   };
 
   // src/locales/fr.js
@@ -355,7 +433,18 @@
     "settings.copyDiagnostics": "Copier le diagnostic",
     "settings.reportIssue": "Signaler un problème",
     "notify.copied": "Diagnostic copié - collez-le dans l’issue",
-    "notify.copyFailed": "Impossible de copier le diagnostic"
+    "notify.copyFailed": "Impossible de copier le diagnostic",
+    "settings.sbHint": "Ignorer les segments SponsorBlock au téléchargement (sous-titres natifs uniquement)",
+    "sb.cat.sponsor": "Sponsor",
+    "sb.cat.selfpromo": "Auto-promotion",
+    "sb.cat.exclusive_access": "Accès exclusif",
+    "sb.cat.interaction": "Interaction",
+    "sb.cat.intro": "Intro",
+    "sb.cat.outro": "Outro",
+    "sb.cat.preview": "Aperçu",
+    "sb.cat.hook": "Accroche",
+    "sb.cat.filler": "Remplissage",
+    "sb.cat.music_offtopic": "Musique hors sujet"
   };
 
   // src/i18n.js
@@ -393,10 +482,33 @@
   }
 
   // src/settings.js
+  var SB_CATEGORIES = [
+    "sponsor",
+    "selfpromo",
+    "exclusive_access",
+    "interaction",
+    "intro",
+    "outro",
+    "preview",
+    "hook",
+    "filler",
+    "music_offtopic"
+  ];
+  var DEFAULT_SB_CATEGORIES = ["sponsor", "selfpromo", "intro", "outro"];
+  var readSbCategories = () => {
+    try {
+      const stored = JSON.parse(GM_getValue("sbCategories", "null"));
+      return Array.isArray(stored) ? stored : DEFAULT_SB_CATEGORIES;
+    } catch {
+      return DEFAULT_SB_CATEGORIES;
+    }
+  };
   var config = {
     format: GM_getValue("subFormat", "txt"),
     placement: GM_getValue("subPlacement", "likes"),
     devMode: GM_getValue("devMode", false),
+    sbEnabled: GM_getValue("sbEnabled", false),
+    sbCategories: readSbCategories(),
     expanded: false
   };
   function saveFormat(value) {
@@ -410,6 +522,14 @@
   function saveDevMode(value) {
     config.devMode = value;
     GM_setValue("devMode", value);
+  }
+  function saveSbEnabled(value) {
+    config.sbEnabled = value;
+    GM_setValue("sbEnabled", value);
+  }
+  function saveSbCategories(list) {
+    config.sbCategories = list;
+    GM_setValue("sbCategories", JSON.stringify(list));
   }
 
   // src/diagnostics.js
@@ -620,27 +740,45 @@
     const ms = String(date.getUTCMilliseconds()).padStart(3, "0");
     return `${h}:${m}:${s},${ms}`;
   }
+  var parseTimestamp = (value) => {
+    const parts = value.split(":").map(parseFloat);
+    while (parts.length < 3) parts.unshift(0);
+    const [h, m, s] = parts;
+    return h * 3600 + m * 60 + s;
+  };
   function parseXML(xmlText) {
     const parser = new DOMParser();
     const xmlDoc = parser.parseFromString(xmlText, "text/xml");
     const texts = xmlDoc.getElementsByTagName("text");
-    let srt = "";
-    let txt = "";
+    const lines = [];
     for (let i = 0; i < texts.length; i++) {
       const start = parseFloat(texts[i].getAttribute("start"));
-      const dur = parseFloat(texts[i].getAttribute("dur"));
+      const dur = parseFloat(texts[i].getAttribute("dur")) || 0;
       const content = texts[i].textContent.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
       if (!content.trim()) continue;
-      srt += `${i + 1}
-${formatTimeSRT(start)} --> ${formatTimeSRT(start + dur)}
-${content}
-
-`;
-      txt += `${content}
-`;
+      lines.push({ start, dur, text: content });
     }
-    return { srt, txt };
+    return lines;
   }
+  function parseVTT(text) {
+    const lines = [];
+    const blocks = text.replace(/\r/g, "").split(/\n{2,}/);
+    for (const block of blocks) {
+      const rows = block.split("\n").filter((row) => row.trim());
+      const timeIndex = rows.findIndex((row) => row.includes("-->"));
+      if (timeIndex === -1) continue;
+      const [from, to] = rows[timeIndex].split("-->").map((part) => part.trim().split(/\s+/)[0]);
+      const start = parseTimestamp(from);
+      const end = parseTimestamp(to);
+      const content = rows.slice(timeIndex + 1).join(" ").replace(/<[^>]+>/g, "").trim();
+      if (content) lines.push({ start, dur: Math.max(0, end - start), text: content });
+    }
+    return lines;
+  }
+  var linesToTXT = (lines) => lines.map((line) => line.text).join("\n");
+  var linesToSRT = (lines) => lines.map((line, i) => `${i + 1}
+${formatTimeSRT(line.start)} --> ${formatTimeSRT(line.start + line.dur)}
+${line.text}`).join("\n\n");
   function cleanToTXT(text, type) {
     let rawLines = [];
     if (type === "vtt" || type === "srt") {
@@ -670,6 +808,50 @@ ${content}
     setTimeout(() => toast.remove(), 8e3);
   }
 
+  // src/sponsorblock.js
+  var cache = /* @__PURE__ */ new Map();
+  var sha256Hex = async (text) => {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  };
+  async function fetchSegments(videoId) {
+    const categories = config.sbCategories;
+    if (!videoId || categories.length === 0) return [];
+    const cacheKey = `${videoId}|${categories.join(",")}`;
+    if (cache.has(cacheKey)) return cache.get(cacheKey);
+    const prefix = (await sha256Hex(videoId)).slice(0, 4);
+    const params = new URLSearchParams({
+      categories: JSON.stringify(categories),
+      actionTypes: JSON.stringify(["skip", "mute"])
+    });
+    const url = `https://sponsor.ajay.app/api/skipSegments/${prefix}?${params}`;
+    const segments = await new Promise((resolve) => {
+      GM_xmlhttpRequest({
+        method: "GET",
+        url,
+        onload: (response) => {
+          try {
+            const videos = JSON.parse(response.responseText || "[]");
+            const own = videos.filter((video) => video.videoID === videoId);
+            resolve(own.flatMap((video) => video.segments.map((segment) => ({
+              category: segment.category,
+              start: segment.segment[0],
+              end: segment.segment[1]
+            }))));
+          } catch {
+            resolve([]);
+          }
+        },
+        onerror: () => resolve([])
+      });
+    });
+    cache.set(cacheKey, segments);
+    logLine(`SponsorBlock: ${segments.length} segments for ${videoId} (${categories.join(",")})`);
+    return segments;
+  }
+  var overlapsSegment = (line, segment) => line.dur ? line.start < segment.end && line.start + line.dur > segment.start : line.start >= segment.start && line.start <= segment.end;
+  var filterLines = (lines, segments) => segments.length === 0 ? lines : lines.filter((line) => !segments.some((segment) => overlapsSegment(line, segment)));
+
   // src/download.js
   var notify = (msg) => {
     showToast(msg);
@@ -694,16 +876,22 @@ ${content}
       btnElement.textContent = originalText;
       btnElement.disabled = false;
     };
-    const finishDownload = (text, type) => {
+    const finishDownload = (text, type, segments = []) => {
       try {
         let finalText = "";
         const ext = config.format;
         if (type === "xml") {
-          const { srt, txt } = parseXML(text);
-          if (!srt) throw new Error("Empty subtitles");
-          finalText = config.format === "txt" ? txt : srt;
+          const kept = filterLines(parseXML(text), segments);
+          if (kept.length === 0) throw new Error("Empty subtitles");
+          finalText = config.format === "txt" ? linesToTXT(kept) : linesToSRT(kept);
         } else if (type === "vtt") {
-          finalText = config.format === "txt" ? cleanToTXT(text, "vtt") : text;
+          if (segments.length) {
+            const kept = filterLines(parseVTT(text), segments);
+            if (kept.length === 0) throw new Error("Empty subtitles");
+            finalText = config.format === "txt" ? linesToTXT(kept) : linesToSRT(kept);
+          } else {
+            finalText = config.format === "txt" ? cleanToTXT(text, "vtt") : text;
+          }
         } else if (type === "json") {
           if (typeof captionObj.data === "object" && captionObj.data.subtitles) {
             const parsed = captionObj.data.subtitles;
@@ -717,13 +905,9 @@ ${p.text}`).join("\n\n");
           } else {
             const parsed = parseJSON3(text);
             if (parsed.length === 0) throw new Error("Empty subtitles");
-            if (config.format === "txt") {
-              finalText = parsed.map((p) => p.text).join("\n");
-            } else {
-              finalText = parsed.map((p, i) => `${i + 1}
-${formatTimeSRT(p.start)} --> ${formatTimeSRT(p.start + p.dur)}
-${p.text}`).join("\n\n");
-            }
+            const kept = filterLines(parsed, segments);
+            if (kept.length === 0) throw new Error("Empty subtitles");
+            finalText = config.format === "txt" ? linesToTXT(kept) : linesToSRT(kept);
           }
         } else {
           finalText = text;
@@ -844,7 +1028,8 @@ ${p.text}`).join("\n\n");
       let type = "xml";
       if (result.text.trim().startsWith("WEBVTT")) type = "vtt";
       else if (result.text.trim().startsWith("{")) type = "json";
-      finishDownload(result.text, type);
+      const segments = config.sbEnabled ? await fetchSegments(videoId) : [];
+      finishDownload(result.text, type, segments);
     } else {
       notify(t("notify.httpError", { status: result.status }));
       resetBtn();
@@ -1100,6 +1285,28 @@ ${p.text}`).join("\n\n");
     devLine.appendChild(devBox);
     devLine.appendChild(make("span", "font-size: 14px;", t("settings.devModeHint")));
     modal.appendChild(devLine);
+    modal.appendChild(sectionTitle("SponsorBlock"));
+    const sbLine = row();
+    const sbBox = make("input");
+    sbBox.type = "checkbox";
+    sbBox.id = "yt-sub-sb";
+    sbBox.checked = config.sbEnabled;
+    sbLine.appendChild(sbBox);
+    sbLine.appendChild(make("span", "font-size: 14px;", t("settings.sbHint")));
+    modal.appendChild(sbLine);
+    const categoryGrid = make("div", "display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin-top: 8px;");
+    for (const category of SB_CATEGORIES) {
+      const categoryLine = row();
+      const categoryBox = make("input");
+      categoryBox.type = "checkbox";
+      categoryBox.dataset.category = category;
+      categoryBox.checked = config.sbCategories.includes(category);
+      categoryBox.disabled = !config.sbEnabled;
+      categoryLine.appendChild(categoryBox);
+      categoryLine.appendChild(make("span", "font-size: 13px;", t("sb.cat." + category)));
+      categoryGrid.appendChild(categoryLine);
+    }
+    modal.appendChild(categoryGrid);
     modal.appendChild(sectionTitle(t("settings.diagnostics")));
     const diagnostics = make("div", "display: flex; gap: 8px; flex-wrap: wrap;");
     diagnostics.appendChild(actionButton("yt-sub-copy", t("settings.copyDiagnostics")));
@@ -1137,6 +1344,18 @@ ${p.text}`).join("\n\n");
       renderUI();
     };
     document.getElementById("yt-sub-devmode").onchange = (e) => saveDevMode(e.target.checked);
+    sbBox.onchange = (e) => {
+      saveSbEnabled(e.target.checked);
+      categoryGrid.querySelectorAll("input").forEach((box) => {
+        box.disabled = !e.target.checked;
+      });
+    };
+    categoryGrid.querySelectorAll("input").forEach((box) => {
+      box.onchange = () => {
+        const selected = [...categoryGrid.querySelectorAll("input:checked")].map((checked) => checked.dataset.category);
+        saveSbCategories(selected);
+      };
+    });
     document.getElementById("yt-sub-copy").onclick = async () => {
       const ok = await copyDiagnostics();
       showToast(t(ok ? "notify.copied" : "notify.copyFailed"));

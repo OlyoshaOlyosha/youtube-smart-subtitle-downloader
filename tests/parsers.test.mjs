@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseJSON3, cleanToTXT, formatTimeSRT } from '../src/parsers.js';
+import { parseJSON3, parseVTT, cleanToTXT, formatTimeSRT, linesToTXT, linesToSRT } from '../src/parsers.js';
 
 test('parseJSON3 keeps segments with timing and strips line breaks', () => {
     const json3 = JSON.stringify({
@@ -38,4 +38,30 @@ test('cleanToTXT drops VTT cues and duplicates consecutive lines', () => {
 test('formatTimeSRT formats hours, minutes, seconds and milliseconds', () => {
     assert.equal(formatTimeSRT(3661.5), '01:01:01,500');
     assert.equal(formatTimeSRT(0), '00:00:00,000');
+});
+
+test('parseVTT turns cues into timed lines and drops the header', () => {
+    const vtt = [
+        'WEBVTT',
+        '',
+        '00:00:01.000 --> 00:00:03.500',
+        '<c>Hello</c> world',
+        '',
+        '01:02:03.000 --> 01:02:04.000 align:start',
+        'Second',
+        ''
+    ].join('\n');
+    assert.deepEqual(parseVTT(vtt), [
+        { start: 1, dur: 2.5, text: 'Hello world' },
+        { start: 3723, dur: 1, text: 'Second' }
+    ]);
+});
+
+test('line composers produce TXT and SRT', () => {
+    const lines = [
+        { start: 0, dur: 2, text: 'Hello' },
+        { start: 2, dur: 1.5, text: 'world' }
+    ];
+    assert.equal(linesToTXT(lines), 'Hello\nworld');
+    assert.equal(linesToSRT(lines), '1\n00:00:00,000 --> 00:00:02,000\nHello\n\n2\n00:00:02,000 --> 00:00:03,500\nworld');
 });

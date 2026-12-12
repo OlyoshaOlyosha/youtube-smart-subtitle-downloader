@@ -1,5 +1,5 @@
 import { state } from './state.js';
-import { config, saveFormat, savePlacement, saveDevMode } from './settings.js';
+import { config, saveFormat, savePlacement, saveDevMode, saveSbEnabled, saveSbCategories, SB_CATEGORIES } from './settings.js';
 import { t, locales, languageNames, getLanguage, setLanguage } from './i18n.js';
 import { isShortsPage } from './youtube.js';
 import { processAndDownload } from './download.js';
@@ -285,6 +285,30 @@ export function openSettingsModal() {
     devLine.appendChild(make('span', 'font-size: 14px;', t('settings.devModeHint')));
     modal.appendChild(devLine);
 
+    modal.appendChild(sectionTitle('SponsorBlock'));
+    const sbLine = row();
+    const sbBox = make('input');
+    sbBox.type = 'checkbox';
+    sbBox.id = 'yt-sub-sb';
+    sbBox.checked = config.sbEnabled;
+    sbLine.appendChild(sbBox);
+    sbLine.appendChild(make('span', 'font-size: 14px;', t('settings.sbHint')));
+    modal.appendChild(sbLine);
+
+    const categoryGrid = make('div', 'display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; margin-top: 8px;');
+    for (const category of SB_CATEGORIES) {
+        const categoryLine = row();
+        const categoryBox = make('input');
+        categoryBox.type = 'checkbox';
+        categoryBox.dataset.category = category;
+        categoryBox.checked = config.sbCategories.includes(category);
+        categoryBox.disabled = !config.sbEnabled;
+        categoryLine.appendChild(categoryBox);
+        categoryLine.appendChild(make('span', 'font-size: 13px;', t('sb.cat.' + category)));
+        categoryGrid.appendChild(categoryLine);
+    }
+    modal.appendChild(categoryGrid);
+
     modal.appendChild(sectionTitle(t('settings.diagnostics')));
     const diagnostics = make('div', 'display: flex; gap: 8px; flex-wrap: wrap;');
     diagnostics.appendChild(actionButton('yt-sub-copy', t('settings.copyDiagnostics')));
@@ -325,6 +349,18 @@ export function openSettingsModal() {
     };
 
     document.getElementById('yt-sub-devmode').onchange = (e) => saveDevMode(e.target.checked);
+
+    sbBox.onchange = (e) => {
+        saveSbEnabled(e.target.checked);
+        categoryGrid.querySelectorAll('input').forEach(box => { box.disabled = !e.target.checked; });
+    };
+
+    categoryGrid.querySelectorAll('input').forEach(box => {
+        box.onchange = () => {
+            const selected = [...categoryGrid.querySelectorAll('input:checked')].map(checked => checked.dataset.category);
+            saveSbCategories(selected);
+        };
+    });
 
     document.getElementById('yt-sub-copy').onclick = async () => {
         const ok = await copyDiagnostics();

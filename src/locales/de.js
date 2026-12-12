@@ -39,5 +39,16 @@ export default {
     'settings.copyDiagnostics': 'Diagnose kopieren',
     'settings.reportIssue': 'Problem melden',
     'notify.copied': 'Diagnose kopiert - in das Issue einfügen',
-    'notify.copyFailed': 'Diagnose konnte nicht kopiert werden'
+    'notify.copyFailed': 'Diagnose konnte nicht kopiert werden',
+    'settings.sbHint': 'SponsorBlock-Abschnitte beim Herunterladen überspringen (nur native Untertitel)',
+    'sb.cat.sponsor': 'Sponsor',
+    'sb.cat.selfpromo': 'Eigenwerbung',
+    'sb.cat.exclusive_access': 'Exklusiver Zugang',
+    'sb.cat.interaction': 'Interaktion',
+    'sb.cat.intro': 'Intro',
+    'sb.cat.outro': 'Outro',
+    'sb.cat.preview': 'Vorschau',
+    'sb.cat.hook': 'Hook',
+    'sb.cat.filler': 'Füller',
+    'sb.cat.music_offtopic': 'Musik off-topic'
 };

@@ -39,5 +39,16 @@ export default {
     'settings.copyDiagnostics': 'डायग्नोस्टिक्स कॉपी करें',
     'settings.reportIssue': 'समस्या की रिपोर्ट करें',
     'notify.copied': 'डायग्नोस्टिक्स कॉपी हो गया - इसे issue में पेस्ट करें',
-    'notify.copyFailed': 'डायग्नोस्टिक्स कॉपी नहीं हो सका'
+    'notify.copyFailed': 'डायग्नोस्टिक्स कॉपी नहीं हो सका',
+    'settings.sbHint': 'डाउनलोड करते समय SponsorBlock सेगमेंट छोड़ें (केवल मूल सबटाइटल)',
+    'sb.cat.sponsor': 'स्पॉन्सर',
+    'sb.cat.selfpromo': 'स्व-प्रचार',
+    'sb.cat.exclusive_access': 'विशेष एक्सेस',
+    'sb.cat.interaction': 'इंटरैक्शन',
+    'sb.cat.intro': 'इंट्रो',
+    'sb.cat.outro': 'आउट्रो',
+    'sb.cat.preview': 'प्रीव्यू',
+    'sb.cat.hook': 'हुक',
+    'sb.cat.filler': 'भराव',
+    'sb.cat.music_offtopic': 'असंबद्ध संगीत'
 };

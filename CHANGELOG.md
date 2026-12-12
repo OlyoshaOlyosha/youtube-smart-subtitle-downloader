@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [1.2.0] - 2026-12-12
+
+### Added
+
+- Optional SponsorBlock filter: downloaded native captions skip the segments the user selects (sponsor, self-promotion, intro, outro, interaction, music off-topic and more). Off by default; the video ID is hashed before the request, so the server never learns which video is watched.
+
 ## [1.1.0] - 2026-12-12
 
 ### Added

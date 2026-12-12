@@ -1,7 +1,27 @@
+// Categories SponsorBlock can mark as skippable ranges (poi_highlight and
+// chapter are points/labels, not ranges, so they are left out).
+export const SB_CATEGORIES = [
+    'sponsor', 'selfpromo', 'exclusive_access', 'interaction', 'intro',
+    'outro', 'preview', 'hook', 'filler', 'music_offtopic'
+];
+
+const DEFAULT_SB_CATEGORIES = ['sponsor', 'selfpromo', 'intro', 'outro'];
+
+const readSbCategories = () => {
+    try {
+        const stored = JSON.parse(GM_getValue('sbCategories', 'null'));
+        return Array.isArray(stored) ? stored : DEFAULT_SB_CATEGORIES;
+    } catch {
+        return DEFAULT_SB_CATEGORIES;
+    }
+};
+
 export const config = {
     format: GM_getValue('subFormat', 'txt'),
     placement: GM_getValue('subPlacement', 'likes'),
     devMode: GM_getValue('devMode', false),
+    sbEnabled: GM_getValue('sbEnabled', false),
+    sbCategories: readSbCategories(),
     expanded: false
 };
 
@@ -18,4 +38,14 @@ export function savePlacement(value) {
 export function saveDevMode(value) {
     config.devMode = value;
     GM_setValue('devMode', value);
+}
+
+export function saveSbEnabled(value) {
+    config.sbEnabled = value;
+    GM_setValue('sbEnabled', value);
+}
+
+export function saveSbCategories(list) {
+    config.sbCategories = list;
+    GM_setValue('sbCategories', JSON.stringify(list));
 }

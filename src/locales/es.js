@@ -39,5 +39,16 @@ export default {
     'settings.copyDiagnostics': 'Copiar diagnóstico',
     'settings.reportIssue': 'Informar de un problema',
     'notify.copied': 'Diagnóstico copiado: pégalo en la incidencia',
-    'notify.copyFailed': 'No se pudo copiar el diagnóstico'
+    'notify.copyFailed': 'No se pudo copiar el diagnóstico',
+    'settings.sbHint': 'Omitir segmentos de SponsorBlock al descargar (solo subtítulos nativos)',
+    'sb.cat.sponsor': 'Patrocinio',
+    'sb.cat.selfpromo': 'Autopromoción',
+    'sb.cat.exclusive_access': 'Acceso exclusivo',
+    'sb.cat.interaction': 'Interacción',
+    'sb.cat.intro': 'Intro',
+    'sb.cat.outro': 'Outro',
+    'sb.cat.preview': 'Vista previa',
+    'sb.cat.hook': 'Gancho',
+    'sb.cat.filler': 'Relleno',
+    'sb.cat.music_offtopic': 'Música fuera de tema'
 };

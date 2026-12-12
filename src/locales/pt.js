@@ -39,5 +39,16 @@ export default {
     'settings.copyDiagnostics': 'Copiar diagnóstico',
     'settings.reportIssue': 'Reportar um problema',
     'notify.copied': 'Diagnóstico copiado: cole na issue',
-    'notify.copyFailed': 'Não foi possível copiar o diagnóstico'
+    'notify.copyFailed': 'Não foi possível copiar o diagnóstico',
+    'settings.sbHint': 'Pular segmentos do SponsorBlock ao baixar (somente legendas nativas)',
+    'sb.cat.sponsor': 'Patrocínio',
+    'sb.cat.selfpromo': 'Autopromoção',
+    'sb.cat.exclusive_access': 'Acesso exclusivo',
+    'sb.cat.interaction': 'Interação',
+    'sb.cat.intro': 'Intro',
+    'sb.cat.outro': 'Outro',
+    'sb.cat.preview': 'Prévia',
+    'sb.cat.hook': 'Gancho',
+    'sb.cat.filler': 'Enchimento',
+    'sb.cat.music_offtopic': 'Música fora do tema'
 };

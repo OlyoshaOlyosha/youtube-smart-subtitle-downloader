@@ -39,5 +39,16 @@ export default {
     'settings.copyDiagnostics': 'Copier le diagnostic',
     'settings.reportIssue': 'Signaler un problème',
     'notify.copied': 'Diagnostic copié - collez-le dans l’issue',
-    'notify.copyFailed': 'Impossible de copier le diagnostic'
+    'notify.copyFailed': 'Impossible de copier le diagnostic',
+    'settings.sbHint': 'Ignorer les segments SponsorBlock au téléchargement (sous-titres natifs uniquement)',
+    'sb.cat.sponsor': 'Sponsor',
+    'sb.cat.selfpromo': 'Auto-promotion',
+    'sb.cat.exclusive_access': 'Accès exclusif',
+    'sb.cat.interaction': 'Interaction',
+    'sb.cat.intro': 'Intro',
+    'sb.cat.outro': 'Outro',
+    'sb.cat.preview': 'Aperçu',
+    'sb.cat.hook': 'Accroche',
+    'sb.cat.filler': 'Remplissage',
+    'sb.cat.music_offtopic': 'Musique hors sujet'
 };

@@ -39,5 +39,16 @@ export default {
     'settings.copyDiagnostics': 'Salin diagnostik',
     'settings.reportIssue': 'Laporkan masalah',
     'notify.copied': 'Diagnostik disalin - tempel ke issue',
-    'notify.copyFailed': 'Gagal menyalin diagnostik'
+    'notify.copyFailed': 'Gagal menyalin diagnostik',
+    'settings.sbHint': 'Lewati segmen SponsorBlock saat mengunduh (hanya subtitle asli)',
+    'sb.cat.sponsor': 'Sponsor',
+    'sb.cat.selfpromo': 'Promosi diri',
+    'sb.cat.exclusive_access': 'Akses eksklusif',
+    'sb.cat.interaction': 'Interaksi',
+    'sb.cat.intro': 'Intro',
+    'sb.cat.outro': 'Outro',
+    'sb.cat.preview': 'Pratinjau',
+    'sb.cat.hook': 'Hook',
+    'sb.cat.filler': 'Pengisi',
+    'sb.cat.music_offtopic': 'Musik di luar topik'
 };

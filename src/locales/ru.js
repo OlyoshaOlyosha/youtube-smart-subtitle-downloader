@@ -39,5 +39,16 @@ export default {
     'settings.copyDiagnostics': 'Скопировать диагностику',
     'settings.reportIssue': 'Сообщить о проблеме',
     'notify.copied': 'Диагностика скопирована — вставь её в issue',
-    'notify.copyFailed': 'Не удалось скопировать диагностику'
+    'notify.copyFailed': 'Не удалось скопировать диагностику',
+    'settings.sbHint': 'Пропускать сегменты SponsorBlock при скачивании (только родные субтитры)',
+    'sb.cat.sponsor': 'Спонсор',
+    'sb.cat.selfpromo': 'Самореклама',
+    'sb.cat.exclusive_access': 'Эксклюзив',
+    'sb.cat.interaction': 'Взаимодействие',
+    'sb.cat.intro': 'Интро',
+    'sb.cat.outro': 'Аутро',
+    'sb.cat.preview': 'Превью',
+    'sb.cat.hook': 'Хук',
+    'sb.cat.filler': 'Фиоллер',
+    'sb.cat.music_offtopic': 'Музыка'
 };

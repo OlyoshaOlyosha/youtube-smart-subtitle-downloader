@@ -39,5 +39,16 @@ export default {
     'settings.copyDiagnostics': 'Copy diagnostics',
     'settings.reportIssue': 'Report an issue',
     'notify.copied': 'Diagnostics copied - paste them into the issue',
-    'notify.copyFailed': 'Could not copy the diagnostics'
+    'notify.copyFailed': 'Could not copy the diagnostics',
+    'settings.sbHint': 'Skip SponsorBlock segments when downloading (native captions only)',
+    'sb.cat.sponsor': 'Sponsor',
+    'sb.cat.selfpromo': 'Self-promotion',
+    'sb.cat.exclusive_access': 'Exclusive access',
+    'sb.cat.interaction': 'Interaction',
+    'sb.cat.intro': 'Intro',
+    'sb.cat.outro': 'Outro',
+    'sb.cat.preview': 'Preview',
+    'sb.cat.hook': 'Hook',
+    'sb.cat.filler': 'Filler',
+    'sb.cat.music_offtopic': 'Music off-topic'
 };
