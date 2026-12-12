@@ -1,9 +1,9 @@
 # YouTube Smart Subtitle Downloader
 
-[English](README.md) | [Русский](README.ru.md)
+[English](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader#readme) | [Русский](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/README.ru.md)
 
 [![Release](https://img.shields.io/github/v/release/OlyoshaOlyosha/youtube-smart-subtitle-downloader)](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/releases)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/LICENSE)
 [![Tampermonkey](https://img.shields.io/badge/manager-Tampermonkey-green.svg)](https://www.tampermonkey.net/)
 [![GreasyFork](https://img.shields.io/badge/GreasyFork-install-brightgreen.svg)](https://greasyfork.org/en/scripts/610376-youtube-smart-subtitle-downloader)
 
@@ -11,7 +11,7 @@ Tampermonkey-юзерскрипт, который добавляет на YouTub
 
 Работает на обычных видео и в Shorts.
 
-![Панель субтитров на видео YouTube](img/panel.png)
+![Панель субтитров на видео YouTube](https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/img/panel.png)
 
 ## Возможности
 
@@ -43,7 +43,7 @@ Tampermonkey-юзерскрипт, который добавляет на YouTub
 - `TXT` / `SRT` переключает формат.
 - Шестерёнка открывает настройки: расположение панели, язык интерфейса, легенда цветов.
 
-![Настройки субтитров](img/settings.png)
+![Настройки субтитров](https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/img/settings.png)
 
 Файлы сохраняются как `<название видео> - <язык>.<ext>`.
 
@@ -82,7 +82,7 @@ Issues и pull requests приветствуются.
 - **Код** — правьте только `src/`, `dist/` генерируется. `npm install`, вносите изменение, затем `npm test` и `npm run lint`, пересборка через `npm run build`.
 - **Pull requests** — маленькими и по одной задаче; код, комментарии и сообщения коммитов на английском (Conventional Commits).
 
-Подробнее — в [CONTRIBUTING.md](CONTRIBUTING.md).
+Подробнее — в [CONTRIBUTING.md](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/CONTRIBUTING.md).
 
 ## Разработка
 
@@ -98,4 +98,4 @@ npm run lint    # eslint
 
 ## Лицензия
 
-MIT — см. [LICENSE](LICENSE).
+MIT — см. [LICENSE](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/LICENSE).

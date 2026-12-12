@@ -1,9 +1,9 @@
 # YouTube Smart Subtitle Downloader
 
-[English](README.md) | [Русский](README.ru.md)
+[English](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader#readme) | [Русский](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/README.ru.md)
 
 [![Release](https://img.shields.io/github/v/release/OlyoshaOlyosha/youtube-smart-subtitle-downloader)](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/releases)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/LICENSE)
 [![Tampermonkey](https://img.shields.io/badge/manager-Tampermonkey-green.svg)](https://www.tampermonkey.net/)
 [![GreasyFork](https://img.shields.io/badge/GreasyFork-install-brightgreen.svg)](https://greasyfork.org/en/scripts/610376-youtube-smart-subtitle-downloader)
 
@@ -11,7 +11,7 @@ A Tampermonkey userscript that adds a subtitle panel to YouTube and lets you dow
 
 Works on regular videos and Shorts.
 
-![Subtitle panel on a YouTube video](img/panel.png)
+![Subtitle panel on a YouTube video](https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/img/panel.png)
 
 ## Features
 
@@ -43,7 +43,7 @@ Open a YouTube video (or a Short). A compact panel appears under the video - `Su
 - `TXT` / `SRT` switches the output format.
 - The gear opens the settings: panel placement, UI language, color legend.
 
-![Subtitle settings](img/settings.png)
+![Subtitle settings](https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/img/settings.png)
 
 Files are saved as `<video title> - <language>.<ext>`.
 
@@ -82,7 +82,7 @@ Issues and pull requests are welcome.
 - **Code** - edit `src/` only, `dist/` is generated. Run `npm install`, make the change, then `npm test` and `npm run lint`, and rebuild with `npm run build`.
 - **Pull requests** - keep them small and focused; code, comments and commit messages in English (Conventional Commits).
 
-More details in [CONTRIBUTING.md](CONTRIBUTING.md).
+More details in [CONTRIBUTING.md](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/CONTRIBUTING.md).
 
 ## Development
 
@@ -98,4 +98,4 @@ Source lives in `src/` as ES modules; the bundled `dist/` file is the only artif
 
 ## License
 
-MIT - see [LICENSE](LICENSE).
+MIT - see [LICENSE](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/LICENSE).
