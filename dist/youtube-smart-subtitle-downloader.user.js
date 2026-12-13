@@ -18,6 +18,7 @@
 // @grant        GM_getValue
 // @grant        GM_notification
 // @grant        GM_registerMenuCommand
+// @grant        GM_setClipboard
 // @run-at       document-start
 // @connect      youtube.com
 // @connect      googlevideo.com
@@ -73,6 +74,8 @@
     "settings.reportIssue": "Report an issue",
     "notify.copied": "Diagnostics copied - paste them into the issue",
     "notify.copyFailed": "Could not copy the diagnostics",
+    "notify.copiedSubs": "Subtitles copied to the clipboard",
+    "notify.copySubsFailed": "Could not copy the subtitles",
     "settings.sbHint": "Skip SponsorBlock segments when downloading (native captions only)",
     "sb.cat.sponsor": "Sponsor",
     "sb.cat.selfpromo": "Self-promotion",
@@ -128,6 +131,8 @@
     "settings.reportIssue": "Сообщить о проблеме",
     "notify.copied": "Диагностика скопирована — вставь её в issue",
     "notify.copyFailed": "Не удалось скопировать диагностику",
+    "notify.copiedSubs": "Субтитры скопированы в буфер обмена",
+    "notify.copySubsFailed": "Не удалось скопировать субтитры",
     "settings.sbHint": "Пропускать сегменты SponsorBlock при скачивании (только родные субтитры)",
     "sb.cat.sponsor": "Спонсор",
     "sb.cat.selfpromo": "Самореклама",
@@ -183,6 +188,8 @@
     "settings.reportIssue": "Informar de un problema",
     "notify.copied": "Diagnóstico copiado: pégalo en la incidencia",
     "notify.copyFailed": "No se pudo copiar el diagnóstico",
+    "notify.copiedSubs": "Subtítulos copiados al portapapeles",
+    "notify.copySubsFailed": "No se pudieron copiar los subtítulos",
     "settings.sbHint": "Omitir segmentos de SponsorBlock al descargar (solo subtítulos nativos)",
     "sb.cat.sponsor": "Patrocinio",
     "sb.cat.selfpromo": "Autopromoción",
@@ -238,6 +245,8 @@
     "settings.reportIssue": "Reportar um problema",
     "notify.copied": "Diagnóstico copiado: cole na issue",
     "notify.copyFailed": "Não foi possível copiar o diagnóstico",
+    "notify.copiedSubs": "Legendas copiadas para a área de transferência",
+    "notify.copySubsFailed": "Não foi possível copiar as legendas",
     "settings.sbHint": "Pular segmentos do SponsorBlock ao baixar (somente legendas nativas)",
     "sb.cat.sponsor": "Patrocínio",
     "sb.cat.selfpromo": "Autopromoção",
@@ -293,6 +302,8 @@
     "settings.reportIssue": "समस्या की रिपोर्ट करें",
     "notify.copied": "डायग्नोस्टिक्स कॉपी हो गया - इसे issue में पेस्ट करें",
     "notify.copyFailed": "डायग्नोस्टिक्स कॉपी नहीं हो सका",
+    "notify.copiedSubs": "सबटाइटल क्लिपबोर्ड पर कॉपी हो गए",
+    "notify.copySubsFailed": "सबटाइटल कॉपी नहीं हो सके",
     "settings.sbHint": "डाउनलोड करते समय SponsorBlock सेगमेंट छोड़ें (केवल मूल सबटाइटल)",
     "sb.cat.sponsor": "स्पॉन्सर",
     "sb.cat.selfpromo": "स्व-प्रचार",
@@ -348,6 +359,8 @@
     "settings.reportIssue": "Laporkan masalah",
     "notify.copied": "Diagnostik disalin - tempel ke issue",
     "notify.copyFailed": "Gagal menyalin diagnostik",
+    "notify.copiedSubs": "Subtitle disalin ke papan klip",
+    "notify.copySubsFailed": "Gagal menyalin subtitle",
     "settings.sbHint": "Lewati segmen SponsorBlock saat mengunduh (hanya subtitle asli)",
     "sb.cat.sponsor": "Sponsor",
     "sb.cat.selfpromo": "Promosi diri",
@@ -403,6 +416,8 @@
     "settings.reportIssue": "Problem melden",
     "notify.copied": "Diagnose kopiert - in das Issue einfügen",
     "notify.copyFailed": "Diagnose konnte nicht kopiert werden",
+    "notify.copiedSubs": "Untertitel in die Zwischenablage kopiert",
+    "notify.copySubsFailed": "Untertitel konnten nicht kopiert werden",
     "settings.sbHint": "SponsorBlock-Abschnitte beim Herunterladen überspringen (nur native Untertitel)",
     "sb.cat.sponsor": "Sponsor",
     "sb.cat.selfpromo": "Eigenwerbung",
@@ -458,6 +473,8 @@
     "settings.reportIssue": "Signaler un problème",
     "notify.copied": "Diagnostic copié - collez-le dans l’issue",
     "notify.copyFailed": "Impossible de copier le diagnostic",
+    "notify.copiedSubs": "Sous-titres copiés dans le presse-papiers",
+    "notify.copySubsFailed": "Impossible de copier les sous-titres",
     "settings.sbHint": "Ignorer les segments SponsorBlock au téléchargement (sous-titres natifs uniquement)",
     "sb.cat.sponsor": "Sponsor",
     "sb.cat.selfpromo": "Auto-promotion",
@@ -1050,6 +1067,19 @@ ${line.text}`).join("\n\n");
     return btn.classList.contains("ytp-button-active");
   };
   var rateLimitedUntil = 0;
+  var copyToClipboard = async (text) => {
+    try {
+      if (typeof GM_setClipboard === "function") {
+        GM_setClipboard(text, "text");
+        return true;
+      }
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (e) {
+      logError("Clipboard: " + e.message);
+      return false;
+    }
+  };
   function buildCaptionText(captionObj, text, type, segments = []) {
     if (type === "xml") {
       const kept = filterLines(parseXML(text), segments);
@@ -1092,6 +1122,10 @@ ${p.text}`).join("\n\n");
       try {
         const finalText = buildCaptionText(captionObj, text, type, segments);
         const ext = config.format;
+        if (config.copyOnClick) {
+          copyToClipboard(finalText).then((ok) => notify(t(ok ? "notify.copiedSubs" : "notify.copySubsFailed")));
+          return;
+        }
         const blob = new Blob([finalText], { type: "text/plain;charset=utf-8" });
         const url = getOriginalCreateObjectURL().call(URL, blob);
         const videoTitle = document.title.replace(" - YouTube", "").trim();

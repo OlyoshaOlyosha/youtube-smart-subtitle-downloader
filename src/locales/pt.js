@@ -43,6 +43,8 @@ export default {
     'settings.reportIssue': 'Reportar um problema',
     'notify.copied': 'Diagnóstico copiado: cole na issue',
     'notify.copyFailed': 'Não foi possível copiar o diagnóstico',
+    'notify.copiedSubs': 'Legendas copiadas para a área de transferência',
+    'notify.copySubsFailed': 'Não foi possível copiar as legendas',
     'settings.sbHint': 'Pular segmentos do SponsorBlock ao baixar (somente legendas nativas)',
     'sb.cat.sponsor': 'Patrocínio',
     'sb.cat.selfpromo': 'Autopromoção',

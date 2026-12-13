@@ -43,6 +43,8 @@ export default {
     'settings.reportIssue': 'Informar de un problema',
     'notify.copied': 'Diagnóstico copiado: pégalo en la incidencia',
     'notify.copyFailed': 'No se pudo copiar el diagnóstico',
+    'notify.copiedSubs': 'Subtítulos copiados al portapapeles',
+    'notify.copySubsFailed': 'No se pudieron copiar los subtítulos',
     'settings.sbHint': 'Omitir segmentos de SponsorBlock al descargar (solo subtítulos nativos)',
     'sb.cat.sponsor': 'Patrocinio',
     'sb.cat.selfpromo': 'Autopromoción',

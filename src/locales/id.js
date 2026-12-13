@@ -43,6 +43,8 @@ export default {
     'settings.reportIssue': 'Laporkan masalah',
     'notify.copied': 'Diagnostik disalin - tempel ke issue',
     'notify.copyFailed': 'Gagal menyalin diagnostik',
+    'notify.copiedSubs': 'Subtitle disalin ke papan klip',
+    'notify.copySubsFailed': 'Gagal menyalin subtitle',
     'settings.sbHint': 'Lewati segmen SponsorBlock saat mengunduh (hanya subtitle asli)',
     'sb.cat.sponsor': 'Sponsor',
     'sb.cat.selfpromo': 'Promosi diri',

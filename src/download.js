@@ -46,6 +46,23 @@ const captionsOn = (btn) => {
 // requests for a while instead of making the limit worse on every click.
 let rateLimitedUntil = 0;
 
+// Copy the text to the clipboard. GM_setClipboard is synchronous and works
+// without a user gesture, which matters because the fetch happens first;
+// navigator.clipboard is the fallback when the grant is missing.
+const copyToClipboard = async (text) => {
+    try {
+        if (typeof GM_setClipboard === 'function') {
+            GM_setClipboard(text, 'text');
+            return true;
+        }
+        await navigator.clipboard.writeText(text);
+        return true;
+    } catch (e) {
+        logError('Clipboard: ' + e.message);
+        return false;
+    }
+};
+
 // Turn a raw caption response into the final TXT/SRT text. Shared by the
 // download and copy actions so both always produce exactly the same output.
 export function buildCaptionText(captionObj, text, type, segments = []) {
@@ -93,6 +110,11 @@ export async function processAndDownload(captionObj, btnElement) {
         try {
             const finalText = buildCaptionText(captionObj, text, type, segments);
             const ext = config.format;
+
+            if (config.copyOnClick) {
+                copyToClipboard(finalText).then(ok => notify(t(ok ? 'notify.copiedSubs' : 'notify.copySubsFailed')));
+                return;
+            }
 
             const blob = new Blob([finalText], { type: 'text/plain;charset=utf-8' });
             // Use the original createObjectURL so the VOT interceptor does not

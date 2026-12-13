@@ -43,6 +43,8 @@ export default {
     'settings.reportIssue': 'समस्या की रिपोर्ट करें',
     'notify.copied': 'डायग्नोस्टिक्स कॉपी हो गया - इसे issue में पेस्ट करें',
     'notify.copyFailed': 'डायग्नोस्टिक्स कॉपी नहीं हो सका',
+    'notify.copiedSubs': 'सबटाइटल क्लिपबोर्ड पर कॉपी हो गए',
+    'notify.copySubsFailed': 'सबटाइटल कॉपी नहीं हो सके',
     'settings.sbHint': 'डाउनलोड करते समय SponsorBlock सेगमेंट छोड़ें (केवल मूल सबटाइटल)',
     'sb.cat.sponsor': 'स्पॉन्सर',
     'sb.cat.selfpromo': 'स्व-प्रचार',

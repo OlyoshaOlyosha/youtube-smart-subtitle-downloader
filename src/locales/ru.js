@@ -43,6 +43,8 @@ export default {
     'settings.reportIssue': 'Сообщить о проблеме',
     'notify.copied': 'Диагностика скопирована — вставь её в issue',
     'notify.copyFailed': 'Не удалось скопировать диагностику',
+    'notify.copiedSubs': 'Субтитры скопированы в буфер обмена',
+    'notify.copySubsFailed': 'Не удалось скопировать субтитры',
     'settings.sbHint': 'Пропускать сегменты SponsorBlock при скачивании (только родные субтитры)',
     'sb.cat.sponsor': 'Спонсор',
     'sb.cat.selfpromo': 'Самореклама',

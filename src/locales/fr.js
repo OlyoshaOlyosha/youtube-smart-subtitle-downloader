@@ -43,6 +43,8 @@ export default {
     'settings.reportIssue': 'Signaler un problème',
     'notify.copied': 'Diagnostic copié - collez-le dans l’issue',
     'notify.copyFailed': 'Impossible de copier le diagnostic',
+    'notify.copiedSubs': 'Sous-titres copiés dans le presse-papiers',
+    'notify.copySubsFailed': 'Impossible de copier les sous-titres',
     'settings.sbHint': 'Ignorer les segments SponsorBlock au téléchargement (sous-titres natifs uniquement)',
     'sb.cat.sponsor': 'Sponsor',
     'sb.cat.selfpromo': 'Auto-promotion',

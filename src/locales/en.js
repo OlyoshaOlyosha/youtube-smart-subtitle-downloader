@@ -43,6 +43,8 @@ export default {
     'settings.reportIssue': 'Report an issue',
     'notify.copied': 'Diagnostics copied - paste them into the issue',
     'notify.copyFailed': 'Could not copy the diagnostics',
+    'notify.copiedSubs': 'Subtitles copied to the clipboard',
+    'notify.copySubsFailed': 'Could not copy the subtitles',
     'settings.sbHint': 'Skip SponsorBlock segments when downloading (native captions only)',
     'sb.cat.sponsor': 'Sponsor',
     'sb.cat.selfpromo': 'Self-promotion',

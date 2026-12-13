@@ -43,6 +43,8 @@ export default {
     'settings.reportIssue': 'Problem melden',
     'notify.copied': 'Diagnose kopiert - in das Issue einfügen',
     'notify.copyFailed': 'Diagnose konnte nicht kopiert werden',
+    'notify.copiedSubs': 'Untertitel in die Zwischenablage kopiert',
+    'notify.copySubsFailed': 'Untertitel konnten nicht kopiert werden',
     'settings.sbHint': 'SponsorBlock-Abschnitte beim Herunterladen überspringen (nur native Untertitel)',
     'sb.cat.sponsor': 'Sponsor',
     'sb.cat.selfpromo': 'Eigenwerbung',
