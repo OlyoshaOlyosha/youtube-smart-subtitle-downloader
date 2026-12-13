@@ -2,11 +2,13 @@
 
 [English](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader#readme) | [Русский](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/README.ru.md)
 
-[![Release](https://img.shields.io/github/v/release/OlyoshaOlyosha/youtube-smart-subtitle-downloader)](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/releases)
+[![Firefox](https://img.shields.io/badge/Firefox-supported-d9480f.svg?logo=firefox&logoColor=white)](#)
+[![Chrome](https://img.shields.io/badge/Chrome-supported-1a73e8.svg?logo=googlechrome&logoColor=white)](#)
+[![Tampermonkey](https://img.shields.io/badge/Tampermonkey-2e7d32.svg?logo=tampermonkey&logoColor=white)](https://www.tampermonkey.net/)
+[![GreasyFork installs](https://img.shields.io/greasyfork/dt/610376?color=1a7f37&logo=greasyfork&logoColor=white)](https://greasyfork.org/en/scripts/610376-youtube-smart-subtitle-downloader)
+[![GreasyFork version](https://img.shields.io/greasyfork/v/610376?logo=greasyfork&logoColor=white)](https://greasyfork.org/en/scripts/610376-youtube-smart-subtitle-downloader)
+[![Release](https://img.shields.io/github/v/release/OlyoshaOlyosha/youtube-smart-subtitle-downloader?logo=github&logoColor=white)](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/LICENSE)
-[![Tampermonkey](https://img.shields.io/badge/manager-Tampermonkey-green.svg)](https://www.tampermonkey.net/)
-[![GreasyFork installs](https://img.shields.io/greasyfork/dt/610376)](https://greasyfork.org/en/scripts/610376-youtube-smart-subtitle-downloader)
-[![GreasyFork version](https://img.shields.io/greasyfork/v/610376)](https://greasyfork.org/en/scripts/610376-youtube-smart-subtitle-downloader)
 
 Tampermonkey-юзерскрипт, который добавляет на YouTube панель субтитров и позволяет скачать любой доступный трек в **TXT** или **SRT** — включая субтитры от скрипта голосового перевода VOT, которые YouTube сам никогда не отдаёт.
 
@@ -26,7 +28,7 @@ Tampermonkey-юзерскрипт, который добавляет на YouTub
 
 ## Установка
 
-[![Установить](https://img.shields.io/badge/Install-Tampermonkey-green.svg)](https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/dist/youtube-smart-subtitle-downloader.user.js)
+[![Установить](https://img.shields.io/badge/Install-Tampermonkey-green.svg?style=flat-square)](https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/dist/youtube-smart-subtitle-downloader.user.js)
 
 1. Установите [Tampermonkey](https://www.tampermonkey.net/) (или другой менеджер юзерскриптов) в браузер.
 2. Откройте файл скрипта и подтвердите установку:
