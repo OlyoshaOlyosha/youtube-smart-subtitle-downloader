@@ -45,6 +45,7 @@ Tampermonkey checks the same URL for updates.
 Open a YouTube video (or a Short). A compact panel appears under the video - `Subtitles:` with a format selector and one button per language.
 
 - Click a language button to download that track.
+- With copy mode enabled in the settings, the click copies the text to the clipboard instead.
 - `TXT` / `SRT` switches the output format.
 - The gear opens the settings: panel placement, UI language, SponsorBlock filter, color legend and diagnostics.
 
@@ -94,6 +95,9 @@ Reload the page. In Chromium browsers make sure Developer mode and "Allow user s
 
 ### Is SponsorBlock filtering applied to downloads?
 Optionally: enable it and pick categories in the settings; only native captions with timings are filtered.
+
+### No file was saved after I clicked a language
+Check the copy mode switch in the settings (⚙️): when it is on, the click copies the subtitles to the clipboard instead of saving a file.
 
 ## Contributing
 
