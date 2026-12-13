@@ -5,7 +5,7 @@
 // @description  Download YouTube subtitles and captions as TXT or SRT (videos and Shorts), with PoToken capture, SponsorBlock filtering and VOT voice-translation support.
 // @description:ru Скачивание субтитров YouTube в TXT или SRT (видео и Shorts), с перехватом PoToken, фильтром SponsorBlock и поддержкой голосового перевода VOT.
 // @author       OlyoshaOlyosha
-// @version      1.3.1
+// @version      1.4.0
 // @license      MIT
 // @icon         https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/img/icon.svg
 // @homepageURL  https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader
@@ -18,6 +18,7 @@
 // @grant        GM_getValue
 // @grant        GM_notification
 // @grant        GM_registerMenuCommand
+// @grant        GM_setClipboard
 // @run-at       document-start
 // @connect      youtube.com
 // @connect      googlevideo.com
@@ -64,6 +65,7 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Language",
     "settings.sectionInterface": "Interface",
+    "settings.copyOnClick": "Copy subtitles instead of downloading",
     "settings.suggestIdea": "Suggest an idea",
     "settings.devMode": "Developer mode",
     "settings.devModeHint": "Show diagnostics on the page",
@@ -72,6 +74,8 @@
     "settings.reportIssue": "Report an issue",
     "notify.copied": "Diagnostics copied - paste them into the issue",
     "notify.copyFailed": "Could not copy the diagnostics",
+    "notify.copiedSubs": "Subtitles copied to the clipboard",
+    "notify.copySubsFailed": "Could not copy the subtitles",
     "settings.sbHint": "Skip SponsorBlock segments when downloading (native captions only)",
     "sb.cat.sponsor": "Sponsor",
     "sb.cat.selfpromo": "Self-promotion",
@@ -118,6 +122,7 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Язык",
     "settings.sectionInterface": "Интерфейс",
+    "settings.copyOnClick": "Копировать субтитры вместо скачивания",
     "settings.suggestIdea": "Предложить идею",
     "settings.devMode": "Режим разработчика",
     "settings.devModeHint": "Показывать диагностику на странице",
@@ -126,6 +131,8 @@
     "settings.reportIssue": "Сообщить о проблеме",
     "notify.copied": "Диагностика скопирована — вставь её в issue",
     "notify.copyFailed": "Не удалось скопировать диагностику",
+    "notify.copiedSubs": "Субтитры скопированы в буфер обмена",
+    "notify.copySubsFailed": "Не удалось скопировать субтитры",
     "settings.sbHint": "Пропускать сегменты SponsorBlock при скачивании (только родные субтитры)",
     "sb.cat.sponsor": "Спонсор",
     "sb.cat.selfpromo": "Самореклама",
@@ -172,6 +179,7 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Idioma",
     "settings.sectionInterface": "Interfaz",
+    "settings.copyOnClick": "Copiar subtítulos en lugar de descargar",
     "settings.suggestIdea": "Sugerir una idea",
     "settings.devMode": "Modo desarrollador",
     "settings.devModeHint": "Mostrar diagnóstico en la página",
@@ -180,6 +188,8 @@
     "settings.reportIssue": "Informar de un problema",
     "notify.copied": "Diagnóstico copiado: pégalo en la incidencia",
     "notify.copyFailed": "No se pudo copiar el diagnóstico",
+    "notify.copiedSubs": "Subtítulos copiados al portapapeles",
+    "notify.copySubsFailed": "No se pudieron copiar los subtítulos",
     "settings.sbHint": "Omitir segmentos de SponsorBlock al descargar (solo subtítulos nativos)",
     "sb.cat.sponsor": "Patrocinio",
     "sb.cat.selfpromo": "Autopromoción",
@@ -226,6 +236,7 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Idioma",
     "settings.sectionInterface": "Interface",
+    "settings.copyOnClick": "Copiar legendas em vez de baixar",
     "settings.suggestIdea": "Sugerir uma ideia",
     "settings.devMode": "Modo desenvolvedor",
     "settings.devModeHint": "Mostrar diagnóstico na página",
@@ -234,6 +245,8 @@
     "settings.reportIssue": "Reportar um problema",
     "notify.copied": "Diagnóstico copiado: cole na issue",
     "notify.copyFailed": "Não foi possível copiar o diagnóstico",
+    "notify.copiedSubs": "Legendas copiadas para a área de transferência",
+    "notify.copySubsFailed": "Não foi possível copiar as legendas",
     "settings.sbHint": "Pular segmentos do SponsorBlock ao baixar (somente legendas nativas)",
     "sb.cat.sponsor": "Patrocínio",
     "sb.cat.selfpromo": "Autopromoção",
@@ -280,6 +293,7 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "भाषा",
     "settings.sectionInterface": "इंटरफ़ेस",
+    "settings.copyOnClick": "डाउनलोड करने के बजाय सबटाइटल कॉपी करें",
     "settings.suggestIdea": "आइडिया सुझाएँ",
     "settings.devMode": "डेवलपर मोड",
     "settings.devModeHint": "पेज पर डायग्नोस्टिक्स दिखाएँ",
@@ -288,6 +302,8 @@
     "settings.reportIssue": "समस्या की रिपोर्ट करें",
     "notify.copied": "डायग्नोस्टिक्स कॉपी हो गया - इसे issue में पेस्ट करें",
     "notify.copyFailed": "डायग्नोस्टिक्स कॉपी नहीं हो सका",
+    "notify.copiedSubs": "सबटाइटल क्लिपबोर्ड पर कॉपी हो गए",
+    "notify.copySubsFailed": "सबटाइटल कॉपी नहीं हो सके",
     "settings.sbHint": "डाउनलोड करते समय SponsorBlock सेगमेंट छोड़ें (केवल मूल सबटाइटल)",
     "sb.cat.sponsor": "स्पॉन्सर",
     "sb.cat.selfpromo": "स्व-प्रचार",
@@ -334,6 +350,7 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Bahasa",
     "settings.sectionInterface": "Antarmuka",
+    "settings.copyOnClick": "Salin subtitle alih-alih mengunduh",
     "settings.suggestIdea": "Usulkan ide",
     "settings.devMode": "Mode pengembang",
     "settings.devModeHint": "Tampilkan diagnostik di halaman",
@@ -342,6 +359,8 @@
     "settings.reportIssue": "Laporkan masalah",
     "notify.copied": "Diagnostik disalin - tempel ke issue",
     "notify.copyFailed": "Gagal menyalin diagnostik",
+    "notify.copiedSubs": "Subtitle disalin ke papan klip",
+    "notify.copySubsFailed": "Gagal menyalin subtitle",
     "settings.sbHint": "Lewati segmen SponsorBlock saat mengunduh (hanya subtitle asli)",
     "sb.cat.sponsor": "Sponsor",
     "sb.cat.selfpromo": "Promosi diri",
@@ -388,6 +407,7 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Sprache",
     "settings.sectionInterface": "Oberfläche",
+    "settings.copyOnClick": "Untertitel kopieren statt herunterladen",
     "settings.suggestIdea": "Idee vorschlagen",
     "settings.devMode": "Entwicklermodus",
     "settings.devModeHint": "Diagnose auf der Seite anzeigen",
@@ -396,6 +416,8 @@
     "settings.reportIssue": "Problem melden",
     "notify.copied": "Diagnose kopiert - in das Issue einfügen",
     "notify.copyFailed": "Diagnose konnte nicht kopiert werden",
+    "notify.copiedSubs": "Untertitel in die Zwischenablage kopiert",
+    "notify.copySubsFailed": "Untertitel konnten nicht kopiert werden",
     "settings.sbHint": "SponsorBlock-Abschnitte beim Herunterladen überspringen (nur native Untertitel)",
     "sb.cat.sponsor": "Sponsor",
     "sb.cat.selfpromo": "Eigenwerbung",
@@ -442,6 +464,7 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Langue",
     "settings.sectionInterface": "Interface",
+    "settings.copyOnClick": "Copier les sous-titres au lieu de les télécharger",
     "settings.suggestIdea": "Proposer une idée",
     "settings.devMode": "Mode développeur",
     "settings.devModeHint": "Afficher les diagnostics sur la page",
@@ -450,6 +473,8 @@
     "settings.reportIssue": "Signaler un problème",
     "notify.copied": "Diagnostic copié - collez-le dans l’issue",
     "notify.copyFailed": "Impossible de copier le diagnostic",
+    "notify.copiedSubs": "Sous-titres copiés dans le presse-papiers",
+    "notify.copySubsFailed": "Impossible de copier les sous-titres",
     "settings.sbHint": "Ignorer les segments SponsorBlock au téléchargement (sous-titres natifs uniquement)",
     "sb.cat.sponsor": "Sponsor",
     "sb.cat.selfpromo": "Auto-promotion",
@@ -525,6 +550,7 @@
     devMode: GM_getValue("devMode", false),
     sbEnabled: GM_getValue("sbEnabled", false),
     sbCategories: readSbCategories(),
+    copyOnClick: GM_getValue("copyOnClick", false),
     expanded: false
   };
   function saveFormat(value) {
@@ -546,6 +572,10 @@
   function saveSbCategories(list) {
     config.sbCategories = list;
     GM_setValue("sbCategories", JSON.stringify(list));
+  }
+  function saveCopyOnClick(value) {
+    config.copyOnClick = value;
+    GM_setValue("copyOnClick", value);
   }
 
   // src/diagnostics.js
@@ -1037,6 +1067,49 @@ ${line.text}`).join("\n\n");
     return btn.classList.contains("ytp-button-active");
   };
   var rateLimitedUntil = 0;
+  var copyToClipboard = async (text) => {
+    try {
+      if (typeof GM_setClipboard === "function") {
+        GM_setClipboard(text, "text");
+        return true;
+      }
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (e) {
+      logError("Clipboard: " + e.message);
+      return false;
+    }
+  };
+  function buildCaptionText(captionObj, text, type, segments = []) {
+    if (type === "xml") {
+      const kept = filterLines(parseXML(text), segments);
+      if (kept.length === 0) throw new Error("Empty subtitles");
+      return config.format === "txt" ? linesToTXT(kept) : linesToSRT(kept);
+    }
+    if (type === "vtt") {
+      if (segments.length) {
+        const kept = filterLines(parseVTT(text), segments);
+        if (kept.length === 0) throw new Error("Empty subtitles");
+        return config.format === "txt" ? linesToTXT(kept) : linesToSRT(kept);
+      }
+      return config.format === "txt" ? cleanToTXT(text, "vtt") : text;
+    }
+    if (type === "json") {
+      if (typeof captionObj.data === "object" && captionObj.data.subtitles) {
+        const parsed2 = captionObj.data.subtitles;
+        if (config.format === "txt") return parsed2.map((p) => p.text).join("\n");
+        return parsed2.map((p, i) => `${i + 1}
+00:00:00,000 --> 00:00:05,000
+${p.text}`).join("\n\n");
+      }
+      const parsed = parseJSON3(text);
+      if (parsed.length === 0) throw new Error("Empty subtitles");
+      const kept = filterLines(parsed, segments);
+      if (kept.length === 0) throw new Error("Empty subtitles");
+      return config.format === "txt" ? linesToTXT(kept) : linesToSRT(kept);
+    }
+    return text;
+  }
   async function processAndDownload(captionObj, btnElement) {
     const originalText = btnElement.textContent;
     btnElement.textContent = "⏳";
@@ -1047,39 +1120,11 @@ ${line.text}`).join("\n\n");
     };
     const finishDownload = (text, type, segments = []) => {
       try {
-        let finalText = "";
+        const finalText = buildCaptionText(captionObj, text, type, segments);
         const ext = config.format;
-        if (type === "xml") {
-          const kept = filterLines(parseXML(text), segments);
-          if (kept.length === 0) throw new Error("Empty subtitles");
-          finalText = config.format === "txt" ? linesToTXT(kept) : linesToSRT(kept);
-        } else if (type === "vtt") {
-          if (segments.length) {
-            const kept = filterLines(parseVTT(text), segments);
-            if (kept.length === 0) throw new Error("Empty subtitles");
-            finalText = config.format === "txt" ? linesToTXT(kept) : linesToSRT(kept);
-          } else {
-            finalText = config.format === "txt" ? cleanToTXT(text, "vtt") : text;
-          }
-        } else if (type === "json") {
-          if (typeof captionObj.data === "object" && captionObj.data.subtitles) {
-            const parsed = captionObj.data.subtitles;
-            if (config.format === "txt") {
-              finalText = parsed.map((p) => p.text).join("\n");
-            } else {
-              finalText = parsed.map((p, i) => `${i + 1}
-00:00:00,000 --> 00:00:05,000
-${p.text}`).join("\n\n");
-            }
-          } else {
-            const parsed = parseJSON3(text);
-            if (parsed.length === 0) throw new Error("Empty subtitles");
-            const kept = filterLines(parsed, segments);
-            if (kept.length === 0) throw new Error("Empty subtitles");
-            finalText = config.format === "txt" ? linesToTXT(kept) : linesToSRT(kept);
-          }
-        } else {
-          finalText = text;
+        if (config.copyOnClick) {
+          copyToClipboard(finalText).then((ok) => notify(t(ok ? "notify.copiedSubs" : "notify.copySubsFailed")));
+          return;
         }
         const blob = new Blob([finalText], { type: "text/plain;charset=utf-8" });
         const url = getOriginalCreateObjectURL().call(URL, blob);
@@ -1601,6 +1646,19 @@ ${p.text}`).join("\n\n");
       box.checked = checked;
       return box;
     };
+    const toggle = (id, checked) => {
+      const box = make("input", "appearance: none; -webkit-appearance: none; margin: 0; width: 36px; height: 20px; border-radius: 10px; cursor: pointer; flex: 0 0 auto; transition: background .15s;");
+      box.type = "checkbox";
+      if (id) box.id = id;
+      box.checked = checked;
+      const paint = () => {
+        box.style.background = box.checked ? "#3ea6ff" : "#666";
+        box.style.backgroundImage = `radial-gradient(circle at ${box.checked ? "26px" : "10px"} center, #fff 0 6px, transparent 6.5px)`;
+      };
+      paint();
+      box.addEventListener("change", paint);
+      return box;
+    };
     const actionButton = (id, text, iconName, external = false) => {
       const node = make("button", `display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex: 1 1 auto; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 7px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer; white-space: nowrap;`, null);
       const icon = iconName ? createIcon(iconName) : null;
@@ -1647,6 +1705,12 @@ ${p.text}`).join("\n\n");
       line.appendChild(make("span", "font-size: 13px;", label));
       interfaceCard.appendChild(line);
     }
+    const copyLine = row();
+    copyLine.style.marginTop = "10px";
+    const copyBox = toggle("yt-sub-copyonclick", config.copyOnClick);
+    copyLine.appendChild(copyBox);
+    copyLine.appendChild(make("span", "font-size: 13px;", t("settings.copyOnClick")));
+    interfaceCard.appendChild(copyLine);
     const legend = make("div", `display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid ${c.border}; font-size: 12px; color: ${c.subtle};`);
     const legendItem = (color, label) => {
       const item = make("span", "display: inline-flex; align-items: center; gap: 5px;");
@@ -1661,7 +1725,7 @@ ${p.text}`).join("\n\n");
     modal.appendChild(interfaceCard);
     const sbCard = card("SponsorBlock", "skipForward");
     const sbLine = row();
-    const sbBox = checkbox("yt-sub-sb", config.sbEnabled);
+    const sbBox = toggle("yt-sub-sb", config.sbEnabled);
     sbLine.appendChild(sbBox);
     sbLine.appendChild(make("span", "font-size: 13px; line-height: 1.35;", t("settings.sbHint")));
     sbCard.appendChild(sbLine);
@@ -1680,7 +1744,7 @@ ${p.text}`).join("\n\n");
     modal.appendChild(sbCard);
     const diagCard = card(t("settings.diagnostics"), "github");
     const devLine = row();
-    const devBox = checkbox("yt-sub-devmode", config.devMode);
+    const devBox = toggle("yt-sub-devmode", config.devMode);
     devLine.appendChild(devBox);
     devLine.appendChild(make("span", "font-size: 13px; font-weight: 500;", t("settings.devMode")));
     diagCard.appendChild(devLine);
@@ -1713,6 +1777,7 @@ ${p.text}`).join("\n\n");
       openSettingsModal();
     };
     document.getElementById("yt-sub-devmode").onchange = (e) => saveDevMode(e.target.checked);
+    copyBox.onchange = (e) => saveCopyOnClick(e.target.checked);
     sbBox.onchange = (e) => {
       saveSbEnabled(e.target.checked);
       categoryGrid.querySelectorAll("input").forEach((box) => {
