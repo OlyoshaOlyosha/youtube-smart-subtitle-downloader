@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [1.4.0] - 2026-12-13
+
+### Added
+
+- Optional copy mode: a language click puts the subtitles into the clipboard instead of downloading a file.
+
 ## [1.3.1] - 2026-12-13
 
 ### Changed

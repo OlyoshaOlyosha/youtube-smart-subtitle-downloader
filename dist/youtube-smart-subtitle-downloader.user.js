@@ -5,7 +5,7 @@
 // @description  Download YouTube subtitles and captions as TXT or SRT (videos and Shorts), with PoToken capture, SponsorBlock filtering and VOT voice-translation support.
 // @description:ru Скачивание субтитров YouTube в TXT или SRT (видео и Shorts), с перехватом PoToken, фильтром SponsorBlock и поддержкой голосового перевода VOT.
 // @author       OlyoshaOlyosha
-// @version      1.3.1
+// @version      1.4.0
 // @license      MIT
 // @icon         https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/img/icon.svg
 // @homepageURL  https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader
