@@ -10,7 +10,7 @@
 [![Release](https://img.shields.io/github/v/release/OlyoshaOlyosha/youtube-smart-subtitle-downloader?logo=github&logoColor=white)](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/LICENSE)
 
-A Tampermonkey userscript that adds a subtitle panel to YouTube and lets you download any available caption track as **TXT** or **SRT** - including captions produced by the VOT voice-translation script, which YouTube itself never exposes.
+A Tampermonkey userscript that adds a subtitle panel to YouTube and lets you download any available caption track as **TXT** or **SRT** - including captions produced by the VOT voice-translation script, which YouTube itself never exposes - with an optional [SponsorBlock](https://sponsor.ajay.app/) filter.
 
 Works on regular videos and Shorts.
 
@@ -49,7 +49,7 @@ Open a YouTube video (or a Short). A compact panel appears under the video - `Su
 
 Developer mode in the settings prints the `[Sub]` log to the browser console; **Copy diagnostics** gathers it (with PoToken and signature values masked) without opening the console.
 
-![Subtitle settings](https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/img/settings.png)
+![Subtitle download settings: format, placement, SponsorBlock filter, language and diagnostics](https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/img/settings.png)
 
 Files are saved as `<video title> - <language>.<ext>`.
 
@@ -74,11 +74,25 @@ The second interception (`URL.createObjectURL`) is what makes the VOT integratio
 
 If the [VOT (voice-over-translation)](https://github.com/ilyhalight/voice-over-translation) userscript is active, its subtitles are captured automatically and appear as an orange `VOT` button. The integration works by intercepting the blob URLs that script creates in the page - no shared API or configuration is needed.
 
-## Troubleshooting
+## FAQ
 
-- **Nothing downloads and the page says the response is empty.** YouTube rate-limits caption requests (`HTTP 429`); the script shows the remaining cooldown. Wait (minutes up to hours) and try again - repeated attempts extend the limit. If YouTube's own player cannot show captions for the video, there is nothing to download.
-- **Shorts.** They use the same caption endpoint as regular videos. If captions are visible in the Shorts player, the script can download them; if not, the issue is on YouTube's side.
-- **The panel is missing.** Reload the page; on Shorts open the video description first.
+### How do I download subtitles from a YouTube video?
+Open the video, find the panel under it, choose TXT or SRT and click the language. The browser saves the file to your downloads folder.
+
+### Does it work on YouTube Shorts?
+Yes. In Shorts the panel is inside the video description, so open it first. Shorts use the same caption endpoint as regular videos.
+
+### Why is the downloaded file empty?
+YouTube rate-limits caption requests (`HTTP 429`). The script shows the remaining cooldown - wait and retry; repeated attempts extend the limit. If YouTube's own player cannot show captions for the video, there is nothing to download.
+
+### Can I download auto-generated or translated captions?
+Yes: auto captions are a separate gray track, and captions from the VOT voice-translation script appear as an orange VOT track.
+
+### Why is the panel missing?
+Reload the page. In Chromium browsers make sure Developer mode and "Allow user scripts" are enabled (see Install). In Shorts, open the description.
+
+### Is SponsorBlock filtering applied to downloads?
+Optionally: enable it and pick categories in the settings; only native captions with timings are filtered.
 
 ## Contributing
 

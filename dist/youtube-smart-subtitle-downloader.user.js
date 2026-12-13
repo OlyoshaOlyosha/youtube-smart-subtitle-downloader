@@ -2,10 +2,10 @@
 // @name         YouTube Smart Subtitle Downloader
 // @name:ru      YouTube Smart Subtitle Downloader
 // @namespace    https://github.com/OlyoshaOlyosha
-// @description  Compact subtitle list for YouTube videos and Shorts with TXT/SRT download, PoToken capture and support for captions from the VOT voice-translation script.
-// @description:ru Компактный список субтитров для видео и Shorts на YouTube со скачиванием в TXT/SRT, перехватом PoToken и поддержкой субтитров из скрипта голосового перевода VOT.
+// @description  Download YouTube subtitles and captions as TXT or SRT (videos and Shorts), with PoToken capture, SponsorBlock filtering and VOT voice-translation support.
+// @description:ru Скачивание субтитров YouTube в TXT или SRT (видео и Shorts), с перехватом PoToken, фильтром SponsorBlock и поддержкой голосового перевода VOT.
 // @author       OlyoshaOlyosha
-// @version      1.3.0
+// @version      1.3.1
 // @license      MIT
 // @icon         https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/img/icon.svg
 // @homepageURL  https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader

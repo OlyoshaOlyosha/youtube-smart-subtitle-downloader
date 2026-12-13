@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [1.3.1] - 2026-12-13
+
+### Changed
+
+- The script description (also shown on GreasyFork) mentions the SponsorBlock filter.
+
 ## [1.3.0] - 2026-12-13
 
 ### Added
