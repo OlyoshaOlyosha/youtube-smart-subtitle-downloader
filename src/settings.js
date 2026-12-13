@@ -22,6 +22,7 @@ export const config = {
     devMode: GM_getValue('devMode', false),
     sbEnabled: GM_getValue('sbEnabled', false),
     sbCategories: readSbCategories(),
+    copyOnClick: GM_getValue('copyOnClick', false),
     expanded: false
 };
 
@@ -48,4 +49,9 @@ export function saveSbEnabled(value) {
 export function saveSbCategories(list) {
     config.sbCategories = list;
     GM_setValue('sbCategories', JSON.stringify(list));
+}
+
+export function saveCopyOnClick(value) {
+    config.copyOnClick = value;
+    GM_setValue('copyOnClick', value);
 }

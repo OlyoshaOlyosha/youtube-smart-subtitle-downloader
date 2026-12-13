@@ -64,6 +64,7 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Language",
     "settings.sectionInterface": "Interface",
+    "settings.copyOnClick": "Copy subtitles instead of downloading",
     "settings.suggestIdea": "Suggest an idea",
     "settings.devMode": "Developer mode",
     "settings.devModeHint": "Show diagnostics on the page",
@@ -118,6 +119,7 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Язык",
     "settings.sectionInterface": "Интерфейс",
+    "settings.copyOnClick": "Копировать субтитры вместо скачивания",
     "settings.suggestIdea": "Предложить идею",
     "settings.devMode": "Режим разработчика",
     "settings.devModeHint": "Показывать диагностику на странице",
@@ -172,6 +174,7 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Idioma",
     "settings.sectionInterface": "Interfaz",
+    "settings.copyOnClick": "Copiar subtítulos en lugar de descargar",
     "settings.suggestIdea": "Sugerir una idea",
     "settings.devMode": "Modo desarrollador",
     "settings.devModeHint": "Mostrar diagnóstico en la página",
@@ -226,6 +229,7 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Idioma",
     "settings.sectionInterface": "Interface",
+    "settings.copyOnClick": "Copiar legendas em vez de baixar",
     "settings.suggestIdea": "Sugerir uma ideia",
     "settings.devMode": "Modo desenvolvedor",
     "settings.devModeHint": "Mostrar diagnóstico na página",
@@ -280,6 +284,7 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "भाषा",
     "settings.sectionInterface": "इंटरफ़ेस",
+    "settings.copyOnClick": "डाउनलोड करने के बजाय सबटाइटल कॉपी करें",
     "settings.suggestIdea": "आइडिया सुझाएँ",
     "settings.devMode": "डेवलपर मोड",
     "settings.devModeHint": "पेज पर डायग्नोस्टिक्स दिखाएँ",
@@ -334,6 +339,7 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Bahasa",
     "settings.sectionInterface": "Antarmuka",
+    "settings.copyOnClick": "Salin subtitle alih-alih mengunduh",
     "settings.suggestIdea": "Usulkan ide",
     "settings.devMode": "Mode pengembang",
     "settings.devModeHint": "Tampilkan diagnostik di halaman",
@@ -388,6 +394,7 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Sprache",
     "settings.sectionInterface": "Oberfläche",
+    "settings.copyOnClick": "Untertitel kopieren statt herunterladen",
     "settings.suggestIdea": "Idee vorschlagen",
     "settings.devMode": "Entwicklermodus",
     "settings.devModeHint": "Diagnose auf der Seite anzeigen",
@@ -442,6 +449,7 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Langue",
     "settings.sectionInterface": "Interface",
+    "settings.copyOnClick": "Copier les sous-titres au lieu de les télécharger",
     "settings.suggestIdea": "Proposer une idée",
     "settings.devMode": "Mode développeur",
     "settings.devModeHint": "Afficher les diagnostics sur la page",
@@ -525,6 +533,7 @@
     devMode: GM_getValue("devMode", false),
     sbEnabled: GM_getValue("sbEnabled", false),
     sbCategories: readSbCategories(),
+    copyOnClick: GM_getValue("copyOnClick", false),
     expanded: false
   };
   function saveFormat(value) {
@@ -546,6 +555,10 @@
   function saveSbCategories(list) {
     config.sbCategories = list;
     GM_setValue("sbCategories", JSON.stringify(list));
+  }
+  function saveCopyOnClick(value) {
+    config.copyOnClick = value;
+    GM_setValue("copyOnClick", value);
   }
 
   // src/diagnostics.js
@@ -1645,6 +1658,12 @@ ${p.text}`).join("\n\n");
       line.appendChild(make("span", "font-size: 13px;", label));
       interfaceCard.appendChild(line);
     }
+    const copyLine = row();
+    copyLine.style.marginTop = "10px";
+    const copyBox = checkbox("yt-sub-copyonclick", config.copyOnClick);
+    copyLine.appendChild(copyBox);
+    copyLine.appendChild(make("span", "font-size: 13px;", t("settings.copyOnClick")));
+    interfaceCard.appendChild(copyLine);
     const legend = make("div", `display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid ${c.border}; font-size: 12px; color: ${c.subtle};`);
     const legendItem = (color, label) => {
       const item = make("span", "display: inline-flex; align-items: center; gap: 5px;");
@@ -1711,6 +1730,7 @@ ${p.text}`).join("\n\n");
       openSettingsModal();
     };
     document.getElementById("yt-sub-devmode").onchange = (e) => saveDevMode(e.target.checked);
+    copyBox.onchange = (e) => saveCopyOnClick(e.target.checked);
     sbBox.onchange = (e) => {
       saveSbEnabled(e.target.checked);
       categoryGrid.querySelectorAll("input").forEach((box) => {

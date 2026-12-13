@@ -34,6 +34,7 @@ export default {
     'settings.colorVotDesc': 'VOT',
     'settings.language': 'Bahasa',
     'settings.sectionInterface': 'Antarmuka',
+    'settings.copyOnClick': 'Salin subtitle alih-alih mengunduh',
     'settings.suggestIdea': 'Usulkan ide',
     'settings.devMode': 'Mode pengembang',
     'settings.devModeHint': 'Tampilkan diagnostik di halaman',

@@ -34,6 +34,7 @@ export default {
     'settings.colorVotDesc': 'VOT',
     'settings.language': 'Язык',
     'settings.sectionInterface': 'Интерфейс',
+    'settings.copyOnClick': 'Копировать субтитры вместо скачивания',
     'settings.suggestIdea': 'Предложить идею',
     'settings.devMode': 'Режим разработчика',
     'settings.devModeHint': 'Показывать диагностику на странице',

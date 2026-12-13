@@ -34,6 +34,7 @@ export default {
     'settings.colorVotDesc': 'VOT',
     'settings.language': 'Sprache',
     'settings.sectionInterface': 'Oberfläche',
+    'settings.copyOnClick': 'Untertitel kopieren statt herunterladen',
     'settings.suggestIdea': 'Idee vorschlagen',
     'settings.devMode': 'Entwicklermodus',
     'settings.devModeHint': 'Diagnose auf der Seite anzeigen',

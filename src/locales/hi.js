@@ -34,6 +34,7 @@ export default {
     'settings.colorVotDesc': 'VOT',
     'settings.language': 'भाषा',
     'settings.sectionInterface': 'इंटरफ़ेस',
+    'settings.copyOnClick': 'डाउनलोड करने के बजाय सबटाइटल कॉपी करें',
     'settings.suggestIdea': 'आइडिया सुझाएँ',
     'settings.devMode': 'डेवलपर मोड',
     'settings.devModeHint': 'पेज पर डायग्नोस्टिक्स दिखाएँ',
