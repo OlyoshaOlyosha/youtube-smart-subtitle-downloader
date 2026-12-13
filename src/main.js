@@ -1,4 +1,4 @@
-import { installInterceptors, setVotChangeHandler, clearTimedTextUrls } from './intercept.js';
+import { installInterceptors, setVotChangeHandler, clearTimedTextUrls, clearTranscriptRequest } from './intercept.js';
 import { fetchNativeCaptions } from './native-captions.js';
 import { renderUI, openSettingsModal } from './ui.js';
 import { state } from './state.js';
@@ -84,6 +84,7 @@ function observeShortsNavigation() {
 
 function init() {
     clearTimedTextUrls();
+    clearTranscriptRequest();
     setTimeout(() => {
         safe('captions', fetchNativeCaptions);
         safe('ui', renderUI);

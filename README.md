@@ -42,7 +42,9 @@ Open a YouTube video (or a Short). A compact panel appears under the video - `Su
 
 - Click a language button to download that track.
 - `TXT` / `SRT` switches the output format.
-- The gear opens the settings: panel placement, UI language, color legend.
+- The gear opens the settings: panel placement, UI language, SponsorBlock filter, color legend and diagnostics.
+
+Developer mode in the settings prints the `[Sub]` log to the browser console; **Copy diagnostics** gathers it (with PoToken and signature values masked) without opening the console.
 
 ![Subtitle settings](https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/img/settings.png)
 

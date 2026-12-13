@@ -16,7 +16,7 @@ export default {
     'notify.noTokenNoButton': 'caption button not found',
     'notify.noTokenNotIntercepted': 'subtitles are on but the request was not intercepted',
     'notify.captionsUnavailable': 'this video has no captions available',
-    'notify.empty': 'Empty response. Enable subtitles manually and try again.',
+    'notify.empty': 'Empty response from YouTube. Try again in a moment - or check that captions play in the player.',
     'notify.httpError': 'HTTP error: {status}',
     'notify.rateLimited': 'YouTube is rate-limiting caption requests ({seconds}s left). Wait and try again.',
 

@@ -7,19 +7,21 @@ export const getCurrentVideoId = () => {
     return new URLSearchParams(window.location.search).get('v');
 };
 
-// Player response is the only place the caption tracklist with signed URLs lives.
-export function getPlayerResponse() {
+// The element that exposes the player API (getPlayerResponse, setOption, ...).
+export function getPlayerElement() {
     if (isShortsPage()) {
         const shortsPlayer =
             document.querySelector('#shorts-player') ||
             document.querySelector('ytd-player#shorts-player') ||
             document.querySelector('ytd-player');
-        if (shortsPlayer && typeof shortsPlayer.getPlayerResponse === 'function') {
-            const r = shortsPlayer.getPlayerResponse();
-            if (r && r.captions) return r;
-        }
+        if (shortsPlayer) return shortsPlayer;
     }
-    const player = document.getElementById('movie_player');
+    return document.getElementById('movie_player');
+}
+
+// Player response is the only place the caption tracklist with signed URLs lives.
+export function getPlayerResponse() {
+    const player = getPlayerElement();
     if (player && typeof player.getPlayerResponse === 'function') {
         const r = player.getPlayerResponse();
         if (r && r.captions) return r;

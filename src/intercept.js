@@ -1,10 +1,11 @@
 import { state } from './state.js';
 import { t } from './i18n.js';
-import { logLine } from './diagnostics.js';
+import { logLine, logError } from './diagnostics.js';
 
 const timedTextUrls = new Map();
 let votChangeHandler = () => {};
 let originalCreateObjectURL = null;
+let transcriptRequest = null;
 
 export const getTimedTextUrl = (videoId) => timedTextUrls.get(videoId)?.url || null;
 export const getTimedTextRequest = (videoId) => timedTextUrls.get(videoId) || null;
@@ -12,6 +13,10 @@ export const getTimedTextVideoIds = () => [...timedTextUrls.keys()];
 export const clearTimedTextUrls = () => timedTextUrls.clear();
 export const setVotChangeHandler = (fn) => { votChangeHandler = fn; };
 export const getOriginalCreateObjectURL = () => originalCreateObjectURL;
+// The transcript panel's own InnerTube request: replayed when timedtext is empty
+// (Firefox), so its params and client context come from YouTube itself.
+export const getTranscriptRequest = () => transcriptRequest;
+export const clearTranscriptRequest = () => { transcriptRequest = null; };
 
 export const extractPot = (url) => {
     try {
@@ -26,6 +31,9 @@ export const extractPot = (url) => {
 export function installInterceptors() {
     const origOpen = XMLHttpRequest.prototype.open;
     XMLHttpRequest.prototype.open = function(method, url) {
+        if (url && String(url).includes('/youtubei/v1/get_transcript')) {
+            this.__subTranscript = { url: String(url), method: (method || 'POST').toUpperCase(), body: null };
+        }
         if (url && url.includes('/api/timedtext')) {
             try {
                 const urlStr = typeof url === 'string' ? url : url.toString();
@@ -39,7 +47,7 @@ export function installInterceptors() {
                     logLine('Intercepted PoToken URL (XHR) for video: ' + videoId + ' method: ' + entry.method);
                 }
             } catch (e) {
-                console.error('[Sub] XHR URL parse error:', e);
+                logError('XHR URL parse error: ' + e.message);
             }
         }
         return origOpen.apply(this, arguments);
@@ -48,6 +56,11 @@ export function installInterceptors() {
     const origSend = XMLHttpRequest.prototype.send;
     XMLHttpRequest.prototype.send = function(body) {
         if (this.__subTimedText) this.__subTimedText.body = body;
+        if (this.__subTranscript) {
+            this.__subTranscript.body = body;
+            transcriptRequest = this.__subTranscript;
+            logLine('Captured get_transcript request');
+        }
         return origSend.apply(this, arguments);
     };
 
@@ -55,6 +68,10 @@ export function installInterceptors() {
     window.fetch = function(...args) {
         let url = args[0];
         if (url instanceof Request) url = url.url;
+        if (typeof url === 'string' && url.includes('/youtubei/v1/get_transcript')) {
+            transcriptRequest = { url, method: 'POST', body: args[1]?.body ?? null };
+            logLine('Captured get_transcript request (fetch)');
+        }
         if (typeof url === 'string' && url.includes('/api/timedtext')) {
             try {
                 const urlObj = new URL(url, window.location.origin);
@@ -64,7 +81,7 @@ export function installInterceptors() {
                     logLine('Intercepted PoToken URL (fetch) for video: ' + videoId);
                 }
             } catch (e) {
-                console.error('[Sub] Fetch URL parse error:', e);
+                logError('Fetch URL parse error: ' + e.message);
             }
         }
         return origFetch.apply(this, args);

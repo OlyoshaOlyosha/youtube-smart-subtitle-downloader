@@ -5,7 +5,7 @@
 // @description  Compact subtitle list for YouTube videos and Shorts with TXT/SRT download, PoToken capture and support for captions from the VOT voice-translation script.
 // @description:ru Компактный список субтитров для видео и Shorts на YouTube со скачиванием в TXT/SRT, перехватом PoToken и поддержкой субтитров из скрипта голосового перевода VOT.
 // @author       OlyoshaOlyosha
-// @version      1.2.0
+// @version      1.3.0
 // @license      MIT
 // @icon         https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/img/icon.svg
 // @homepageURL  https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader
@@ -47,7 +47,7 @@
     "notify.noTokenNoButton": "caption button not found",
     "notify.noTokenNotIntercepted": "subtitles are on but the request was not intercepted",
     "notify.captionsUnavailable": "this video has no captions available",
-    "notify.empty": "Empty response. Enable subtitles manually and try again.",
+    "notify.empty": "Empty response from YouTube. Try again in a moment - or check that captions play in the player.",
     "notify.httpError": "HTTP error: {status}",
     "notify.rateLimited": "YouTube is rate-limiting caption requests ({seconds}s left). Wait and try again.",
     "settings.menu": "⚙️ Subtitle settings",
@@ -101,7 +101,7 @@
     "notify.noTokenNoButton": "кнопка субтитров не найдена",
     "notify.noTokenNotIntercepted": "субтитры включены, но запрос не перехвачен",
     "notify.captionsUnavailable": "у этого видео нет доступных субтитров",
-    "notify.empty": "Пустой ответ. Включите субтитры вручную и попробуйте снова.",
+    "notify.empty": "YouTube вернул пустой ответ. Попробуйте ещё раз через минуту — или проверьте, показываются ли субтитры в плеере.",
     "notify.httpError": "Ошибка HTTP: {status}",
     "notify.rateLimited": "YouTube ограничил запросы к субтитрам (осталось {seconds} с). Подожди и попробуй снова.",
     "settings.menu": "⚙️ Настройки субтитров",
@@ -551,17 +551,36 @@
   // src/diagnostics.js
   var MAX_LINES = 30;
   var buffer = [];
-  var logLine = (msg) => {
-    if (config.devMode) console.log("[Sub]", msg);
+  var push = (msg) => {
     buffer.push(String(msg));
     if (buffer.length > MAX_LINES) buffer.shift();
   };
+  var logLine = (msg) => {
+    if (config.devMode) console.log("[Sub]", msg);
+    push(msg);
+  };
+  var logWarn = (msg) => {
+    console.warn("[Sub]", msg);
+    push("WARN " + msg);
+  };
+  var logError = (msg) => {
+    console.error("[Sub]", msg);
+    push("ERROR " + msg);
+  };
   var sanitize = (text) => text.replace(/([?&]pot=)[^&\s]+/g, "$1***").replace(/([?&]signature=)[^&\s]+/g, "$1***");
+  var tracksLine = () => {
+    const tracks = [
+      ...state.votCaptions.map((caption) => caption.shortName || "VOT"),
+      ...state.nativeCaptions.map((track) => `${track.shortName}${track.isAuto ? " (auto)" : ""}`)
+    ];
+    return `Captions: ${[...new Set(tracks)].join(", ") || "none"}`;
+  };
   var getDiagnostics = () => sanitize([
     `${GM_info.script.name} ${GM_info.script.version}`,
     `${GM_info.scriptHandler} ${GM_info.scriptHandlerVersion || ""}`.trim(),
     navigator.userAgent,
     `Page: ${location.href}`,
+    tracksLine(),
     "",
     ...buffer
   ].join("\n"));
@@ -587,6 +606,7 @@
   var votChangeHandler = () => {
   };
   var originalCreateObjectURL = null;
+  var transcriptRequest = null;
   var getTimedTextUrl = (videoId) => timedTextUrls.get(videoId)?.url || null;
   var getTimedTextRequest = (videoId) => timedTextUrls.get(videoId) || null;
   var getTimedTextVideoIds = () => [...timedTextUrls.keys()];
@@ -595,6 +615,10 @@
     votChangeHandler = fn;
   };
   var getOriginalCreateObjectURL = () => originalCreateObjectURL;
+  var getTranscriptRequest = () => transcriptRequest;
+  var clearTranscriptRequest = () => {
+    transcriptRequest = null;
+  };
   var extractPot = (url) => {
     try {
       return new URL(url).searchParams.get("pot");
@@ -605,6 +629,9 @@
   function installInterceptors() {
     const origOpen = XMLHttpRequest.prototype.open;
     XMLHttpRequest.prototype.open = function(method, url) {
+      if (url && String(url).includes("/youtubei/v1/get_transcript")) {
+        this.__subTranscript = { url: String(url), method: (method || "POST").toUpperCase(), body: null };
+      }
       if (url && url.includes("/api/timedtext")) {
         try {
           const urlStr = typeof url === "string" ? url : url.toString();
@@ -617,7 +644,7 @@
             logLine("Intercepted PoToken URL (XHR) for video: " + videoId + " method: " + entry.method);
           }
         } catch (e) {
-          console.error("[Sub] XHR URL parse error:", e);
+          logError("XHR URL parse error: " + e.message);
         }
       }
       return origOpen.apply(this, arguments);
@@ -625,12 +652,21 @@
     const origSend = XMLHttpRequest.prototype.send;
     XMLHttpRequest.prototype.send = function(body) {
       if (this.__subTimedText) this.__subTimedText.body = body;
+      if (this.__subTranscript) {
+        this.__subTranscript.body = body;
+        transcriptRequest = this.__subTranscript;
+        logLine("Captured get_transcript request");
+      }
       return origSend.apply(this, arguments);
     };
     const origFetch = window.fetch;
     window.fetch = function(...args) {
       let url = args[0];
       if (url instanceof Request) url = url.url;
+      if (typeof url === "string" && url.includes("/youtubei/v1/get_transcript")) {
+        transcriptRequest = { url, method: "POST", body: args[1]?.body ?? null };
+        logLine("Captured get_transcript request (fetch)");
+      }
       if (typeof url === "string" && url.includes("/api/timedtext")) {
         try {
           const urlObj = new URL(url, window.location.origin);
@@ -640,7 +676,7 @@
             logLine("Intercepted PoToken URL (fetch) for video: " + videoId);
           }
         } catch (e) {
-          console.error("[Sub] Fetch URL parse error:", e);
+          logError("Fetch URL parse error: " + e.message);
         }
       }
       return origFetch.apply(this, args);
@@ -679,15 +715,15 @@
     }
     return new URLSearchParams(window.location.search).get("v");
   };
-  function getPlayerResponse() {
+  function getPlayerElement() {
     if (isShortsPage()) {
       const shortsPlayer = document.querySelector("#shorts-player") || document.querySelector("ytd-player#shorts-player") || document.querySelector("ytd-player");
-      if (shortsPlayer && typeof shortsPlayer.getPlayerResponse === "function") {
-        const r = shortsPlayer.getPlayerResponse();
-        if (r && r.captions) return r;
-      }
+      if (shortsPlayer) return shortsPlayer;
     }
-    const player = document.getElementById("movie_player");
+    return document.getElementById("movie_player");
+  }
+  function getPlayerResponse() {
+    const player = getPlayerElement();
     if (player && typeof player.getPlayerResponse === "function") {
       const r = player.getPlayerResponse();
       if (r && r.captions) return r;
@@ -868,14 +904,131 @@ ${line.text}`).join("\n\n");
   var overlapsSegment = (line, segment) => line.dur ? line.start < segment.end && line.start + line.dur > segment.start : line.start >= segment.start && line.start <= segment.end;
   var filterLines = (lines, segments) => segments.length === 0 ? lines : lines.filter((line) => !segments.some((segment) => overlapsSegment(line, segment)));
 
+  // src/transcript.js
+  var collectSegments = (node, out = []) => {
+    if (!node || typeof node !== "object") return out;
+    if (node.transcriptSegmentRenderer) out.push(node.transcriptSegmentRenderer);
+    for (const value of Object.values(node)) collectSegments(value, out);
+    return out;
+  };
+  var findParams = (root) => {
+    if (!root || typeof root !== "object") return null;
+    if (root.getTranscriptEndpoint?.params) return root.getTranscriptEndpoint.params;
+    for (const value of Object.values(root)) {
+      const found = findParams(value);
+      if (found) return found;
+    }
+    return null;
+  };
+  var extractJsonFromHtml = (html, marker) => {
+    const markerIndex = html.indexOf(marker);
+    if (markerIndex === -1) return null;
+    const start = html.indexOf("{", markerIndex);
+    if (start === -1) return null;
+    let depth = 0;
+    let inString = false;
+    let escaped = false;
+    for (let i = start; i < html.length; i++) {
+      const char = html[i];
+      if (inString) {
+        if (escaped) escaped = false;
+        else if (char === "\\") escaped = true;
+        else if (char === '"') inString = false;
+      } else if (char === '"') {
+        inString = true;
+      } else if (char === "{") {
+        depth++;
+      } else if (char === "}") {
+        depth--;
+        if (depth === 0) {
+          try {
+            return JSON.parse(html.slice(start, i + 1));
+          } catch {
+            return null;
+          }
+        }
+      }
+    }
+    return null;
+  };
+  var fetchWatchPage = (videoId) => new Promise((resolve) => {
+    GM_xmlhttpRequest({
+      method: "GET",
+      url: `https://www.youtube.com/watch?v=${videoId}`,
+      headers: { "Accept-Language": "en" },
+      onload: (response) => resolve(response.responseText || ""),
+      onerror: () => resolve("")
+    });
+  });
+  var buildRequest = async (videoId) => {
+    const captured = getTranscriptRequest();
+    if (captured?.body) return captured;
+    const html = await fetchWatchPage(videoId);
+    const params = findParams(extractJsonFromHtml(html, "ytInitialData"));
+    const context = extractJsonFromHtml(html, "INNERTUBE_CONTEXT");
+    if (!params || !context) {
+      logLine(`Transcript fallback: no params (html ${html.length} bytes, params ${params ? "yes" : "no"}, context ${context ? "yes" : "no"})`);
+      return null;
+    }
+    const visitorData = context?.client?.visitorData;
+    return {
+      url: "https://www.youtube.com/youtubei/v1/get_transcript",
+      method: "POST",
+      body: JSON.stringify({ context, params }),
+      headers: {
+        "Content-Type": "application/json",
+        ...visitorData ? { "X-Goog-Visitor-Id": visitorData } : {}
+      }
+    };
+  };
+  async function fetchTranscriptLines(videoId) {
+    const request = await buildRequest(videoId);
+    if (!request) return [];
+    const response = await new Promise((resolve) => {
+      GM_xmlhttpRequest({
+        method: request.method,
+        url: request.url,
+        data: request.body,
+        headers: request.headers || { "Content-Type": "application/json" },
+        onload: (result) => resolve({ status: result.status, text: result.responseText || "" }),
+        onerror: () => resolve({ status: 0, text: "" })
+      });
+    });
+    logLine(`Transcript fallback: HTTP ${response.status}, ${response.text.length} bytes`);
+    try {
+      const data = JSON.parse(response.text);
+      const lines = collectSegments(data).map((segment) => ({
+        start: Number(segment.startMs) / 1e3,
+        dur: Math.max(0, (Number(segment.endMs) - Number(segment.startMs)) / 1e3),
+        text: (segment.snippet?.runs || []).map((run) => run.text).join("").trim()
+      })).filter((line) => line.text);
+      if (lines.length === 0) {
+        const error = data.error ? `error ${data.error.code}: ${data.error.message}` : `keys ${Object.keys(data).join(",")}`;
+        logLine("Transcript fallback: no segments, " + error);
+      }
+      logLine(`Transcript fallback: ${lines.length} lines`);
+      return lines;
+    } catch {
+      logLine("Transcript fallback: unparseable response");
+      return [];
+    }
+  }
+
   // src/download.js
   var notify = (msg) => {
     showToast(msg);
-    GM_notification({ text: msg, title: t("app.shortName"), timeout: 3e3 });
+    if (document.hidden) GM_notification({ text: msg, title: t("app.shortName"), timeout: 3e3 });
   };
+  var devShown = /* @__PURE__ */ new Map();
   var debug = (msg) => {
     logLine(msg);
-    if (config.devMode) showToast("[dev] " + msg);
+    if (!config.devMode) return;
+    const videoId = getCurrentVideoId() || "";
+    const shown = devShown.get(videoId) || /* @__PURE__ */ new Set();
+    if (shown.has(msg)) return;
+    shown.add(msg);
+    devShown.set(videoId, shown);
+    showToast("[dev] " + msg);
   };
   var findCaptionsButton = () => document.querySelector(".ytp-subtitles-button") || document.querySelector('button[aria-keyshortcuts="c"]') || document.querySelector('button[aria-label*="убтитр" i]') || document.querySelector('button[aria-label*="caption" i]');
   var captionsOn = (btn) => {
@@ -942,7 +1095,7 @@ ${p.text}`).join("\n\n");
         setTimeout(() => URL.revokeObjectURL(url), 2e3);
         notify(t("notify.saved", { ext }));
       } catch (e) {
-        console.error(e);
+        logError("File processing: " + e.message);
         notify(t("notify.fileError", { message: e.message }));
       } finally {
         resetBtn();
@@ -960,7 +1113,46 @@ ${p.text}`).join("\n\n");
     const videoId = getCurrentVideoId();
     const playerRequest = videoId ? getTimedTextRequest(videoId) : null;
     let pot = playerRequest ? extractPot(playerRequest.url) : null;
+    let capturedRequest = playerRequest;
     debug(`Video: ${videoId}, timedtext ids: ${getTimedTextVideoIds().join(", ") || "none"}, pot: ${pot ? pot.substring(0, 10) + "..." : "none"}, player method: ${playerRequest ? playerRequest.method : "none"}`);
+    const player = getPlayerElement();
+    const hasLang = (url, code) => new RegExp(`[?&]lang=${code}(&|$)`).test(url);
+    let previousTrack;
+    try {
+      previousTrack = player?.getOption?.("captions", "track") || null;
+    } catch {
+      previousTrack = null;
+    }
+    if (player?.setOption && captionObj.langCode) {
+      try {
+        player.setOption("captions", "track", {
+          languageCode: captionObj.langCode,
+          kind: captionObj.isAuto ? "asr" : ""
+        });
+        const start = Date.now();
+        while (Date.now() - start < 1500) {
+          const request = videoId ? getTimedTextRequest(videoId) : null;
+          if (request && hasLang(request.url, captionObj.langCode)) {
+            capturedRequest = request;
+            pot = extractPot(request.url);
+            break;
+          }
+          await new Promise((r) => setTimeout(r, 50));
+        }
+      } catch (e) {
+        logLine("Track switch failed: " + e.message);
+      } finally {
+        try {
+          player.setOption("captions", "track", previousTrack?.languageCode ? previousTrack : {});
+          if (!previousTrack?.languageCode) {
+            const ccButton = findCaptionsButton();
+            if (ccButton && captionsOn(ccButton)) ccButton.click();
+          }
+        } catch (e) {
+          logLine("Track restore failed: " + e.message);
+        }
+      }
+    }
     if (!pot) {
       logLine("PoToken missing. Attempting to auto-enable subtitles to capture it...");
       const ccBtn = findCaptionsButton();
@@ -983,7 +1175,7 @@ ${p.text}`).join("\n\n");
       }
       if (!pot) {
         const reason = !ccBtn ? t("notify.noTokenNoButton") : unavailable ? t("notify.captionsUnavailable") : t("notify.noTokenNotIntercepted");
-        console.warn("[Sub] PoToken not captured:", reason, "CC button:", ccBtn, "label:", ccLabel);
+        logWarn(`PoToken not captured: ${reason} (CC button: ${ccBtn ? "found" : "missing"}, label: ${ccLabel})`);
         notify(t("notify.noToken", { reason }));
       }
     }
@@ -1003,7 +1195,7 @@ ${p.text}`).join("\n\n");
     if (pot) {
       logLine("Appended PoToken to URL: " + pot.substring(0, 10) + "...");
     } else {
-      console.warn("[Sub] PoToken still not found. Fetching baseUrl (may be empty).");
+      logWarn("PoToken still not found. Fetching baseUrl (may be empty).");
     }
     logLine("Fetching URL: " + fetchUrl);
     const fetchCaptionText = (url, method = "GET", body = null) => new Promise((resolve) => {
@@ -1017,17 +1209,29 @@ ${p.text}`).join("\n\n");
         },
         onload: (response) => resolve({ status: response.status, text: response.responseText || "" }),
         onerror: (err) => {
-          console.error("[Sub] Network error:", err);
+          logError("Network error: " + (err?.error || err));
           resolve({ status: 0, text: "" });
         }
       });
     });
     let result = await fetchCaptionText(fetchUrl);
     debug(`Response: ${result.status}, length ${result.text.length}`);
-    if (result.status === 200 && !result.text.trim() && playerRequest) {
-      logLine("Empty body. Retrying exactly like the player: " + playerRequest.method + " " + playerRequest.url);
-      result = await fetchCaptionText(playerRequest.url, playerRequest.method, playerRequest.body);
+    const currentPlayerRequest = capturedRequest || (videoId ? getTimedTextRequest(videoId) : null);
+    if (result.status === 200 && !result.text.trim() && currentPlayerRequest) {
+      logLine("Empty body. Retrying exactly like the player: " + currentPlayerRequest.method + " " + currentPlayerRequest.url);
+      result = await fetchCaptionText(currentPlayerRequest.url, currentPlayerRequest.method, currentPlayerRequest.body);
       debug(`Retry like the player: ${result.status}, length ${result.text.length}`);
+    }
+    if (result.status === 200 && !result.text.trim()) {
+      for (const fmt of ["srv3", "vtt"]) {
+        const alternative = fetchUrl.replace("fmt=json3", `fmt=${fmt}`);
+        const attempt = await fetchCaptionText(alternative);
+        logLine(`Trying fmt=${fmt}: ${attempt.status}, length ${attempt.text.length}`);
+        if (attempt.status === 200 && attempt.text.trim()) {
+          result = attempt;
+          break;
+        }
+      }
     }
     if (result.status === 429) {
       rateLimitedUntil = Date.now() + 6e4;
@@ -1037,6 +1241,11 @@ ${p.text}`).join("\n\n");
     }
     if (result.status === 200) {
       if (!result.text.trim()) {
+        const lines = await fetchTranscriptLines(videoId);
+        if (lines.length) {
+          finishDownload(config.format === "txt" ? linesToTXT(lines) : linesToSRT(lines), "plain");
+          return;
+        }
         notify(t("notify.empty"));
         resetBtn();
         return;
@@ -1139,6 +1348,36 @@ ${p.text}`).join("\n\n");
   // src/ui.js
   var ISSUE_URL = "https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/issues/new?template=bug_report.yml";
   var IDEA_URL = "https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/issues/new?template=feature_request.yml";
+  var theme = () => {
+    const dark = document.documentElement.hasAttribute("dark") || !!document.querySelector("ytd-app[dark]");
+    return dark ? {
+      text: "#f1f1f1",
+      muted: "#aaa",
+      subtle: "#8a8a8a",
+      bg: "#1c1c1c",
+      card: "#141414",
+      border: "#2a2a2a",
+      control: "#272727",
+      controlText: "#f1f1f1",
+      controlBorder: "#3f3f3f",
+      chip: "#272727",
+      chipText: "#fff",
+      chipBorder: "#444"
+    } : {
+      text: "#0f0f0f",
+      muted: "#606060",
+      subtle: "#606060",
+      bg: "#ffffff",
+      card: "#f9f9f9",
+      border: "#e5e5e5",
+      control: "#f2f2f2",
+      controlText: "#0f0f0f",
+      controlBorder: "#d9d9d9",
+      chip: "#e5e5e5",
+      chipText: "#0f0f0f",
+      chipBorder: "#cccccc"
+    };
+  };
   function renderUI() {
     if (state.uiContainer) state.uiContainer.remove();
     const oldModal = document.getElementById("yt-sub-settings-modal");
@@ -1163,7 +1402,8 @@ ${p.text}`).join("\n\n");
     container.setAttribute("translate", "no");
     container.classList.add("notranslate");
     container.style.fontFamily = "'YouTube Sans', 'Roboto', sans-serif";
-    container.style.color = "#f1f1f1";
+    const c = theme();
+    container.style.color = c.text;
     container.style.position = "relative";
     state.uiContainer = container;
     const leftControls = document.createElement("div");
@@ -1172,9 +1412,9 @@ ${p.text}`).join("\n\n");
     label.textContent = t("ui.subtitles");
     label.setAttribute("translate", "no");
     label.classList.add("notranslate");
-    label.style.cssText = "font-size: 13px; color: #aaa;";
+    label.style.cssText = `font-size: 13px; color: ${c.muted};`;
     const formatSelect = document.createElement("select");
-    formatSelect.style.cssText = `background: transparent; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 2px 4px; font-size: 12px; cursor: pointer; outline: none;`;
+    formatSelect.style.cssText = `background: ${c.bg}; color: ${c.text}; border: 1px solid ${c.border}; border-radius: 4px; padding: 2px 4px; font-size: 12px; cursor: pointer; outline: none;`;
     for (const value of ["txt", "srt"]) {
       const option = document.createElement("option");
       option.value = value;
@@ -1186,7 +1426,7 @@ ${p.text}`).join("\n\n");
     const settingsBtn = document.createElement("button");
     settingsBtn.textContent = "⚙️";
     settingsBtn.title = t("settings.menu");
-    settingsBtn.style.cssText = `background: none; border: none; color: #aaa; cursor: pointer; font-size: 14px; padding: 0;`;
+    settingsBtn.style.cssText = `background: none; border: none; color: ${c.muted}; cursor: pointer; font-size: 14px; padding: 0;`;
     settingsBtn.onclick = openSettingsModal;
     leftControls.appendChild(label);
     leftControls.appendChild(formatSelect);
@@ -1231,7 +1471,7 @@ ${p.text}`).join("\n\n");
         if (isOverflowing) container.appendChild(toggleBtn);
         buttonsWrapper.style.cssText = `
                 position: absolute; top: 100%; left: 0; margin-top: 8px;
-                background: #212121; border: 1px solid #333; border-radius: 8px;
+                background: ${c.bg}; border: 1px solid ${c.border}; border-radius: 8px;
                 padding: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(45px, 1fr)); gap: 6px;
                 z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.8);
                 width: max-content; max-width: 320px;
@@ -1278,9 +1518,9 @@ ${p.text}`).join("\n\n");
         textColor = "#000";
         borderColor = "#ff9800";
       } else if (cap.isAuto) {
-        bgColor = "#272727";
-        textColor = "#fff";
-        borderColor = "#444";
+        bgColor = c.chip;
+        textColor = c.chipText;
+        borderColor = c.chipBorder;
       } else {
         bgColor = "#3ea6ff";
         textColor = "#000";
@@ -1328,13 +1568,14 @@ ${p.text}`).join("\n\n");
   }
   function openSettingsModal() {
     if (document.getElementById("yt-sub-settings-modal")) return;
+    const c = theme();
     const overlay = document.createElement("div");
     overlay.id = "yt-sub-settings-modal";
     overlay.setAttribute("translate", "no");
     overlay.classList.add("notranslate");
-    overlay.style.cssText = `position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); z-index: 9999999; display: flex; align-items: center; justify-content: center; font-family: 'Roboto', sans-serif; color: #fff;`;
+    overlay.style.cssText = `position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); z-index: 9999999; display: flex; align-items: center; justify-content: center; font-family: 'Roboto', sans-serif; color: ${c.text};`;
     const modal = document.createElement("div");
-    modal.style.cssText = `background: #1c1c1c; border: 1px solid #2e2e2e; border-radius: 14px; padding: 18px 18px 14px; width: 360px; box-shadow: 0 24px 70px rgba(0,0,0,0.7); max-height: 88vh; overflow-y: auto;`;
+    modal.style.cssText = `background: ${c.bg}; color: ${c.text}; border: 1px solid ${c.border}; border-radius: 14px; padding: 18px 18px 14px; width: 360px; box-shadow: 0 24px 70px rgba(0,0,0,0.7); max-height: 88vh; overflow-y: auto;`;
     const make = (tag, style, text) => {
       const node = document.createElement(tag);
       if (style) node.style.cssText = style;
@@ -1342,9 +1583,9 @@ ${p.text}`).join("\n\n");
       return node;
     };
     const card = (title, iconName) => {
-      const box = make("div", "background: #141414; border: 1px solid #2a2a2a; border-radius: 10px; padding: 12px 14px; margin-top: 10px;");
+      const box = make("div", `background: ${c.card}; border: 1px solid ${c.border}; border-radius: 10px; padding: 12px 14px; margin-top: 10px;`);
       if (title) {
-        const head = make("h3", "display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .08em; color: #8a8a8a; text-transform: uppercase;");
+        const head = make("h3", `display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .08em; color: ${c.subtle}; text-transform: uppercase;`);
         const icon = iconName ? createIcon(iconName, 13) : null;
         if (icon) head.appendChild(icon);
         head.appendChild(document.createTextNode(title));
@@ -1361,7 +1602,7 @@ ${p.text}`).join("\n\n");
       return box;
     };
     const actionButton = (id, text, iconName, external = false) => {
-      const node = make("button", "display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex: 1 1 auto; background: #272727; color: #f1f1f1; border: 1px solid #3f3f3f; border-radius: 8px; padding: 7px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer; white-space: nowrap;", null);
+      const node = make("button", `display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex: 1 1 auto; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 7px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer; white-space: nowrap;`, null);
       const icon = iconName ? createIcon(iconName) : null;
       if (icon) node.appendChild(icon);
       node.appendChild(make("span", "", text));
@@ -1377,12 +1618,12 @@ ${p.text}`).join("\n\n");
     };
     const header = make("div", "display: flex; justify-content: space-between; align-items: center;");
     header.appendChild(make("h2", "margin: 0; font-size: 17px; font-weight: 500;", t("settings.title")));
-    const closeBtn = make("button", "background: none; border: none; color: #aaa; font-size: 18px; cursor: pointer; padding: 0 4px;", "✖");
+    const closeBtn = make("button", `background: none; border: none; color: ${c.muted}; font-size: 18px; cursor: pointer; padding: 0 4px;`, "✖");
     closeBtn.id = "yt-sub-close";
     header.appendChild(closeBtn);
     modal.appendChild(header);
     const interfaceCard = card(t("settings.sectionInterface"), "globe");
-    const langSelect = make("select", "width: 100%; background: #272727; color: #fff; border: 1px solid #3f3f3f; border-radius: 8px; padding: 7px 9px; font: 14px Roboto, sans-serif;");
+    const langSelect = make("select", `width: 100%; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 7px 9px; font: 14px Roboto, sans-serif;`);
     langSelect.id = "yt-sub-language";
     for (const code of Object.keys(locales)) {
       const option = make("option", "", languageNames[code] || code);
@@ -1391,7 +1632,7 @@ ${p.text}`).join("\n\n");
       langSelect.appendChild(option);
     }
     interfaceCard.appendChild(langSelect);
-    interfaceCard.appendChild(make("div", "font-size: 12px; color: #8a8a8a; margin: 10px 0 2px;", t("settings.placement")));
+    interfaceCard.appendChild(make("div", `font-size: 12px; color: ${c.subtle}; margin: 10px 0 2px;`, t("settings.placement")));
     for (const [value, label] of [
       ["likes", t("settings.placementLikes")],
       ["middle", t("settings.placementMiddle")]
@@ -1406,7 +1647,7 @@ ${p.text}`).join("\n\n");
       line.appendChild(make("span", "font-size: 13px;", label));
       interfaceCard.appendChild(line);
     }
-    const legend = make("div", "display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid #2a2a2a; font-size: 12px; color: #8a8a8a;");
+    const legend = make("div", `display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid ${c.border}; font-size: 12px; color: ${c.subtle};`);
     const legendItem = (color, label) => {
       const item = make("span", "display: inline-flex; align-items: center; gap: 5px;");
       item.appendChild(make("span", `width: 9px; height: 9px; border-radius: 50%; background: ${color};`));
@@ -1441,15 +1682,16 @@ ${p.text}`).join("\n\n");
     const devLine = row();
     const devBox = checkbox("yt-sub-devmode", config.devMode);
     devLine.appendChild(devBox);
-    devLine.appendChild(make("span", "font-size: 13px;", t("settings.devModeHint")));
+    devLine.appendChild(make("span", "font-size: 13px; font-weight: 500;", t("settings.devMode")));
     diagCard.appendChild(devLine);
+    diagCard.appendChild(make("div", `font-size: 12px; color: ${c.subtle}; margin: 2px 0 0 24px;`, t("settings.devModeHint")));
     const diagnostics = make("div", "display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;");
     diagnostics.appendChild(actionButton("yt-sub-copy", t("settings.copyDiagnostics"), "clipboard"));
     diagnostics.appendChild(actionButton("yt-sub-report", t("settings.reportIssue"), "bug", true));
     diagnostics.appendChild(actionButton("yt-sub-idea", t("settings.suggestIdea"), "lightbulb", true));
     diagCard.appendChild(diagnostics);
     modal.appendChild(diagCard);
-    modal.appendChild(make("div", "margin-top: 10px; text-align: right; font-size: 11px; color: #555;", "v" + GM_info.script.version));
+    modal.appendChild(make("div", `margin-top: 10px; text-align: right; font-size: 11px; color: ${c.subtle};`, "v" + GM_info.script.version));
     overlay.appendChild(modal);
     document.body.appendChild(overlay);
     const closeModal = () => overlay.remove();
@@ -1564,6 +1806,7 @@ ${p.text}`).join("\n\n");
   }
   function init() {
     clearTimedTextUrls();
+    clearTranscriptRequest();
     setTimeout(() => {
       safe("captions", fetchNativeCaptions);
       safe("ui", renderUI);

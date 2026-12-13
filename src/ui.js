@@ -10,6 +10,25 @@ import { createIcon } from './icons.js';
 const ISSUE_URL = 'https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/issues/new?template=bug_report.yml';
 const IDEA_URL = 'https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/issues/new?template=feature_request.yml';
 
+// YouTube sets a `dark` attribute in dark mode; CSS variables are not reliable
+// inside injected nodes, so pick explicit palettes.
+const theme = () => {
+    const dark = document.documentElement.hasAttribute('dark') || !!document.querySelector('ytd-app[dark]');
+    return dark
+        ? {
+            text: '#f1f1f1', muted: '#aaa', subtle: '#8a8a8a',
+            bg: '#1c1c1c', card: '#141414', border: '#2a2a2a',
+            control: '#272727', controlText: '#f1f1f1', controlBorder: '#3f3f3f',
+            chip: '#272727', chipText: '#fff', chipBorder: '#444'
+        }
+        : {
+            text: '#0f0f0f', muted: '#606060', subtle: '#606060',
+            bg: '#ffffff', card: '#f9f9f9', border: '#e5e5e5',
+            control: '#f2f2f2', controlText: '#0f0f0f', controlBorder: '#d9d9d9',
+            chip: '#e5e5e5', chipText: '#0f0f0f', chipBorder: '#cccccc'
+        };
+};
+
 export function renderUI() {
     if (state.uiContainer) state.uiContainer.remove();
     const oldModal = document.getElementById('yt-sub-settings-modal');
@@ -39,7 +58,8 @@ export function renderUI() {
     container.setAttribute('translate', 'no');
     container.classList.add('notranslate');
     container.style.fontFamily = "'YouTube Sans', 'Roboto', sans-serif";
-    container.style.color = '#f1f1f1';
+    const c = theme();
+    container.style.color = c.text;
     container.style.position = 'relative';
     state.uiContainer = container;
 
@@ -50,10 +70,10 @@ export function renderUI() {
     label.textContent = t('ui.subtitles');
     label.setAttribute('translate', 'no');
     label.classList.add('notranslate');
-    label.style.cssText = 'font-size: 13px; color: #aaa;';
+    label.style.cssText = `font-size: 13px; color: ${c.muted};`;
 
     const formatSelect = document.createElement('select');
-    formatSelect.style.cssText = `background: transparent; color: #fff; border: 1px solid #555; border-radius: 4px; padding: 2px 4px; font-size: 12px; cursor: pointer; outline: none;`;
+    formatSelect.style.cssText = `background: ${c.bg}; color: ${c.text}; border: 1px solid ${c.border}; border-radius: 4px; padding: 2px 4px; font-size: 12px; cursor: pointer; outline: none;`;
     for (const value of ['txt', 'srt']) {
         const option = document.createElement('option');
         option.value = value;
@@ -66,7 +86,7 @@ export function renderUI() {
     const settingsBtn = document.createElement('button');
     settingsBtn.textContent = '⚙️';
     settingsBtn.title = t('settings.menu');
-    settingsBtn.style.cssText = `background: none; border: none; color: #aaa; cursor: pointer; font-size: 14px; padding: 0;`;
+    settingsBtn.style.cssText = `background: none; border: none; color: ${c.muted}; cursor: pointer; font-size: 14px; padding: 0;`;
     settingsBtn.onclick = openSettingsModal;
 
     leftControls.appendChild(label);
@@ -118,7 +138,7 @@ export function renderUI() {
 
             buttonsWrapper.style.cssText = `
                 position: absolute; top: 100%; left: 0; margin-top: 8px;
-                background: #212121; border: 1px solid #333; border-radius: 8px;
+                background: ${c.bg}; border: 1px solid ${c.border}; border-radius: 8px;
                 padding: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(45px, 1fr)); gap: 6px;
                 z-index: 9999; box-shadow: 0 10px 30px rgba(0,0,0,0.8);
                 width: max-content; max-width: 320px;
@@ -172,7 +192,7 @@ export function renderUI() {
         if (cap.isVot) {
             bgColor = '#ff9800'; textColor = '#000'; borderColor = '#ff9800';
         } else if (cap.isAuto) {
-            bgColor = '#272727'; textColor = '#fff'; borderColor = '#444';
+            bgColor = c.chip; textColor = c.chipText; borderColor = c.chipBorder;
         } else {
             bgColor = '#3ea6ff'; textColor = '#000'; borderColor = '#3ea6ff';
         }
@@ -223,13 +243,14 @@ export function renderUI() {
 
 export function openSettingsModal() {
     if (document.getElementById('yt-sub-settings-modal')) return;
+    const c = theme();
     const overlay = document.createElement('div');
     overlay.id = 'yt-sub-settings-modal';
     overlay.setAttribute('translate', 'no');
     overlay.classList.add('notranslate');
-    overlay.style.cssText = `position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); z-index: 9999999; display: flex; align-items: center; justify-content: center; font-family: 'Roboto', sans-serif; color: #fff;`;
+    overlay.style.cssText = `position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); z-index: 9999999; display: flex; align-items: center; justify-content: center; font-family: 'Roboto', sans-serif; color: ${c.text};`;
     const modal = document.createElement('div');
-    modal.style.cssText = `background: #1c1c1c; border: 1px solid #2e2e2e; border-radius: 14px; padding: 18px 18px 14px; width: 360px; box-shadow: 0 24px 70px rgba(0,0,0,0.7); max-height: 88vh; overflow-y: auto;`;
+    modal.style.cssText = `background: ${c.bg}; color: ${c.text}; border: 1px solid ${c.border}; border-radius: 14px; padding: 18px 18px 14px; width: 360px; box-shadow: 0 24px 70px rgba(0,0,0,0.7); max-height: 88vh; overflow-y: auto;`;
     // Built with DOM APIs, not innerHTML: YouTube's Trusted Types policy rejects string HTML in Chrome.
     const make = (tag, style, text) => {
         const node = document.createElement(tag);
@@ -238,9 +259,9 @@ export function openSettingsModal() {
         return node;
     };
     const card = (title, iconName) => {
-        const box = make('div', 'background: #141414; border: 1px solid #2a2a2a; border-radius: 10px; padding: 12px 14px; margin-top: 10px;');
+        const box = make('div', `background: ${c.card}; border: 1px solid ${c.border}; border-radius: 10px; padding: 12px 14px; margin-top: 10px;`);
         if (title) {
-            const head = make('h3', 'display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .08em; color: #8a8a8a; text-transform: uppercase;');
+            const head = make('h3', `display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .08em; color: ${c.subtle}; text-transform: uppercase;`);
             const icon = iconName ? createIcon(iconName, 13) : null;
             if (icon) head.appendChild(icon);
             head.appendChild(document.createTextNode(title));
@@ -257,7 +278,7 @@ export function openSettingsModal() {
         return box;
     };
     const actionButton = (id, text, iconName, external = false) => {
-        const node = make('button', 'display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex: 1 1 auto; background: #272727; color: #f1f1f1; border: 1px solid #3f3f3f; border-radius: 8px; padding: 7px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer; white-space: nowrap;', null);
+        const node = make('button', `display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex: 1 1 auto; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 7px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer; white-space: nowrap;`, null);
         const icon = iconName ? createIcon(iconName) : null;
         if (icon) node.appendChild(icon);
         node.appendChild(make('span', '', text));
@@ -274,13 +295,13 @@ export function openSettingsModal() {
 
     const header = make('div', 'display: flex; justify-content: space-between; align-items: center;');
     header.appendChild(make('h2', 'margin: 0; font-size: 17px; font-weight: 500;', t('settings.title')));
-    const closeBtn = make('button', 'background: none; border: none; color: #aaa; font-size: 18px; cursor: pointer; padding: 0 4px;', '✖');
+    const closeBtn = make('button', `background: none; border: none; color: ${c.muted}; font-size: 18px; cursor: pointer; padding: 0 4px;`, '✖');
     closeBtn.id = 'yt-sub-close';
     header.appendChild(closeBtn);
     modal.appendChild(header);
 
     const interfaceCard = card(t('settings.sectionInterface'), 'globe');
-    const langSelect = make('select', 'width: 100%; background: #272727; color: #fff; border: 1px solid #3f3f3f; border-radius: 8px; padding: 7px 9px; font: 14px Roboto, sans-serif;');
+    const langSelect = make('select', `width: 100%; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 7px 9px; font: 14px Roboto, sans-serif;`);
     langSelect.id = 'yt-sub-language';
     for (const code of Object.keys(locales)) {
         const option = make('option', '', languageNames[code] || code);
@@ -290,7 +311,7 @@ export function openSettingsModal() {
     }
     interfaceCard.appendChild(langSelect);
 
-    interfaceCard.appendChild(make('div', 'font-size: 12px; color: #8a8a8a; margin: 10px 0 2px;', t('settings.placement')));
+    interfaceCard.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 10px 0 2px;`, t('settings.placement')));
     for (const [value, label] of [
         ['likes', t('settings.placementLikes')],
         ['middle', t('settings.placementMiddle')]
@@ -306,7 +327,7 @@ export function openSettingsModal() {
         interfaceCard.appendChild(line);
     }
 
-    const legend = make('div', 'display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid #2a2a2a; font-size: 12px; color: #8a8a8a;');
+    const legend = make('div', `display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid ${c.border}; font-size: 12px; color: ${c.subtle};`);
     const legendItem = (color, label) => {
         const item = make('span', 'display: inline-flex; align-items: center; gap: 5px;');
         item.appendChild(make('span', `width: 9px; height: 9px; border-radius: 50%; background: ${color};`));
@@ -344,8 +365,9 @@ export function openSettingsModal() {
     const devLine = row();
     const devBox = checkbox('yt-sub-devmode', config.devMode);
     devLine.appendChild(devBox);
-    devLine.appendChild(make('span', 'font-size: 13px;', t('settings.devModeHint')));
+    devLine.appendChild(make('span', 'font-size: 13px; font-weight: 500;', t('settings.devMode')));
     diagCard.appendChild(devLine);
+    diagCard.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 2px 0 0 24px;`, t('settings.devModeHint')));
 
     const diagnostics = make('div', 'display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;');
     diagnostics.appendChild(actionButton('yt-sub-copy', t('settings.copyDiagnostics'), 'clipboard'));
@@ -354,7 +376,7 @@ export function openSettingsModal() {
     diagCard.appendChild(diagnostics);
     modal.appendChild(diagCard);
 
-    modal.appendChild(make('div', 'margin-top: 10px; text-align: right; font-size: 11px; color: #555;', 'v' + GM_info.script.version));
+    modal.appendChild(make('div', `margin-top: 10px; text-align: right; font-size: 11px; color: ${c.subtle};`, 'v' + GM_info.script.version));
     overlay.appendChild(modal);
     document.body.appendChild(overlay);
 

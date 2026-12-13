@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here.
 
+## [1.3.0] - 2026-12-13
+
+### Added
+
+- Caption downloads in Firefox/Waterfox: the script switches the player to the clicked track, replays the player's exact request, and falls back to the `srv3`/`vtt` formats and to the transcript InnerTube endpoint when YouTube answers with an empty body.
+- Diagnostics list the available captions, and warnings/errors are included in the copied report with `WARN`/`ERROR` markers.
+- Developer mode keeps its label in the settings.
+
+### Changed
+
+- The panel and the settings follow YouTube's light or dark theme.
+- System notifications appear only when the tab is hidden; the in-page toast covers the rest.
+- `[dev]` messages are shown once per video instead of on every click.
+
 ## [1.2.0] - 2026-12-12
 
 ### Added
