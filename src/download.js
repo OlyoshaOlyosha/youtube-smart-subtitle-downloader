@@ -1,21 +1,31 @@
 import { config } from './settings.js';
 import { t } from './i18n.js';
 import { getTimedTextUrl, getTimedTextRequest, getTimedTextVideoIds, extractPot, getOriginalCreateObjectURL } from './intercept.js';
-import { getCurrentVideoId } from './youtube.js';
+import { getCurrentVideoId, getPlayerElement } from './youtube.js';
 import { parseJSON3, parseXML, parseVTT, cleanToTXT, linesToTXT, linesToSRT } from './parsers.js';
 import { showToast } from './toast.js';
-import { logLine } from './diagnostics.js';
+import { logLine, logWarn, logError } from './diagnostics.js';
 import { fetchSegments, filterLines } from './sponsorblock.js';
+import { fetchTranscriptLines } from './transcript.js';
 
 const notify = (msg) => {
     showToast(msg);
-    GM_notification({ text: msg, title: t('app.shortName'), timeout: 3000 });
+    // The in-page toast is enough while the tab is visible; the system
+    // notification only adds value in the background.
+    if (document.hidden) GM_notification({ text: msg, title: t('app.shortName'), timeout: 3000 });
 };
 
-// Always logged; mirrored on the page when developer mode is on.
+// Always logged; mirrored on the page when developer mode is on, once per message.
+const devShown = new Map();
 const debug = (msg) => {
     logLine(msg);
-    if (config.devMode) showToast('[dev] ' + msg);
+    if (!config.devMode) return;
+    const videoId = getCurrentVideoId() || '';
+    const shown = devShown.get(videoId) || new Set();
+    if (shown.has(msg)) return;
+    shown.add(msg);
+    devShown.set(videoId, shown);
+    showToast('[dev] ' + msg);
 };
 
 // The player's CC button has changed markup across YouTube versions: try the
@@ -107,7 +117,7 @@ export async function processAndDownload(captionObj, btnElement) {
 
             notify(t('notify.saved', { ext }));
         } catch (e) {
-            console.error(e);
+            logError('File processing: ' + e.message);
             notify(t('notify.fileError', { message: e.message }));
         } finally {
             resetBtn();
@@ -128,7 +138,52 @@ export async function processAndDownload(captionObj, btnElement) {
     const videoId = getCurrentVideoId();
     const playerRequest = videoId ? getTimedTextRequest(videoId) : null;
     let pot = playerRequest ? extractPot(playerRequest.url) : null;
+    let capturedRequest = playerRequest;
     debug(`Video: ${videoId}, timedtext ids: ${getTimedTextVideoIds().join(', ') || 'none'}, pot: ${pot ? pot.substring(0, 10) + '...' : 'none'}, player method: ${playerRequest ? playerRequest.method : 'none'}`);
+
+    // Ask the player for the clicked track: its own request then carries the
+    // matching PoToken, and we can replay that exact request later.
+    const player = getPlayerElement();
+    const hasLang = (url, code) => new RegExp(`[?&]lang=${code}(&|$)`).test(url);
+    let previousTrack;
+    try {
+        previousTrack = player?.getOption?.('captions', 'track') || null;
+    } catch {
+        previousTrack = null;
+    }
+    if (player?.setOption && captionObj.langCode) {
+        try {
+            player.setOption('captions', 'track', {
+                languageCode: captionObj.langCode,
+                kind: captionObj.isAuto ? 'asr' : ''
+            });
+            const start = Date.now();
+            while (Date.now() - start < 1500) {
+                const request = videoId ? getTimedTextRequest(videoId) : null;
+                if (request && hasLang(request.url, captionObj.langCode)) {
+                    capturedRequest = request;
+                    pot = extractPot(request.url);
+                    break;
+                }
+                await new Promise(r => setTimeout(r, 50));
+            }
+        } catch (e) {
+            logLine('Track switch failed: ' + e.message);
+        } finally {
+            // Put the player back the way the user had it.
+            try {
+                player.setOption('captions', 'track', previousTrack?.languageCode ? previousTrack : {});
+                // setOption with an empty track can mean "default track". If captions
+                // were off before, make sure they are off again.
+                if (!previousTrack?.languageCode) {
+                    const ccButton = findCaptionsButton();
+                    if (ccButton && captionsOn(ccButton)) ccButton.click();
+                }
+            } catch (e) {
+                logLine('Track restore failed: ' + e.message);
+            }
+        }
+    }
 
     if (!pot) {
         logLine('PoToken missing. Attempting to auto-enable subtitles to capture it...');
@@ -161,7 +216,7 @@ export async function processAndDownload(captionObj, btnElement) {
             const reason = !ccBtn ? t('notify.noTokenNoButton')
                 : unavailable ? t('notify.captionsUnavailable')
                 : t('notify.noTokenNotIntercepted');
-            console.warn('[Sub] PoToken not captured:', reason, 'CC button:', ccBtn, 'label:', ccLabel);
+            logWarn(`PoToken not captured: ${reason} (CC button: ${ccBtn ? 'found' : 'missing'}, label: ${ccLabel})`);
             notify(t('notify.noToken', { reason }));
         }
     }
@@ -185,7 +240,7 @@ export async function processAndDownload(captionObj, btnElement) {
     if (pot) {
         logLine('Appended PoToken to URL: ' + pot.substring(0, 10) + '...');
     } else {
-        console.warn('[Sub] PoToken still not found. Fetching baseUrl (may be empty).');
+        logWarn('PoToken still not found. Fetching baseUrl (may be empty).');
     }
 
     logLine('Fetching URL: ' + fetchUrl);
@@ -202,7 +257,7 @@ export async function processAndDownload(captionObj, btnElement) {
             },
             onload: (response) => resolve({ status: response.status, text: response.responseText || '' }),
             onerror: (err) => {
-                console.error('[Sub] Network error:', err);
+                logError('Network error: ' + (err?.error || err));
                 resolve({ status: 0, text: '' });
             }
         });
@@ -214,10 +269,27 @@ export async function processAndDownload(captionObj, btnElement) {
     // Empty 200 with a valid signed baseUrl+pot usually means the request
     // differs from what the player itself asks for. Retry exactly like the
     // player (same URL, method and body) to tell a script bug from an empty source.
-    if (result.status === 200 && !result.text.trim() && playerRequest) {
-        logLine('Empty body. Retrying exactly like the player: ' + playerRequest.method + ' ' + playerRequest.url);
-        result = await fetchCaptionText(playerRequest.url, playerRequest.method, playerRequest.body);
+    // Re-read the intercepted request: it may have appeared only after captions
+    // were auto-enabled above, so the one captured at the start can be stale.
+    const currentPlayerRequest = capturedRequest || (videoId ? getTimedTextRequest(videoId) : null);
+    if (result.status === 200 && !result.text.trim() && currentPlayerRequest) {
+        logLine('Empty body. Retrying exactly like the player: ' + currentPlayerRequest.method + ' ' + currentPlayerRequest.url);
+        result = await fetchCaptionText(currentPlayerRequest.url, currentPlayerRequest.method, currentPlayerRequest.body);
         debug(`Retry like the player: ${result.status}, length ${result.text.length}`);
+    }
+
+    // Firefox can answer json3 with an empty body even for the player's own URL.
+    // Try the other caption formats before giving up.
+    if (result.status === 200 && !result.text.trim()) {
+        for (const fmt of ['srv3', 'vtt']) {
+            const alternative = fetchUrl.replace('fmt=json3', `fmt=${fmt}`);
+            const attempt = await fetchCaptionText(alternative);
+            logLine(`Trying fmt=${fmt}: ${attempt.status}, length ${attempt.text.length}`);
+            if (attempt.status === 200 && attempt.text.trim()) {
+                result = attempt;
+                break;
+            }
+        }
     }
 
     if (result.status === 429) {
@@ -229,6 +301,12 @@ export async function processAndDownload(captionObj, btnElement) {
 
     if (result.status === 200) {
         if (!result.text.trim()) {
+            // timedtext answered empty (Firefox): try the transcript panel's endpoint.
+            const lines = await fetchTranscriptLines(videoId);
+            if (lines.length) {
+                finishDownload(config.format === 'txt' ? linesToTXT(lines) : linesToSRT(lines), 'plain');
+                return;
+            }
             notify(t('notify.empty'));
             resetBtn();
             return;

@@ -16,7 +16,7 @@ export default {
     'notify.noTokenNoButton': 'кнопка субтитров не найдена',
     'notify.noTokenNotIntercepted': 'субтитры включены, но запрос не перехвачен',
     'notify.captionsUnavailable': 'у этого видео нет доступных субтитров',
-    'notify.empty': 'Пустой ответ. Включите субтитры вручную и попробуйте снова.',
+    'notify.empty': 'YouTube вернул пустой ответ. Попробуйте ещё раз через минуту — или проверьте, показываются ли субтитры в плеере.',
     'notify.httpError': 'Ошибка HTTP: {status}',
     'notify.rateLimited': 'YouTube ограничил запросы к субтитрам (осталось {seconds} с). Подожди и попробуй снова.',
 
