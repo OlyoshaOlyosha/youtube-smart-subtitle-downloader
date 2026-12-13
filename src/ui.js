@@ -277,6 +277,22 @@ export function openSettingsModal() {
         box.checked = checked;
         return box;
     };
+    // On/off switch. The knob is a radial gradient because pseudo-elements
+    // do not render on <input>; the repaint listens to 'change' so callers can
+    // still assign .onchange by id without losing it.
+    const toggle = (id, checked) => {
+        const box = make('input', 'appearance: none; -webkit-appearance: none; margin: 0; width: 36px; height: 20px; border-radius: 10px; cursor: pointer; flex: 0 0 auto; transition: background .15s;');
+        box.type = 'checkbox';
+        if (id) box.id = id;
+        box.checked = checked;
+        const paint = () => {
+            box.style.background = box.checked ? '#3ea6ff' : '#666';
+            box.style.backgroundImage = `radial-gradient(circle at ${box.checked ? '26px' : '10px'} center, #fff 0 6px, transparent 6.5px)`;
+        };
+        paint();
+        box.addEventListener('change', paint);
+        return box;
+    };
     const actionButton = (id, text, iconName, external = false) => {
         const node = make('button', `display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex: 1 1 auto; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 7px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer; white-space: nowrap;`, null);
         const icon = iconName ? createIcon(iconName) : null;
@@ -329,7 +345,7 @@ export function openSettingsModal() {
 
     const copyLine = row();
     copyLine.style.marginTop = '10px';
-    const copyBox = checkbox('yt-sub-copyonclick', config.copyOnClick);
+    const copyBox = toggle('yt-sub-copyonclick', config.copyOnClick);
     copyLine.appendChild(copyBox);
     copyLine.appendChild(make('span', 'font-size: 13px;', t('settings.copyOnClick')));
     interfaceCard.appendChild(copyLine);
@@ -349,7 +365,7 @@ export function openSettingsModal() {
 
     const sbCard = card('SponsorBlock', 'skipForward');
     const sbLine = row();
-    const sbBox = checkbox('yt-sub-sb', config.sbEnabled);
+    const sbBox = toggle('yt-sub-sb', config.sbEnabled);
     sbLine.appendChild(sbBox);
     sbLine.appendChild(make('span', 'font-size: 13px; line-height: 1.35;', t('settings.sbHint')));
     sbCard.appendChild(sbLine);
@@ -370,7 +386,7 @@ export function openSettingsModal() {
 
     const diagCard = card(t('settings.diagnostics'), 'github');
     const devLine = row();
-    const devBox = checkbox('yt-sub-devmode', config.devMode);
+    const devBox = toggle('yt-sub-devmode', config.devMode);
     devLine.appendChild(devBox);
     devLine.appendChild(make('span', 'font-size: 13px; font-weight: 500;', t('settings.devMode')));
     diagCard.appendChild(devLine);
