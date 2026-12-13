@@ -1037,6 +1037,36 @@ ${line.text}`).join("\n\n");
     return btn.classList.contains("ytp-button-active");
   };
   var rateLimitedUntil = 0;
+  function buildCaptionText(captionObj, text, type, segments = []) {
+    if (type === "xml") {
+      const kept = filterLines(parseXML(text), segments);
+      if (kept.length === 0) throw new Error("Empty subtitles");
+      return config.format === "txt" ? linesToTXT(kept) : linesToSRT(kept);
+    }
+    if (type === "vtt") {
+      if (segments.length) {
+        const kept = filterLines(parseVTT(text), segments);
+        if (kept.length === 0) throw new Error("Empty subtitles");
+        return config.format === "txt" ? linesToTXT(kept) : linesToSRT(kept);
+      }
+      return config.format === "txt" ? cleanToTXT(text, "vtt") : text;
+    }
+    if (type === "json") {
+      if (typeof captionObj.data === "object" && captionObj.data.subtitles) {
+        const parsed2 = captionObj.data.subtitles;
+        if (config.format === "txt") return parsed2.map((p) => p.text).join("\n");
+        return parsed2.map((p, i) => `${i + 1}
+00:00:00,000 --> 00:00:05,000
+${p.text}`).join("\n\n");
+      }
+      const parsed = parseJSON3(text);
+      if (parsed.length === 0) throw new Error("Empty subtitles");
+      const kept = filterLines(parsed, segments);
+      if (kept.length === 0) throw new Error("Empty subtitles");
+      return config.format === "txt" ? linesToTXT(kept) : linesToSRT(kept);
+    }
+    return text;
+  }
   async function processAndDownload(captionObj, btnElement) {
     const originalText = btnElement.textContent;
     btnElement.textContent = "⏳";
@@ -1047,40 +1077,8 @@ ${line.text}`).join("\n\n");
     };
     const finishDownload = (text, type, segments = []) => {
       try {
-        let finalText = "";
+        const finalText = buildCaptionText(captionObj, text, type, segments);
         const ext = config.format;
-        if (type === "xml") {
-          const kept = filterLines(parseXML(text), segments);
-          if (kept.length === 0) throw new Error("Empty subtitles");
-          finalText = config.format === "txt" ? linesToTXT(kept) : linesToSRT(kept);
-        } else if (type === "vtt") {
-          if (segments.length) {
-            const kept = filterLines(parseVTT(text), segments);
-            if (kept.length === 0) throw new Error("Empty subtitles");
-            finalText = config.format === "txt" ? linesToTXT(kept) : linesToSRT(kept);
-          } else {
-            finalText = config.format === "txt" ? cleanToTXT(text, "vtt") : text;
-          }
-        } else if (type === "json") {
-          if (typeof captionObj.data === "object" && captionObj.data.subtitles) {
-            const parsed = captionObj.data.subtitles;
-            if (config.format === "txt") {
-              finalText = parsed.map((p) => p.text).join("\n");
-            } else {
-              finalText = parsed.map((p, i) => `${i + 1}
-00:00:00,000 --> 00:00:05,000
-${p.text}`).join("\n\n");
-            }
-          } else {
-            const parsed = parseJSON3(text);
-            if (parsed.length === 0) throw new Error("Empty subtitles");
-            const kept = filterLines(parsed, segments);
-            if (kept.length === 0) throw new Error("Empty subtitles");
-            finalText = config.format === "txt" ? linesToTXT(kept) : linesToSRT(kept);
-          }
-        } else {
-          finalText = text;
-        }
         const blob = new Blob([finalText], { type: "text/plain;charset=utf-8" });
         const url = getOriginalCreateObjectURL().call(URL, blob);
         const videoTitle = document.title.replace(" - YouTube", "").trim();

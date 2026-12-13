@@ -46,6 +46,39 @@ const captionsOn = (btn) => {
 // requests for a while instead of making the limit worse on every click.
 let rateLimitedUntil = 0;
 
+// Turn a raw caption response into the final TXT/SRT text. Shared by the
+// download and copy actions so both always produce exactly the same output.
+export function buildCaptionText(captionObj, text, type, segments = []) {
+    if (type === 'xml') {
+        const kept = filterLines(parseXML(text), segments);
+        if (kept.length === 0) throw new Error("Empty subtitles");
+        return config.format === 'txt' ? linesToTXT(kept) : linesToSRT(kept);
+    }
+    if (type === 'vtt') {
+        if (segments.length) {
+            const kept = filterLines(parseVTT(text), segments);
+            if (kept.length === 0) throw new Error("Empty subtitles");
+            return config.format === 'txt' ? linesToTXT(kept) : linesToSRT(kept);
+        }
+        return config.format === 'txt' ? cleanToTXT(text, 'vtt') : text;
+    }
+    if (type === 'json') {
+        if (typeof captionObj.data === 'object' && captionObj.data.subtitles) {
+            // VOT format
+            const parsed = captionObj.data.subtitles;
+            if (config.format === 'txt') return parsed.map(p => p.text).join('\n');
+            return parsed.map((p, i) => `${i + 1}\n00:00:00,000 --> 00:00:05,000\n${p.text}`).join('\n\n');
+        }
+        // YouTube JSON3 format
+        const parsed = parseJSON3(text);
+        if (parsed.length === 0) throw new Error("Empty subtitles");
+        const kept = filterLines(parsed, segments);
+        if (kept.length === 0) throw new Error("Empty subtitles");
+        return config.format === 'txt' ? linesToTXT(kept) : linesToSRT(kept);
+    }
+    return text;
+}
+
 export async function processAndDownload(captionObj, btnElement) {
     const originalText = btnElement.textContent;
     btnElement.textContent = '⏳';
@@ -58,45 +91,8 @@ export async function processAndDownload(captionObj, btnElement) {
 
     const finishDownload = (text, type, segments = []) => {
         try {
-            let finalText = "";
+            const finalText = buildCaptionText(captionObj, text, type, segments);
             const ext = config.format;
-
-            if (type === 'xml') {
-                const kept = filterLines(parseXML(text), segments);
-                if (kept.length === 0) throw new Error("Empty subtitles");
-                finalText = config.format === 'txt' ? linesToTXT(kept) : linesToSRT(kept);
-            }
-            else if (type === 'vtt') {
-                if (segments.length) {
-                    const kept = filterLines(parseVTT(text), segments);
-                    if (kept.length === 0) throw new Error("Empty subtitles");
-                    finalText = config.format === 'txt' ? linesToTXT(kept) : linesToSRT(kept);
-                } else {
-                    finalText = config.format === 'txt' ? cleanToTXT(text, 'vtt') : text;
-                }
-            }
-            else if (type === 'json') {
-                if (typeof captionObj.data === 'object' && captionObj.data.subtitles) {
-                    // VOT format
-                    const parsed = captionObj.data.subtitles;
-                    if (config.format === 'txt') {
-                        finalText = parsed.map(p => p.text).join('\n');
-                    } else {
-                        finalText = parsed.map((p, i) => `${i + 1}\n00:00:00,000 --> 00:00:05,000\n${p.text}`).join('\n\n');
-                    }
-                } else {
-                    // YouTube JSON3 format
-                    const parsed = parseJSON3(text);
-                    if (parsed.length === 0) throw new Error("Empty subtitles");
-                    const kept = filterLines(parsed, segments);
-                    if (kept.length === 0) throw new Error("Empty subtitles");
-
-                    finalText = config.format === 'txt' ? linesToTXT(kept) : linesToSRT(kept);
-                }
-            }
-            else {
-                finalText = text;
-            }
 
             const blob = new Blob([finalText], { type: 'text/plain;charset=utf-8' });
             // Use the original createObjectURL so the VOT interceptor does not
