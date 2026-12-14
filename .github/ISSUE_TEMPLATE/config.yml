@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and general discussion
+    url: https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/discussions
+    about: Ask a question or share an idea that is not a bug report or a feature request
+  - name: GreasyFork page
+    url: https://greasyfork.org/en/scripts/610376-youtube-smart-subtitle-downloader
+    about: Install the script or read its reviews
