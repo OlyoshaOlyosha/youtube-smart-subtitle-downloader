@@ -7,18 +7,18 @@ import id from './locales/id.js';
 import de from './locales/de.js';
 import fr from './locales/fr.js';
 
-export const locales = { en, ru, es, pt, hi, id, de, fr };
+export const locales = { en, es, pt, hi, id, de, fr, ru };
 
 // Native names, shown in the settings select instead of bare codes.
 export const languageNames = {
     en: 'English',
-    ru: 'Русский',
     es: 'Español',
     pt: 'Português (BR)',
     hi: 'हिन्दी',
     id: 'Bahasa Indonesia',
     de: 'Deutsch',
-    fr: 'Français'
+    fr: 'Français',
+    ru: 'Русский'
 };
 
 function detectLanguage() {

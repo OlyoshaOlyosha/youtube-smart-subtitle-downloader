@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here.
 
+## [1.4.1] - 2026-12-15
+
+### Added
+
+- README translations into Spanish, Portuguese, Hindi, Indonesian, German and French; the English README stays in the root and the others live in `docs/`.
+
+### Changed
+
+- The UI language list starts with English and ends with Russian, the same order as the README switchers.
+
 ## [1.4.0] - 2026-12-13
 
 ### Added
