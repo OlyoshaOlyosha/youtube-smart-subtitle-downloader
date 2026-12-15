@@ -26,6 +26,7 @@ Berfungsi di video biasa dan Shorts.
 - Antarmuka dalam bahasa Inggris, Rusia, Spanyol, Portugis, Hindi, Indonesia, Jerman dan Prancis: terdeteksi dari browser, bisa diganti di pengaturan
 - Mode salin opsional: klik pada bahasa menyalin subtitle ke papan klip alih-alih mengunduh berkas
 - Filter [SponsorBlock](https://sponsor.ajay.app/) opsional: lewati segmen sponsor, intro, outro dan lainnya saat mengunduh caption asli (nonaktif secara default, kategori bisa dipilih)
+- Multi-pilih opsional: centang beberapa trek lalu unduh atau salin sekaligus
 
 ## Pemasangan
 

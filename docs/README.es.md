@@ -26,6 +26,7 @@ Funciona en vídeos normales y en Shorts.
 - Interfaz en inglés, ruso, español, portugués, hindi, indonesio, alemán y francés: se detecta del navegador y se cambia en los ajustes
 - Modo copiar opcional: al hacer clic en un idioma se copian los subtítulos al portapapeles en lugar de descargar un archivo
 - Filtro opcional de [SponsorBlock](https://sponsor.ajay.app/): omite patrocinios, intro, outro y otros segmentos al descargar subtítulos nativos (desactivado por defecto, categorías seleccionables)
+- Selección múltiple opcional: marca varias pistas y descárgalas o cópialas de una vez
 
 ## Instalación
 

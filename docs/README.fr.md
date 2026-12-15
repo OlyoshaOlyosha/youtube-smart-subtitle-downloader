@@ -26,6 +26,7 @@ Fonctionne sur les vidéos classiques et sur les Shorts.
 - Interface en anglais, russe, espagnol, portugais, hindi, indonésien, allemand et français : détectée depuis le navigateur, changeable dans les réglages
 - Mode copie optionnel : un clic sur une langue copie les sous-titres dans le presse-papiers au lieu de télécharger un fichier
 - Filtre [SponsorBlock](https://sponsor.ajay.app/) optionnel : sauter les segments sponsor, intro, outro et autres lors du téléchargement des sous-titres natifs (désactivé par défaut, catégories au choix)
+- Sélection multiple facultative : cochez plusieurs pistes et téléchargez-les ou copiez-les d'un coup
 
 ## Installation
 

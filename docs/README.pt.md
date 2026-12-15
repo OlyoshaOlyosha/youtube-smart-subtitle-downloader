@@ -26,6 +26,7 @@ Funciona em vídeos normais e em Shorts.
 - Interface em inglês, russo, espanhol, português, hindi, indonésio, alemão e francês: detectada pelo navegador, trocável nas configurações
 - Modo copiar opcional: o clique em um idioma copia as legendas para a área de transferência em vez de baixar um arquivo
 - Filtro opcional do [SponsorBlock](https://sponsor.ajay.app/): pula patrocínios, intro, outro e outros trechos ao baixar legendas nativas (desativado por padrão, categorias selecionáveis)
+- Seleção múltipla opcional: marque várias faixas e baixe ou copie todas de uma vez
 
 ## Instalação
 

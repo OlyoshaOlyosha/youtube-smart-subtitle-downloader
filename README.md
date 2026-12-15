@@ -26,6 +26,7 @@ Works on regular videos and Shorts.
 - UI in English, Russian, Spanish, Portuguese, Hindi, Indonesian, German and French: auto-detected from the browser, switchable in the settings
 - Optional copy mode: a language click copies the subtitles to the clipboard instead of downloading a file
 - Optional [SponsorBlock](https://sponsor.ajay.app/) filter: skip sponsor, intro, outro and other segments when downloading native captions (off by default, categories selectable)
+- Optional multi-select: tick several tracks and download or copy them all at once
 
 ## Install
 

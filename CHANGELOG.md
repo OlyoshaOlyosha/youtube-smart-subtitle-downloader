@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [1.5.0] - 2026-12-15
+
+### Added
+
+- Optional multi-select in the panel: tick several tracks and download or copy them at once; in copy mode the selection lands in the clipboard as one text with a `# <language>` header per track.
+
 ## [1.4.1] - 2026-12-15
 
 ### Added
