@@ -35,6 +35,7 @@ export default {
     'settings.language': 'Sprache',
     'settings.sectionInterface': 'Oberfläche',
     'settings.copyOnClick': 'Untertitel kopieren statt herunterladen',
+    'settings.multiSelect': 'Mehrere Spuren auswählen',
     'settings.suggestIdea': 'Idee vorschlagen',
     'settings.devMode': 'Entwicklermodus',
     'settings.devModeHint': 'Diagnose auf der Seite anzeigen',

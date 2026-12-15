@@ -35,6 +35,7 @@ export default {
     'settings.language': 'Язык',
     'settings.sectionInterface': 'Интерфейс',
     'settings.copyOnClick': 'Копировать субтитры вместо скачивания',
+    'settings.multiSelect': 'Мультивыбор треков',
     'settings.suggestIdea': 'Предложить идею',
     'settings.devMode': 'Режим разработчика',
     'settings.devModeHint': 'Показывать диагностику на странице',

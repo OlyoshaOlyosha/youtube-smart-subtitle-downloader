@@ -35,6 +35,7 @@ export default {
     'settings.language': 'Language',
     'settings.sectionInterface': 'Interface',
     'settings.copyOnClick': 'Copy subtitles instead of downloading',
+    'settings.multiSelect': 'Multi-select tracks',
     'settings.suggestIdea': 'Suggest an idea',
     'settings.devMode': 'Developer mode',
     'settings.devModeHint': 'Show diagnostics on the page',

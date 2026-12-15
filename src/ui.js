@@ -1,5 +1,5 @@
 import { state } from './state.js';
-import { config, saveFormat, savePlacement, saveDevMode, saveSbEnabled, saveSbCategories, saveCopyOnClick, SB_CATEGORIES } from './settings.js';
+import { config, saveFormat, savePlacement, saveDevMode, saveSbEnabled, saveSbCategories, saveCopyOnClick, saveMultiSelect, SB_CATEGORIES } from './settings.js';
 import { t, locales, languageNames, getLanguage, setLanguage } from './i18n.js';
 import { isShortsPage } from './youtube.js';
 import { processAndDownload } from './download.js';
@@ -350,6 +350,13 @@ export function openSettingsModal() {
     copyLine.appendChild(make('span', 'font-size: 13px;', t('settings.copyOnClick')));
     interfaceCard.appendChild(copyLine);
 
+    const multiLine = row();
+    multiLine.style.marginTop = '6px';
+    const multiBox = toggle('yt-sub-multiselect', config.multiSelect);
+    multiLine.appendChild(multiBox);
+    multiLine.appendChild(make('span', 'font-size: 13px;', t('settings.multiSelect')));
+    interfaceCard.appendChild(multiLine);
+
     const legend = make('div', `display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid ${c.border}; font-size: 12px; color: ${c.subtle};`);
     const legendItem = (color, label) => {
         const item = make('span', 'display: inline-flex; align-items: center; gap: 5px;');
@@ -426,6 +433,13 @@ export function openSettingsModal() {
     document.getElementById('yt-sub-devmode').onchange = (e) => saveDevMode(e.target.checked);
 
     copyBox.onchange = (e) => saveCopyOnClick(e.target.checked);
+
+    multiBox.onchange = (e) => {
+        saveMultiSelect(e.target.checked);
+        // The panel shows the selection UI only in this mode.
+        renderUI();
+        openSettingsModal();
+    };
 
     sbBox.onchange = (e) => {
         saveSbEnabled(e.target.checked);

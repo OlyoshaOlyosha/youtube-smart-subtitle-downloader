@@ -66,6 +66,7 @@
     "settings.language": "Language",
     "settings.sectionInterface": "Interface",
     "settings.copyOnClick": "Copy subtitles instead of downloading",
+    "settings.multiSelect": "Multi-select tracks",
     "settings.suggestIdea": "Suggest an idea",
     "settings.devMode": "Developer mode",
     "settings.devModeHint": "Show diagnostics on the page",
@@ -123,6 +124,7 @@
     "settings.language": "Язык",
     "settings.sectionInterface": "Интерфейс",
     "settings.copyOnClick": "Копировать субтитры вместо скачивания",
+    "settings.multiSelect": "Мультивыбор треков",
     "settings.suggestIdea": "Предложить идею",
     "settings.devMode": "Режим разработчика",
     "settings.devModeHint": "Показывать диагностику на странице",
@@ -180,6 +182,7 @@
     "settings.language": "Idioma",
     "settings.sectionInterface": "Interfaz",
     "settings.copyOnClick": "Copiar subtítulos en lugar de descargar",
+    "settings.multiSelect": "Selección múltiple de pistas",
     "settings.suggestIdea": "Sugerir una idea",
     "settings.devMode": "Modo desarrollador",
     "settings.devModeHint": "Mostrar diagnóstico en la página",
@@ -237,6 +240,7 @@
     "settings.language": "Idioma",
     "settings.sectionInterface": "Interface",
     "settings.copyOnClick": "Copiar legendas em vez de baixar",
+    "settings.multiSelect": "Seleção múltipla de faixas",
     "settings.suggestIdea": "Sugerir uma ideia",
     "settings.devMode": "Modo desenvolvedor",
     "settings.devModeHint": "Mostrar diagnóstico na página",
@@ -294,6 +298,7 @@
     "settings.language": "भाषा",
     "settings.sectionInterface": "इंटरफ़ेस",
     "settings.copyOnClick": "डाउनलोड करने के बजाय सबटाइटल कॉपी करें",
+    "settings.multiSelect": "एक से अधिक ट्रैक चुनें",
     "settings.suggestIdea": "आइडिया सुझाएँ",
     "settings.devMode": "डेवलपर मोड",
     "settings.devModeHint": "पेज पर डायग्नोस्टिक्स दिखाएँ",
@@ -351,6 +356,7 @@
     "settings.language": "Bahasa",
     "settings.sectionInterface": "Antarmuka",
     "settings.copyOnClick": "Salin subtitle alih-alih mengunduh",
+    "settings.multiSelect": "Pilih beberapa trek",
     "settings.suggestIdea": "Usulkan ide",
     "settings.devMode": "Mode pengembang",
     "settings.devModeHint": "Tampilkan diagnostik di halaman",
@@ -408,6 +414,7 @@
     "settings.language": "Sprache",
     "settings.sectionInterface": "Oberfläche",
     "settings.copyOnClick": "Untertitel kopieren statt herunterladen",
+    "settings.multiSelect": "Mehrere Spuren auswählen",
     "settings.suggestIdea": "Idee vorschlagen",
     "settings.devMode": "Entwicklermodus",
     "settings.devModeHint": "Diagnose auf der Seite anzeigen",
@@ -465,6 +472,7 @@
     "settings.language": "Langue",
     "settings.sectionInterface": "Interface",
     "settings.copyOnClick": "Copier les sous-titres au lieu de les télécharger",
+    "settings.multiSelect": "Sélection multiple de pistes",
     "settings.suggestIdea": "Proposer une idée",
     "settings.devMode": "Mode développeur",
     "settings.devModeHint": "Afficher les diagnostics sur la page",
@@ -551,6 +559,7 @@
     sbEnabled: GM_getValue("sbEnabled", false),
     sbCategories: readSbCategories(),
     copyOnClick: GM_getValue("copyOnClick", false),
+    multiSelect: GM_getValue("multiSelect", false),
     expanded: false
   };
   function saveFormat(value) {
@@ -576,6 +585,10 @@
   function saveCopyOnClick(value) {
     config.copyOnClick = value;
     GM_setValue("copyOnClick", value);
+  }
+  function saveMultiSelect(value) {
+    config.multiSelect = value;
+    GM_setValue("multiSelect", value);
   }
 
   // src/diagnostics.js
@@ -1711,6 +1724,12 @@ ${p.text}`).join("\n\n");
     copyLine.appendChild(copyBox);
     copyLine.appendChild(make("span", "font-size: 13px;", t("settings.copyOnClick")));
     interfaceCard.appendChild(copyLine);
+    const multiLine = row();
+    multiLine.style.marginTop = "6px";
+    const multiBox = toggle("yt-sub-multiselect", config.multiSelect);
+    multiLine.appendChild(multiBox);
+    multiLine.appendChild(make("span", "font-size: 13px;", t("settings.multiSelect")));
+    interfaceCard.appendChild(multiLine);
     const legend = make("div", `display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid ${c.border}; font-size: 12px; color: ${c.subtle};`);
     const legendItem = (color, label) => {
       const item = make("span", "display: inline-flex; align-items: center; gap: 5px;");
@@ -1778,6 +1797,11 @@ ${p.text}`).join("\n\n");
     };
     document.getElementById("yt-sub-devmode").onchange = (e) => saveDevMode(e.target.checked);
     copyBox.onchange = (e) => saveCopyOnClick(e.target.checked);
+    multiBox.onchange = (e) => {
+      saveMultiSelect(e.target.checked);
+      renderUI();
+      openSettingsModal();
+    };
     sbBox.onchange = (e) => {
       saveSbEnabled(e.target.checked);
       categoryGrid.querySelectorAll("input").forEach((box) => {

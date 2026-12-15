@@ -23,6 +23,7 @@ export const config = {
     sbEnabled: GM_getValue('sbEnabled', false),
     sbCategories: readSbCategories(),
     copyOnClick: GM_getValue('copyOnClick', false),
+    multiSelect: GM_getValue('multiSelect', false),
     expanded: false
 };
 
@@ -54,4 +55,9 @@ export function saveSbCategories(list) {
 export function saveCopyOnClick(value) {
     config.copyOnClick = value;
     GM_setValue('copyOnClick', value);
+}
+
+export function saveMultiSelect(value) {
+    config.multiSelect = value;
+    GM_setValue('multiSelect', value);
 }
