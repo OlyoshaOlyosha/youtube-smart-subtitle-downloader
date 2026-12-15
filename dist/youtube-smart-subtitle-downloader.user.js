@@ -1139,7 +1139,7 @@ ${p.text}`).join("\n\n");
     }
     return text;
   }
-  async function processAndDownload(captionObj, btnElement) {
+  async function processAndDownload(captionObj, btnElement, collect = null) {
     const originalText = btnElement.textContent;
     btnElement.textContent = "⏳";
     btnElement.disabled = true;
@@ -1151,6 +1151,11 @@ ${p.text}`).join("\n\n");
       try {
         const finalText = buildCaptionText(captionObj, text, type, segments);
         const ext = config.format;
+        const langLabel = captionObj.shortName || "unknown";
+        if (collect) {
+          collect.push({ lang: langLabel, text: finalText });
+          return;
+        }
         if (config.copyOnClick) {
           copyToClipboard(finalText).then((ok) => notify(t(ok ? "notify.copiedSubs" : "notify.copySubsFailed")));
           return;
@@ -1159,7 +1164,6 @@ ${p.text}`).join("\n\n");
         const url = getOriginalCreateObjectURL().call(URL, blob);
         const videoTitle = document.title.replace(" - YouTube", "").trim();
         const safeTitle = videoTitle.replace(/[\\/:*?"<>|]/g, "_");
-        const langLabel = captionObj.shortName || "unknown";
         const a = document.createElement("a");
         a.href = url;
         a.download = `${safeTitle} - ${langLabel}.${ext}`;
@@ -1597,9 +1601,16 @@ ${p.text}`).join("\n\n");
     const runSelection = async () => {
       const chosen = allCaps.filter((cap) => selectedCaps.has(capKey(cap)) && trackButtons.has(capKey(cap)));
       selectedBtn.disabled = true;
+      const collected = [];
       for (const [i, cap] of chosen.entries()) {
         selectedBtn.textContent = `⏳ ${i + 1}/${chosen.length}`;
-        await processAndDownload(cap, trackButtons.get(capKey(cap)));
+        await processAndDownload(cap, trackButtons.get(capKey(cap)), collected);
+      }
+      if (config.copyOnClick && collected.length) {
+        const merged = collected.map(({ lang, text }) => `# ${lang}
+${text}`).join("\n\n");
+        const ok = await copyToClipboard(merged);
+        showToast(t(ok ? "notify.copiedSubs" : "notify.copySubsFailed"));
       }
       selectedBtn.disabled = false;
       updateSelectedButton();

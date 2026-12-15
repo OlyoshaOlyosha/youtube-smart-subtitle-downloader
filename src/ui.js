@@ -2,7 +2,7 @@ import { state } from './state.js';
 import { config, saveFormat, savePlacement, saveDevMode, saveSbEnabled, saveSbCategories, saveCopyOnClick, saveMultiSelect, SB_CATEGORIES } from './settings.js';
 import { t, locales, languageNames, getLanguage, setLanguage } from './i18n.js';
 import { isShortsPage } from './youtube.js';
-import { processAndDownload } from './download.js';
+import { processAndDownload, copyToClipboard } from './download.js';
 import { showToast } from './toast.js';
 import { copyDiagnostics } from './diagnostics.js';
 import { createIcon } from './icons.js';
@@ -200,9 +200,16 @@ export function renderUI() {
     const runSelection = async () => {
         const chosen = allCaps.filter(cap => selectedCaps.has(capKey(cap)) && trackButtons.has(capKey(cap)));
         selectedBtn.disabled = true;
+        const collected = [];
         for (const [i, cap] of chosen.entries()) {
             selectedBtn.textContent = `⏳ ${i + 1}/${chosen.length}`;
-            await processAndDownload(cap, trackButtons.get(capKey(cap)));
+            await processAndDownload(cap, trackButtons.get(capKey(cap)), collected);
+        }
+        // Copy mode: one clipboard entry with a header per track instead of N overwrites.
+        if (config.copyOnClick && collected.length) {
+            const merged = collected.map(({ lang, text }) => `# ${lang}\n${text}`).join('\n\n');
+            const ok = await copyToClipboard(merged);
+            showToast(t(ok ? 'notify.copiedSubs' : 'notify.copySubsFailed'));
         }
         selectedBtn.disabled = false;
         updateSelectedButton();
