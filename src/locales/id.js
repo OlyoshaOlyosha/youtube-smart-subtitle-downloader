@@ -9,6 +9,8 @@ export default {
     'ui.subtitles': 'Subtitle:',
     'ui.collapse': '▲ Ringkas',
     'ui.more': '▼ Lainnya ({count})',
+    'ui.selectedDownload': 'Unduh yang dipilih ({count})',
+    'ui.selectedCopy': 'Salin yang dipilih ({count})',
 
     'notify.saved': 'Berkas disimpan sebagai .{ext}',
     'notify.fileError': 'Gagal memproses berkas: {message}',

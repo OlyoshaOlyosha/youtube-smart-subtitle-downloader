@@ -9,6 +9,8 @@ export default {
     'ui.subtitles': 'Legendas:',
     'ui.collapse': '▲ Recolher',
     'ui.more': '▼ Mais ({count})',
+    'ui.selectedDownload': 'Baixar selecionadas ({count})',
+    'ui.selectedCopy': 'Copiar selecionadas ({count})',
 
     'notify.saved': 'Arquivo salvo como .{ext}',
     'notify.fileError': 'Erro ao processar o arquivo: {message}',

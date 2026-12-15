@@ -9,6 +9,8 @@ export default {
     'ui.subtitles': 'Untertitel:',
     'ui.collapse': '▲ Einklappen',
     'ui.more': '▼ Mehr ({count})',
+    'ui.selectedDownload': 'Ausgewählte herunterladen ({count})',
+    'ui.selectedCopy': 'Ausgewählte kopieren ({count})',
 
     'notify.saved': 'Datei gespeichert als .{ext}',
     'notify.fileError': 'Fehler bei der Dateiverarbeitung: {message}',

@@ -29,6 +29,10 @@ const theme = () => {
         };
 };
 
+// Tracks ticked in multi-select mode; the key survives re-renders of the panel.
+const selectedCaps = new Set();
+const capKey = (cap) => cap.url || cap.shortName;
+
 export function renderUI() {
     if (state.uiContainer) state.uiContainer.remove();
     const oldModal = document.getElementById('yt-sub-settings-modal');
@@ -178,6 +182,32 @@ export function renderUI() {
         if (isOverflowing) container.appendChild(toggleBtn);
     }
 
+    // --- Multi-select: checkboxes per track plus one action for the selection ---
+    const trackButtons = new Map();
+    let selectedBtn = null;
+    const updateSelectedButton = () => {
+        if (!selectedBtn) {
+            selectedBtn = document.createElement('button');
+            selectedBtn.setAttribute('translate', 'no');
+            selectedBtn.classList.add('notranslate');
+            selectedBtn.style.cssText = `background: none; border: 1px dashed ${c.border}; color: #3ea6ff; border-radius: 4px; padding: 4px 8px; font-size: 12px; font-weight: 500; cursor: pointer;`;
+            selectedBtn.onclick = runSelection;
+            buttonsWrapper.appendChild(selectedBtn);
+        }
+        selectedBtn.style.display = selectedCaps.size ? '' : 'none';
+        selectedBtn.textContent = t(config.copyOnClick ? 'ui.selectedCopy' : 'ui.selectedDownload', { count: selectedCaps.size });
+    };
+    const runSelection = async () => {
+        const chosen = allCaps.filter(cap => selectedCaps.has(capKey(cap)) && trackButtons.has(capKey(cap)));
+        selectedBtn.disabled = true;
+        for (const [i, cap] of chosen.entries()) {
+            selectedBtn.textContent = `⏳ ${i + 1}/${chosen.length}`;
+            await processAndDownload(cap, trackButtons.get(capKey(cap)));
+        }
+        selectedBtn.disabled = false;
+        updateSelectedButton();
+    };
+
     allCaps.forEach((cap, index) => {
         const shouldHide = !config.expanded && index >= maxCollapsed;
         if (shouldHide) return;
@@ -207,8 +237,28 @@ export function renderUI() {
         btn.onmouseleave = () => btn.style.opacity = '1';
 
         btn.addEventListener('click', () => processAndDownload(cap, btn));
-        buttonsWrapper.appendChild(btn);
+        trackButtons.set(capKey(cap), btn);
+        if (config.multiSelect) {
+            const wrap = document.createElement('span');
+            wrap.style.cssText = 'display: inline-flex; align-items: center; gap: 4px;';
+            const box = document.createElement('input');
+            box.type = 'checkbox';
+            box.style.cssText = 'accent-color: #3ea6ff; cursor: pointer; margin: 0;';
+            box.checked = selectedCaps.has(capKey(cap));
+            box.onchange = () => {
+                if (box.checked) selectedCaps.add(capKey(cap));
+                else selectedCaps.delete(capKey(cap));
+                updateSelectedButton();
+            };
+            wrap.appendChild(box);
+            wrap.appendChild(btn);
+            buttonsWrapper.appendChild(wrap);
+        } else {
+            buttonsWrapper.appendChild(btn);
+        }
     });
+
+    if (config.multiSelect) updateSelectedButton();
 
     // --- Placement ---
     if (isShortsPage()) {

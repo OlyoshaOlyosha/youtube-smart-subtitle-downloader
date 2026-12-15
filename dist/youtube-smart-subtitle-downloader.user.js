@@ -42,6 +42,8 @@
     "ui.subtitles": "Subtitles:",
     "ui.collapse": "▲ Collapse",
     "ui.more": "▼ More ({count})",
+    "ui.selectedDownload": "Download selected ({count})",
+    "ui.selectedCopy": "Copy selected ({count})",
     "notify.saved": "File saved as .{ext}",
     "notify.fileError": "File processing error: {message}",
     "notify.noToken": "No token received ({reason}). Enable subtitles manually and click the language again.",
@@ -100,6 +102,8 @@
     "ui.subtitles": "Субтитры:",
     "ui.collapse": "▲ Свернуть",
     "ui.more": "▼ Ещё ({count})",
+    "ui.selectedDownload": "Скачать выбранные ({count})",
+    "ui.selectedCopy": "Скопировать выбранные ({count})",
     "notify.saved": "Файл сохранён как .{ext}",
     "notify.fileError": "Ошибка обработки файла: {message}",
     "notify.noToken": "Токен не получен ({reason}). Включи субтитры вручную и нажми язык снова.",
@@ -158,6 +162,8 @@
     "ui.subtitles": "Subtítulos:",
     "ui.collapse": "▲ Contraer",
     "ui.more": "▼ Más ({count})",
+    "ui.selectedDownload": "Descargar seleccionados ({count})",
+    "ui.selectedCopy": "Copiar seleccionados ({count})",
     "notify.saved": "Archivo guardado como .{ext}",
     "notify.fileError": "Error al procesar el archivo: {message}",
     "notify.noToken": "No se recibió el token ({reason}). Activa los subtítulos manualmente y vuelve a pulsar el idioma.",
@@ -216,6 +222,8 @@
     "ui.subtitles": "Legendas:",
     "ui.collapse": "▲ Recolher",
     "ui.more": "▼ Mais ({count})",
+    "ui.selectedDownload": "Baixar selecionadas ({count})",
+    "ui.selectedCopy": "Copiar selecionadas ({count})",
     "notify.saved": "Arquivo salvo como .{ext}",
     "notify.fileError": "Erro ao processar o arquivo: {message}",
     "notify.noToken": "Token não recebido ({reason}). Ative as legendas manualmente e clique no idioma novamente.",
@@ -274,6 +282,8 @@
     "ui.subtitles": "सबटाइटल:",
     "ui.collapse": "▲ छोटा करें",
     "ui.more": "▼ और ({count})",
+    "ui.selectedDownload": "चुने हुए डाउनलोड करें ({count})",
+    "ui.selectedCopy": "चुने हुए कॉपी करें ({count})",
     "notify.saved": "फ़ाइल .{ext} के रूप में सहेजी गई",
     "notify.fileError": "फ़ाइल प्रोसेस करने में त्रुटि: {message}",
     "notify.noToken": "टोकन नहीं मिला ({reason}). सबटाइटल मैन्युअली चालू करें और भाषा पर फिर क्लिक करें।",
@@ -332,6 +342,8 @@
     "ui.subtitles": "Subtitle:",
     "ui.collapse": "▲ Ringkas",
     "ui.more": "▼ Lainnya ({count})",
+    "ui.selectedDownload": "Unduh yang dipilih ({count})",
+    "ui.selectedCopy": "Salin yang dipilih ({count})",
     "notify.saved": "Berkas disimpan sebagai .{ext}",
     "notify.fileError": "Gagal memproses berkas: {message}",
     "notify.noToken": "Token tidak diterima ({reason}). Aktifkan subtitle secara manual lalu klik bahasanya lagi.",
@@ -390,6 +402,8 @@
     "ui.subtitles": "Untertitel:",
     "ui.collapse": "▲ Einklappen",
     "ui.more": "▼ Mehr ({count})",
+    "ui.selectedDownload": "Ausgewählte herunterladen ({count})",
+    "ui.selectedCopy": "Ausgewählte kopieren ({count})",
     "notify.saved": "Datei gespeichert als .{ext}",
     "notify.fileError": "Fehler bei der Dateiverarbeitung: {message}",
     "notify.noToken": "Kein Token erhalten ({reason}). Untertitel manuell einschalten und die Sprache erneut anklicken.",
@@ -448,6 +462,8 @@
     "ui.subtitles": "Sous-titres :",
     "ui.collapse": "▲ Réduire",
     "ui.more": "▼ Plus ({count})",
+    "ui.selectedDownload": "Télécharger la sélection ({count})",
+    "ui.selectedCopy": "Copier la sélection ({count})",
     "notify.saved": "Fichier enregistré en .{ext}",
     "notify.fileError": "Erreur lors du traitement du fichier : {message}",
     "notify.noToken": "Jeton non reçu ({reason}). Activez les sous-titres manuellement et cliquez à nouveau sur la langue.",
@@ -1436,6 +1452,8 @@ ${p.text}`).join("\n\n");
       chipBorder: "#cccccc"
     };
   };
+  var selectedCaps = /* @__PURE__ */ new Set();
+  var capKey = (cap) => cap.url || cap.shortName;
   function renderUI() {
     if (state.uiContainer) state.uiContainer.remove();
     const oldModal = document.getElementById("yt-sub-settings-modal");
@@ -1562,6 +1580,30 @@ ${p.text}`).join("\n\n");
       container.appendChild(buttonsWrapper);
       if (isOverflowing) container.appendChild(toggleBtn);
     }
+    const trackButtons = /* @__PURE__ */ new Map();
+    let selectedBtn = null;
+    const updateSelectedButton = () => {
+      if (!selectedBtn) {
+        selectedBtn = document.createElement("button");
+        selectedBtn.setAttribute("translate", "no");
+        selectedBtn.classList.add("notranslate");
+        selectedBtn.style.cssText = `background: none; border: 1px dashed ${c.border}; color: #3ea6ff; border-radius: 4px; padding: 4px 8px; font-size: 12px; font-weight: 500; cursor: pointer;`;
+        selectedBtn.onclick = runSelection;
+        buttonsWrapper.appendChild(selectedBtn);
+      }
+      selectedBtn.style.display = selectedCaps.size ? "" : "none";
+      selectedBtn.textContent = t(config.copyOnClick ? "ui.selectedCopy" : "ui.selectedDownload", { count: selectedCaps.size });
+    };
+    const runSelection = async () => {
+      const chosen = allCaps.filter((cap) => selectedCaps.has(capKey(cap)) && trackButtons.has(capKey(cap)));
+      selectedBtn.disabled = true;
+      for (const [i, cap] of chosen.entries()) {
+        selectedBtn.textContent = `⏳ ${i + 1}/${chosen.length}`;
+        await processAndDownload(cap, trackButtons.get(capKey(cap)));
+      }
+      selectedBtn.disabled = false;
+      updateSelectedButton();
+    };
     allCaps.forEach((cap, index) => {
       const shouldHide = !config.expanded && index >= maxCollapsed;
       if (shouldHide) return;
@@ -1593,8 +1635,27 @@ ${p.text}`).join("\n\n");
       btn.onmouseenter = () => btn.style.opacity = "0.8";
       btn.onmouseleave = () => btn.style.opacity = "1";
       btn.addEventListener("click", () => processAndDownload(cap, btn));
-      buttonsWrapper.appendChild(btn);
+      trackButtons.set(capKey(cap), btn);
+      if (config.multiSelect) {
+        const wrap = document.createElement("span");
+        wrap.style.cssText = "display: inline-flex; align-items: center; gap: 4px;";
+        const box = document.createElement("input");
+        box.type = "checkbox";
+        box.style.cssText = "accent-color: #3ea6ff; cursor: pointer; margin: 0;";
+        box.checked = selectedCaps.has(capKey(cap));
+        box.onchange = () => {
+          if (box.checked) selectedCaps.add(capKey(cap));
+          else selectedCaps.delete(capKey(cap));
+          updateSelectedButton();
+        };
+        wrap.appendChild(box);
+        wrap.appendChild(btn);
+        buttonsWrapper.appendChild(wrap);
+      } else {
+        buttonsWrapper.appendChild(btn);
+      }
     });
+    if (config.multiSelect) updateSelectedButton();
     if (isShortsPage()) {
       const itemsContainer = document.querySelector("ytd-structured-description-content-renderer #items");
       if (!itemsContainer) {

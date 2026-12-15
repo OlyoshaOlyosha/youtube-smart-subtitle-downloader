@@ -9,6 +9,8 @@ export default {
     'ui.subtitles': 'Субтитры:',
     'ui.collapse': '▲ Свернуть',
     'ui.more': '▼ Ещё ({count})',
+    'ui.selectedDownload': 'Скачать выбранные ({count})',
+    'ui.selectedCopy': 'Скопировать выбранные ({count})',
 
     'notify.saved': 'Файл сохранён как .{ext}',
     'notify.fileError': 'Ошибка обработки файла: {message}',

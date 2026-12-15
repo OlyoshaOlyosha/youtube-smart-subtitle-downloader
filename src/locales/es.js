@@ -9,6 +9,8 @@ export default {
     'ui.subtitles': 'Subtítulos:',
     'ui.collapse': '▲ Contraer',
     'ui.more': '▼ Más ({count})',
+    'ui.selectedDownload': 'Descargar seleccionados ({count})',
+    'ui.selectedCopy': 'Copiar seleccionados ({count})',
 
     'notify.saved': 'Archivo guardado como .{ext}',
     'notify.fileError': 'Error al procesar el archivo: {message}',

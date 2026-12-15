@@ -9,6 +9,8 @@ export default {
     'ui.subtitles': 'सबटाइटल:',
     'ui.collapse': '▲ छोटा करें',
     'ui.more': '▼ और ({count})',
+    'ui.selectedDownload': 'चुने हुए डाउनलोड करें ({count})',
+    'ui.selectedCopy': 'चुने हुए कॉपी करें ({count})',
 
     'notify.saved': 'फ़ाइल .{ext} के रूप में सहेजी गई',
     'notify.fileError': 'फ़ाइल प्रोसेस करने में त्रुटि: {message}',
