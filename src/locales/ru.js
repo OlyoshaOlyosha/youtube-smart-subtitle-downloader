@@ -9,6 +9,8 @@ export default {
     'ui.subtitles': 'Субтитры:',
     'ui.collapse': '▲ Свернуть',
     'ui.more': '▼ Ещё ({count})',
+    'ui.selectedDownload': 'Скачать выбранные ({count})',
+    'ui.selectedCopy': 'Скопировать выбранные ({count})',
 
     'notify.saved': 'Файл сохранён как .{ext}',
     'notify.fileError': 'Ошибка обработки файла: {message}',
@@ -35,6 +37,7 @@ export default {
     'settings.language': 'Язык',
     'settings.sectionInterface': 'Интерфейс',
     'settings.copyOnClick': 'Копировать субтитры вместо скачивания',
+    'settings.multiSelect': 'Выбор нескольких субтитров',
     'settings.suggestIdea': 'Предложить идею',
     'settings.devMode': 'Режим разработчика',
     'settings.devModeHint': 'Показывать диагностику на странице',

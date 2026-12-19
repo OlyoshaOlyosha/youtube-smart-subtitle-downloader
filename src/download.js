@@ -49,7 +49,7 @@ let rateLimitedUntil = 0;
 // Copy the text to the clipboard. GM_setClipboard is synchronous and works
 // without a user gesture, which matters because the fetch happens first;
 // navigator.clipboard is the fallback when the grant is missing.
-const copyToClipboard = async (text) => {
+export const copyToClipboard = async (text) => {
     try {
         if (typeof GM_setClipboard === 'function') {
             GM_setClipboard(text, 'text');
@@ -96,7 +96,7 @@ export function buildCaptionText(captionObj, text, type, segments = []) {
     return text;
 }
 
-export async function processAndDownload(captionObj, btnElement) {
+export async function processAndDownload(captionObj, btnElement, collect = null) {
     const originalText = btnElement.textContent;
     btnElement.textContent = '⏳';
     btnElement.disabled = true;
@@ -110,6 +110,13 @@ export async function processAndDownload(captionObj, btnElement) {
         try {
             const finalText = buildCaptionText(captionObj, text, type, segments);
             const ext = config.format;
+            const langLabel = captionObj.shortName || 'unknown';
+
+            // A multi-select run collects the texts and delivers them once.
+            if (collect) {
+                collect.push({ lang: langLabel, text: finalText });
+                return;
+            }
 
             if (config.copyOnClick) {
                 copyToClipboard(finalText).then(ok => notify(t(ok ? 'notify.copiedSubs' : 'notify.copySubsFailed')));
@@ -123,7 +130,6 @@ export async function processAndDownload(captionObj, btnElement) {
 
             const videoTitle = document.title.replace(' - YouTube', '').trim();
             const safeTitle = videoTitle.replace(/[\\/:*?"<>|]/g, '_');
-            const langLabel = captionObj.shortName || 'unknown';
 
             const a = document.createElement('a');
             a.href = url;

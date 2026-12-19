@@ -1,6 +1,6 @@
 # YouTube Smart Subtitle Downloader
 
-[English](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader#readme) | [Русский](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/README.ru.md)
+[English](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader#readme) | [Español](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/docs/README.es.md) | [Português (BR)](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/docs/README.pt.md) | [हिन्दी](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/docs/README.hi.md) | [Bahasa Indonesia](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/docs/README.id.md) | [Deutsch](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/docs/README.de.md) | [Français](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/docs/README.fr.md) | [Русский](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/docs/README.ru.md)
 
 [![Firefox](https://img.shields.io/badge/Firefox-supported-d9480f.svg?logo=firefox&logoColor=white)](#)
 [![Chrome](https://img.shields.io/badge/Chrome-supported-1a73e8.svg?logo=googlechrome&logoColor=white)](#)
@@ -26,6 +26,7 @@ Tampermonkey-юзерскрипт, который добавляет на YouTub
 - Интерфейс на английском, русском, испанском, португальском, хинди, индонезийском, немецком и французском: определяется по браузеру, переключается в настройках
 - Необязательный режим копирования: клик по языку копирует субтитры в буфер обмена вместо скачивания файла
 - Опциональный фильтр [SponsorBlock](https://sponsor.ajay.app/): пропускать спонсорские вставки, интро, аутро и другие сегменты при скачивании родных субтитров (выключено по умолчанию, категории выбираются)
+- Необязательный мультивыбор: отметьте несколько треков и скачайте или скопируйте их разом
 
 ## Установка
 

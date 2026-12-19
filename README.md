@@ -1,6 +1,6 @@
 # YouTube Smart Subtitle Downloader
 
-[English](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader#readme) | [Русский](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/README.ru.md)
+[English](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader#readme) | [Español](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/docs/README.es.md) | [Português (BR)](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/docs/README.pt.md) | [हिन्दी](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/docs/README.hi.md) | [Bahasa Indonesia](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/docs/README.id.md) | [Deutsch](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/docs/README.de.md) | [Français](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/docs/README.fr.md) | [Русский](https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/blob/main/docs/README.ru.md)
 
 [![Firefox](https://img.shields.io/badge/Firefox-supported-d9480f.svg?logo=firefox&logoColor=white)](#)
 [![Chrome](https://img.shields.io/badge/Chrome-supported-1a73e8.svg?logo=googlechrome&logoColor=white)](#)
@@ -26,6 +26,7 @@ Works on regular videos and Shorts.
 - UI in English, Russian, Spanish, Portuguese, Hindi, Indonesian, German and French: auto-detected from the browser, switchable in the settings
 - Optional copy mode: a language click copies the subtitles to the clipboard instead of downloading a file
 - Optional [SponsorBlock](https://sponsor.ajay.app/) filter: skip sponsor, intro, outro and other segments when downloading native captions (off by default, categories selectable)
+- Optional multi-select: tick several tracks and download or copy them all at once
 
 ## Install
 

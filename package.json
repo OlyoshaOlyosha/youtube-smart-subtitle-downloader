@@ -1,6 +1,6 @@
 {
   "name": "youtube-smart-subtitle-downloader",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "description": "Tampermonkey userscript: download YouTube subtitles as TXT/SRT, with PoToken capture and VOT integration.",
   "repository": {
@@ -28,7 +28,8 @@
     "build": "node build.mjs",
     "watch": "node build.mjs --watch",
     "test": "node --test",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "check:docs": "node scripts/check-docs.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

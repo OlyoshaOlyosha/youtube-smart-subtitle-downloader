@@ -5,7 +5,7 @@
 // @description  Download YouTube subtitles and captions as TXT or SRT (videos and Shorts), with PoToken capture, SponsorBlock filtering and VOT voice-translation support.
 // @description:ru Скачивание субтитров YouTube в TXT или SRT (видео и Shorts), с перехватом PoToken, фильтром SponsorBlock и поддержкой голосового перевода VOT.
 // @author       OlyoshaOlyosha
-// @version      1.4.0
+// @version      1.5.0
 // @license      MIT
 // @icon         https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/img/icon.svg
 // @homepageURL  https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader
@@ -42,6 +42,8 @@
     "ui.subtitles": "Subtitles:",
     "ui.collapse": "▲ Collapse",
     "ui.more": "▼ More ({count})",
+    "ui.selectedDownload": "Download selected ({count})",
+    "ui.selectedCopy": "Copy selected ({count})",
     "notify.saved": "File saved as .{ext}",
     "notify.fileError": "File processing error: {message}",
     "notify.noToken": "No token received ({reason}). Enable subtitles manually and click the language again.",
@@ -66,6 +68,7 @@
     "settings.language": "Language",
     "settings.sectionInterface": "Interface",
     "settings.copyOnClick": "Copy subtitles instead of downloading",
+    "settings.multiSelect": "Multi-select subtitles",
     "settings.suggestIdea": "Suggest an idea",
     "settings.devMode": "Developer mode",
     "settings.devModeHint": "Show diagnostics on the page",
@@ -99,6 +102,8 @@
     "ui.subtitles": "Субтитры:",
     "ui.collapse": "▲ Свернуть",
     "ui.more": "▼ Ещё ({count})",
+    "ui.selectedDownload": "Скачать выбранные ({count})",
+    "ui.selectedCopy": "Скопировать выбранные ({count})",
     "notify.saved": "Файл сохранён как .{ext}",
     "notify.fileError": "Ошибка обработки файла: {message}",
     "notify.noToken": "Токен не получен ({reason}). Включи субтитры вручную и нажми язык снова.",
@@ -123,6 +128,7 @@
     "settings.language": "Язык",
     "settings.sectionInterface": "Интерфейс",
     "settings.copyOnClick": "Копировать субтитры вместо скачивания",
+    "settings.multiSelect": "Выбор нескольких субтитров",
     "settings.suggestIdea": "Предложить идею",
     "settings.devMode": "Режим разработчика",
     "settings.devModeHint": "Показывать диагностику на странице",
@@ -156,6 +162,8 @@
     "ui.subtitles": "Subtítulos:",
     "ui.collapse": "▲ Contraer",
     "ui.more": "▼ Más ({count})",
+    "ui.selectedDownload": "Descargar seleccionados ({count})",
+    "ui.selectedCopy": "Copiar seleccionados ({count})",
     "notify.saved": "Archivo guardado como .{ext}",
     "notify.fileError": "Error al procesar el archivo: {message}",
     "notify.noToken": "No se recibió el token ({reason}). Activa los subtítulos manualmente y vuelve a pulsar el idioma.",
@@ -180,6 +188,7 @@
     "settings.language": "Idioma",
     "settings.sectionInterface": "Interfaz",
     "settings.copyOnClick": "Copiar subtítulos en lugar de descargar",
+    "settings.multiSelect": "Selección múltiple de subtítulos",
     "settings.suggestIdea": "Sugerir una idea",
     "settings.devMode": "Modo desarrollador",
     "settings.devModeHint": "Mostrar diagnóstico en la página",
@@ -213,6 +222,8 @@
     "ui.subtitles": "Legendas:",
     "ui.collapse": "▲ Recolher",
     "ui.more": "▼ Mais ({count})",
+    "ui.selectedDownload": "Baixar selecionadas ({count})",
+    "ui.selectedCopy": "Copiar selecionadas ({count})",
     "notify.saved": "Arquivo salvo como .{ext}",
     "notify.fileError": "Erro ao processar o arquivo: {message}",
     "notify.noToken": "Token não recebido ({reason}). Ative as legendas manualmente e clique no idioma novamente.",
@@ -237,6 +248,7 @@
     "settings.language": "Idioma",
     "settings.sectionInterface": "Interface",
     "settings.copyOnClick": "Copiar legendas em vez de baixar",
+    "settings.multiSelect": "Seleção múltipla de legendas",
     "settings.suggestIdea": "Sugerir uma ideia",
     "settings.devMode": "Modo desenvolvedor",
     "settings.devModeHint": "Mostrar diagnóstico na página",
@@ -270,6 +282,8 @@
     "ui.subtitles": "सबटाइटल:",
     "ui.collapse": "▲ छोटा करें",
     "ui.more": "▼ और ({count})",
+    "ui.selectedDownload": "चुने हुए डाउनलोड करें ({count})",
+    "ui.selectedCopy": "चुने हुए कॉपी करें ({count})",
     "notify.saved": "फ़ाइल .{ext} के रूप में सहेजी गई",
     "notify.fileError": "फ़ाइल प्रोसेस करने में त्रुटि: {message}",
     "notify.noToken": "टोकन नहीं मिला ({reason}). सबटाइटल मैन्युअली चालू करें और भाषा पर फिर क्लिक करें।",
@@ -294,6 +308,7 @@
     "settings.language": "भाषा",
     "settings.sectionInterface": "इंटरफ़ेस",
     "settings.copyOnClick": "डाउनलोड करने के बजाय सबटाइटल कॉपी करें",
+    "settings.multiSelect": "एक से अधिक सबटाइटल चुनें",
     "settings.suggestIdea": "आइडिया सुझाएँ",
     "settings.devMode": "डेवलपर मोड",
     "settings.devModeHint": "पेज पर डायग्नोस्टिक्स दिखाएँ",
@@ -327,6 +342,8 @@
     "ui.subtitles": "Subtitle:",
     "ui.collapse": "▲ Ringkas",
     "ui.more": "▼ Lainnya ({count})",
+    "ui.selectedDownload": "Unduh yang dipilih ({count})",
+    "ui.selectedCopy": "Salin yang dipilih ({count})",
     "notify.saved": "Berkas disimpan sebagai .{ext}",
     "notify.fileError": "Gagal memproses berkas: {message}",
     "notify.noToken": "Token tidak diterima ({reason}). Aktifkan subtitle secara manual lalu klik bahasanya lagi.",
@@ -351,6 +368,7 @@
     "settings.language": "Bahasa",
     "settings.sectionInterface": "Antarmuka",
     "settings.copyOnClick": "Salin subtitle alih-alih mengunduh",
+    "settings.multiSelect": "Pilih beberapa subtitle",
     "settings.suggestIdea": "Usulkan ide",
     "settings.devMode": "Mode pengembang",
     "settings.devModeHint": "Tampilkan diagnostik di halaman",
@@ -384,6 +402,8 @@
     "ui.subtitles": "Untertitel:",
     "ui.collapse": "▲ Einklappen",
     "ui.more": "▼ Mehr ({count})",
+    "ui.selectedDownload": "Ausgewählte herunterladen ({count})",
+    "ui.selectedCopy": "Ausgewählte kopieren ({count})",
     "notify.saved": "Datei gespeichert als .{ext}",
     "notify.fileError": "Fehler bei der Dateiverarbeitung: {message}",
     "notify.noToken": "Kein Token erhalten ({reason}). Untertitel manuell einschalten und die Sprache erneut anklicken.",
@@ -408,6 +428,7 @@
     "settings.language": "Sprache",
     "settings.sectionInterface": "Oberfläche",
     "settings.copyOnClick": "Untertitel kopieren statt herunterladen",
+    "settings.multiSelect": "Mehrere Untertitel auswählen",
     "settings.suggestIdea": "Idee vorschlagen",
     "settings.devMode": "Entwicklermodus",
     "settings.devModeHint": "Diagnose auf der Seite anzeigen",
@@ -441,6 +462,8 @@
     "ui.subtitles": "Sous-titres :",
     "ui.collapse": "▲ Réduire",
     "ui.more": "▼ Plus ({count})",
+    "ui.selectedDownload": "Télécharger la sélection ({count})",
+    "ui.selectedCopy": "Copier la sélection ({count})",
     "notify.saved": "Fichier enregistré en .{ext}",
     "notify.fileError": "Erreur lors du traitement du fichier : {message}",
     "notify.noToken": "Jeton non reçu ({reason}). Activez les sous-titres manuellement et cliquez à nouveau sur la langue.",
@@ -465,6 +488,7 @@
     "settings.language": "Langue",
     "settings.sectionInterface": "Interface",
     "settings.copyOnClick": "Copier les sous-titres au lieu de les télécharger",
+    "settings.multiSelect": "Sélection multiple de sous-titres",
     "settings.suggestIdea": "Proposer une idée",
     "settings.devMode": "Mode développeur",
     "settings.devModeHint": "Afficher les diagnostics sur la page",
@@ -489,16 +513,16 @@
   };
 
   // src/i18n.js
-  var locales = { en: en_default, ru: ru_default, es: es_default, pt: pt_default, hi: hi_default, id: id_default, de: de_default, fr: fr_default };
+  var locales = { en: en_default, es: es_default, pt: pt_default, hi: hi_default, id: id_default, de: de_default, fr: fr_default, ru: ru_default };
   var languageNames = {
     en: "English",
-    ru: "Русский",
     es: "Español",
     pt: "Português (BR)",
     hi: "हिन्दी",
     id: "Bahasa Indonesia",
     de: "Deutsch",
-    fr: "Français"
+    fr: "Français",
+    ru: "Русский"
   };
   function detectLanguage() {
     const nav = (navigator.language || "en").slice(0, 2).toLowerCase();
@@ -551,6 +575,7 @@
     sbEnabled: GM_getValue("sbEnabled", false),
     sbCategories: readSbCategories(),
     copyOnClick: GM_getValue("copyOnClick", false),
+    multiSelect: GM_getValue("multiSelect", false),
     expanded: false
   };
   function saveFormat(value) {
@@ -576,6 +601,10 @@
   function saveCopyOnClick(value) {
     config.copyOnClick = value;
     GM_setValue("copyOnClick", value);
+  }
+  function saveMultiSelect(value) {
+    config.multiSelect = value;
+    GM_setValue("multiSelect", value);
   }
 
   // src/diagnostics.js
@@ -1110,7 +1139,7 @@ ${p.text}`).join("\n\n");
     }
     return text;
   }
-  async function processAndDownload(captionObj, btnElement) {
+  async function processAndDownload(captionObj, btnElement, collect = null) {
     const originalText = btnElement.textContent;
     btnElement.textContent = "⏳";
     btnElement.disabled = true;
@@ -1122,6 +1151,11 @@ ${p.text}`).join("\n\n");
       try {
         const finalText = buildCaptionText(captionObj, text, type, segments);
         const ext = config.format;
+        const langLabel = captionObj.shortName || "unknown";
+        if (collect) {
+          collect.push({ lang: langLabel, text: finalText });
+          return;
+        }
         if (config.copyOnClick) {
           copyToClipboard(finalText).then((ok) => notify(t(ok ? "notify.copiedSubs" : "notify.copySubsFailed")));
           return;
@@ -1130,7 +1164,6 @@ ${p.text}`).join("\n\n");
         const url = getOriginalCreateObjectURL().call(URL, blob);
         const videoTitle = document.title.replace(" - YouTube", "").trim();
         const safeTitle = videoTitle.replace(/[\\/:*?"<>|]/g, "_");
-        const langLabel = captionObj.shortName || "unknown";
         const a = document.createElement("a");
         a.href = url;
         a.download = `${safeTitle} - ${langLabel}.${ext}`;
@@ -1423,6 +1456,8 @@ ${p.text}`).join("\n\n");
       chipBorder: "#cccccc"
     };
   };
+  var selectedCaps = /* @__PURE__ */ new Set();
+  var capKey = (cap) => cap.url || cap.shortName;
   function renderUI() {
     if (state.uiContainer) state.uiContainer.remove();
     const oldModal = document.getElementById("yt-sub-settings-modal");
@@ -1549,6 +1584,43 @@ ${p.text}`).join("\n\n");
       container.appendChild(buttonsWrapper);
       if (isOverflowing) container.appendChild(toggleBtn);
     }
+    const trackButtons = /* @__PURE__ */ new Map();
+    const paintChip = (btn, cap) => {
+      const on = selectedCaps.has(capKey(cap));
+      btn.style.opacity = on ? "1" : ".55";
+      btn.style.outline = on ? `1px solid ${c.text}` : "none";
+      btn.style.outlineOffset = "1px";
+    };
+    let selectedBtn = null;
+    const updateSelectedButton = () => {
+      if (!selectedBtn) {
+        selectedBtn = document.createElement("button");
+        selectedBtn.setAttribute("translate", "no");
+        selectedBtn.classList.add("notranslate");
+        selectedBtn.style.cssText = `background: none; border: 1px dashed ${c.border}; color: #3ea6ff; border-radius: 4px; padding: 4px 8px; font-size: 12px; font-weight: 500; cursor: pointer;`;
+        selectedBtn.onclick = runSelection;
+        buttonsWrapper.appendChild(selectedBtn);
+      }
+      selectedBtn.style.display = selectedCaps.size ? "" : "none";
+      selectedBtn.textContent = t(config.copyOnClick ? "ui.selectedCopy" : "ui.selectedDownload", { count: selectedCaps.size });
+    };
+    const runSelection = async () => {
+      const chosen = allCaps.filter((cap) => selectedCaps.has(capKey(cap)) && trackButtons.has(capKey(cap)));
+      selectedBtn.disabled = true;
+      const collected = [];
+      for (const [i, cap] of chosen.entries()) {
+        selectedBtn.textContent = `⏳ ${i + 1}/${chosen.length}`;
+        await processAndDownload(cap, trackButtons.get(capKey(cap)), collected);
+      }
+      if (config.copyOnClick && collected.length) {
+        const merged = collected.map(({ lang, text }) => `# ${lang}
+${text}`).join("\n\n");
+        const ok = await copyToClipboard(merged);
+        showToast(t(ok ? "notify.copiedSubs" : "notify.copySubsFailed"));
+      }
+      selectedBtn.disabled = false;
+      updateSelectedButton();
+    };
     allCaps.forEach((cap, index) => {
       const shouldHide = !config.expanded && index >= maxCollapsed;
       if (shouldHide) return;
@@ -1578,10 +1650,29 @@ ${p.text}`).join("\n\n");
             white-space: nowrap; flex: 0 0 auto;
         `;
       btn.onmouseenter = () => btn.style.opacity = "0.8";
-      btn.onmouseleave = () => btn.style.opacity = "1";
-      btn.addEventListener("click", () => processAndDownload(cap, btn));
+      btn.onmouseleave = () => {
+        if (config.multiSelect) paintChip(btn, cap);
+        else btn.style.opacity = "1";
+      };
+      btn.addEventListener("click", () => {
+        if (config.multiSelect) {
+          const key = capKey(cap);
+          if (selectedCaps.has(key)) selectedCaps.delete(key);
+          else selectedCaps.add(key);
+          paintChip(btn, cap);
+          updateSelectedButton();
+          return;
+        }
+        processAndDownload(cap, btn);
+      });
+      trackButtons.set(capKey(cap), btn);
       buttonsWrapper.appendChild(btn);
+      if (config.multiSelect) paintChip(btn, cap);
     });
+    if (config.multiSelect) {
+      for (const key of selectedCaps) if (!trackButtons.has(key)) selectedCaps.delete(key);
+      updateSelectedButton();
+    }
     if (isShortsPage()) {
       const itemsContainer = document.querySelector("ytd-structured-description-content-renderer #items");
       if (!itemsContainer) {
@@ -1711,6 +1802,12 @@ ${p.text}`).join("\n\n");
     copyLine.appendChild(copyBox);
     copyLine.appendChild(make("span", "font-size: 13px;", t("settings.copyOnClick")));
     interfaceCard.appendChild(copyLine);
+    const multiLine = row();
+    multiLine.style.marginTop = "6px";
+    const multiBox = toggle("yt-sub-multiselect", config.multiSelect);
+    multiLine.appendChild(multiBox);
+    multiLine.appendChild(make("span", "font-size: 13px;", t("settings.multiSelect")));
+    interfaceCard.appendChild(multiLine);
     const legend = make("div", `display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid ${c.border}; font-size: 12px; color: ${c.subtle};`);
     const legendItem = (color, label) => {
       const item = make("span", "display: inline-flex; align-items: center; gap: 5px;");
@@ -1778,6 +1875,11 @@ ${p.text}`).join("\n\n");
     };
     document.getElementById("yt-sub-devmode").onchange = (e) => saveDevMode(e.target.checked);
     copyBox.onchange = (e) => saveCopyOnClick(e.target.checked);
+    multiBox.onchange = (e) => {
+      saveMultiSelect(e.target.checked);
+      renderUI();
+      openSettingsModal();
+    };
     sbBox.onchange = (e) => {
       saveSbEnabled(e.target.checked);
       categoryGrid.querySelectorAll("input").forEach((box) => {

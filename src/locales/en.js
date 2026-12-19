@@ -9,6 +9,8 @@ export default {
     'ui.subtitles': 'Subtitles:',
     'ui.collapse': '▲ Collapse',
     'ui.more': '▼ More ({count})',
+    'ui.selectedDownload': 'Download selected ({count})',
+    'ui.selectedCopy': 'Copy selected ({count})',
 
     'notify.saved': 'File saved as .{ext}',
     'notify.fileError': 'File processing error: {message}',
@@ -35,6 +37,7 @@ export default {
     'settings.language': 'Language',
     'settings.sectionInterface': 'Interface',
     'settings.copyOnClick': 'Copy subtitles instead of downloading',
+    'settings.multiSelect': 'Multi-select subtitles',
     'settings.suggestIdea': 'Suggest an idea',
     'settings.devMode': 'Developer mode',
     'settings.devModeHint': 'Show diagnostics on the page',

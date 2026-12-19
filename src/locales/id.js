@@ -9,6 +9,8 @@ export default {
     'ui.subtitles': 'Subtitle:',
     'ui.collapse': '▲ Ringkas',
     'ui.more': '▼ Lainnya ({count})',
+    'ui.selectedDownload': 'Unduh yang dipilih ({count})',
+    'ui.selectedCopy': 'Salin yang dipilih ({count})',
 
     'notify.saved': 'Berkas disimpan sebagai .{ext}',
     'notify.fileError': 'Gagal memproses berkas: {message}',
@@ -35,6 +37,7 @@ export default {
     'settings.language': 'Bahasa',
     'settings.sectionInterface': 'Antarmuka',
     'settings.copyOnClick': 'Salin subtitle alih-alih mengunduh',
+    'settings.multiSelect': 'Pilih beberapa subtitle',
     'settings.suggestIdea': 'Usulkan ide',
     'settings.devMode': 'Mode pengembang',
     'settings.devModeHint': 'Tampilkan diagnostik di halaman',

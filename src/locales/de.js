@@ -9,6 +9,8 @@ export default {
     'ui.subtitles': 'Untertitel:',
     'ui.collapse': '▲ Einklappen',
     'ui.more': '▼ Mehr ({count})',
+    'ui.selectedDownload': 'Ausgewählte herunterladen ({count})',
+    'ui.selectedCopy': 'Ausgewählte kopieren ({count})',
 
     'notify.saved': 'Datei gespeichert als .{ext}',
     'notify.fileError': 'Fehler bei der Dateiverarbeitung: {message}',
@@ -35,6 +37,7 @@ export default {
     'settings.language': 'Sprache',
     'settings.sectionInterface': 'Oberfläche',
     'settings.copyOnClick': 'Untertitel kopieren statt herunterladen',
+    'settings.multiSelect': 'Mehrere Untertitel auswählen',
     'settings.suggestIdea': 'Idee vorschlagen',
     'settings.devMode': 'Entwicklermodus',
     'settings.devModeHint': 'Diagnose auf der Seite anzeigen',

@@ -1,8 +1,8 @@
 import { state } from './state.js';
-import { config, saveFormat, savePlacement, saveDevMode, saveSbEnabled, saveSbCategories, saveCopyOnClick, SB_CATEGORIES } from './settings.js';
+import { config, saveFormat, savePlacement, saveDevMode, saveSbEnabled, saveSbCategories, saveCopyOnClick, saveMultiSelect, SB_CATEGORIES } from './settings.js';
 import { t, locales, languageNames, getLanguage, setLanguage } from './i18n.js';
 import { isShortsPage } from './youtube.js';
-import { processAndDownload } from './download.js';
+import { processAndDownload, copyToClipboard } from './download.js';
 import { showToast } from './toast.js';
 import { copyDiagnostics } from './diagnostics.js';
 import { createIcon } from './icons.js';
@@ -28,6 +28,10 @@ const theme = () => {
             chip: '#e5e5e5', chipText: '#0f0f0f', chipBorder: '#cccccc'
         };
 };
+
+// Tracks ticked in multi-select mode; the key survives re-renders of the panel.
+const selectedCaps = new Set();
+const capKey = (cap) => cap.url || cap.shortName;
 
 export function renderUI() {
     if (state.uiContainer) state.uiContainer.remove();
@@ -178,6 +182,47 @@ export function renderUI() {
         if (isOverflowing) container.appendChild(toggleBtn);
     }
 
+    // --- Multi-select: the chips themselves toggle a selection, one action runs it ---
+    const trackButtons = new Map();
+    // Selection follows what is actually shown: tracks from a previous video (or
+    // hidden behind "More") are dropped so the counter always equals what runs.
+    const paintChip = (btn, cap) => {
+        const on = selectedCaps.has(capKey(cap));
+        btn.style.opacity = on ? '1' : '.55';
+        btn.style.outline = on ? `1px solid ${c.text}` : 'none';
+        btn.style.outlineOffset = '1px';
+    };
+    let selectedBtn = null;
+    const updateSelectedButton = () => {
+        if (!selectedBtn) {
+            selectedBtn = document.createElement('button');
+            selectedBtn.setAttribute('translate', 'no');
+            selectedBtn.classList.add('notranslate');
+            selectedBtn.style.cssText = `background: none; border: 1px dashed ${c.border}; color: #3ea6ff; border-radius: 4px; padding: 4px 8px; font-size: 12px; font-weight: 500; cursor: pointer;`;
+            selectedBtn.onclick = runSelection;
+            buttonsWrapper.appendChild(selectedBtn);
+        }
+        selectedBtn.style.display = selectedCaps.size ? '' : 'none';
+        selectedBtn.textContent = t(config.copyOnClick ? 'ui.selectedCopy' : 'ui.selectedDownload', { count: selectedCaps.size });
+    };
+    const runSelection = async () => {
+        const chosen = allCaps.filter(cap => selectedCaps.has(capKey(cap)) && trackButtons.has(capKey(cap)));
+        selectedBtn.disabled = true;
+        const collected = [];
+        for (const [i, cap] of chosen.entries()) {
+            selectedBtn.textContent = `⏳ ${i + 1}/${chosen.length}`;
+            await processAndDownload(cap, trackButtons.get(capKey(cap)), collected);
+        }
+        // Copy mode: one clipboard entry with a header per track instead of N overwrites.
+        if (config.copyOnClick && collected.length) {
+            const merged = collected.map(({ lang, text }) => `# ${lang}\n${text}`).join('\n\n');
+            const ok = await copyToClipboard(merged);
+            showToast(t(ok ? 'notify.copiedSubs' : 'notify.copySubsFailed'));
+        }
+        selectedBtn.disabled = false;
+        updateSelectedButton();
+    };
+
     allCaps.forEach((cap, index) => {
         const shouldHide = !config.expanded && index >= maxCollapsed;
         if (shouldHide) return;
@@ -204,11 +249,31 @@ export function renderUI() {
             white-space: nowrap; flex: 0 0 auto;
         `;
         btn.onmouseenter = () => btn.style.opacity = '0.8';
-        btn.onmouseleave = () => btn.style.opacity = '1';
+        btn.onmouseleave = () => {
+            if (config.multiSelect) paintChip(btn, cap);
+            else btn.style.opacity = '1';
+        };
 
-        btn.addEventListener('click', () => processAndDownload(cap, btn));
+        btn.addEventListener('click', () => {
+            if (config.multiSelect) {
+                const key = capKey(cap);
+                if (selectedCaps.has(key)) selectedCaps.delete(key);
+                else selectedCaps.add(key);
+                paintChip(btn, cap);
+                updateSelectedButton();
+                return;
+            }
+            processAndDownload(cap, btn);
+        });
+        trackButtons.set(capKey(cap), btn);
         buttonsWrapper.appendChild(btn);
+        if (config.multiSelect) paintChip(btn, cap);
     });
+
+    if (config.multiSelect) {
+        for (const key of selectedCaps) if (!trackButtons.has(key)) selectedCaps.delete(key);
+        updateSelectedButton();
+    }
 
     // --- Placement ---
     if (isShortsPage()) {
@@ -350,6 +415,13 @@ export function openSettingsModal() {
     copyLine.appendChild(make('span', 'font-size: 13px;', t('settings.copyOnClick')));
     interfaceCard.appendChild(copyLine);
 
+    const multiLine = row();
+    multiLine.style.marginTop = '6px';
+    const multiBox = toggle('yt-sub-multiselect', config.multiSelect);
+    multiLine.appendChild(multiBox);
+    multiLine.appendChild(make('span', 'font-size: 13px;', t('settings.multiSelect')));
+    interfaceCard.appendChild(multiLine);
+
     const legend = make('div', `display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid ${c.border}; font-size: 12px; color: ${c.subtle};`);
     const legendItem = (color, label) => {
         const item = make('span', 'display: inline-flex; align-items: center; gap: 5px;');
@@ -426,6 +498,13 @@ export function openSettingsModal() {
     document.getElementById('yt-sub-devmode').onchange = (e) => saveDevMode(e.target.checked);
 
     copyBox.onchange = (e) => saveCopyOnClick(e.target.checked);
+
+    multiBox.onchange = (e) => {
+        saveMultiSelect(e.target.checked);
+        // The panel shows the selection UI only in this mode.
+        renderUI();
+        openSettingsModal();
+    };
 
     sbBox.onchange = (e) => {
         saveSbEnabled(e.target.checked);

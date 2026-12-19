@@ -9,6 +9,8 @@ export default {
     'ui.subtitles': 'Legendas:',
     'ui.collapse': '▲ Recolher',
     'ui.more': '▼ Mais ({count})',
+    'ui.selectedDownload': 'Baixar selecionadas ({count})',
+    'ui.selectedCopy': 'Copiar selecionadas ({count})',
 
     'notify.saved': 'Arquivo salvo como .{ext}',
     'notify.fileError': 'Erro ao processar o arquivo: {message}',
@@ -35,6 +37,7 @@ export default {
     'settings.language': 'Idioma',
     'settings.sectionInterface': 'Interface',
     'settings.copyOnClick': 'Copiar legendas em vez de baixar',
+    'settings.multiSelect': 'Seleção múltipla de legendas',
     'settings.suggestIdea': 'Sugerir uma ideia',
     'settings.devMode': 'Modo desenvolvedor',
     'settings.devModeHint': 'Mostrar diagnóstico na página',

@@ -9,6 +9,8 @@ export default {
     'ui.subtitles': 'सबटाइटल:',
     'ui.collapse': '▲ छोटा करें',
     'ui.more': '▼ और ({count})',
+    'ui.selectedDownload': 'चुने हुए डाउनलोड करें ({count})',
+    'ui.selectedCopy': 'चुने हुए कॉपी करें ({count})',
 
     'notify.saved': 'फ़ाइल .{ext} के रूप में सहेजी गई',
     'notify.fileError': 'फ़ाइल प्रोसेस करने में त्रुटि: {message}',
@@ -35,6 +37,7 @@ export default {
     'settings.language': 'भाषा',
     'settings.sectionInterface': 'इंटरफ़ेस',
     'settings.copyOnClick': 'डाउनलोड करने के बजाय सबटाइटल कॉपी करें',
+    'settings.multiSelect': 'एक से अधिक सबटाइटल चुनें',
     'settings.suggestIdea': 'आइडिया सुझाएँ',
     'settings.devMode': 'डेवलपर मोड',
     'settings.devModeHint': 'पेज पर डायग्नोस्टिक्स दिखाएँ',
