@@ -6,7 +6,13 @@ All notable changes to this project are documented here.
 
 ### Added
 
-- Optional multi-select in the panel: tick several tracks and download or copy them at once; in copy mode the selection lands in the clipboard as one text with a `# <language>` header per track.
+- READMEs in all 8 UI languages: English at the root, translations in `docs/`.
+- Optional multi-select in the panel: click several language chips to select them, then download or copy all of them at once; in copy mode the selection lands in the clipboard as one text with a `# <language>` header per track.
+
+### Changed
+
+- One language order everywhere (en, es, pt, hi, id, de, fr, ru) - the UI select and the README switchers match.
+- `npm run check:docs` and a locale parity test keep the READMEs and the dictionaries in sync.
 
 ## [1.4.1] - 2026-12-15
 
@@ -22,7 +28,11 @@ All notable changes to this project are documented here.
 
 ### Added
 
-- Optional copy mode: a language click puts the subtitles into the clipboard instead of downloading a file.
+- Optional copy mode: a language click copies the subtitles to the clipboard instead of saving a file.
+
+### Changed
+
+- On/off settings (copy mode, developer mode, SponsorBlock) use switches instead of checkboxes.
 
 ## [1.3.1] - 2026-12-13
 
