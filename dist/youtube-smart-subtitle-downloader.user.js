@@ -1588,7 +1588,7 @@ ${p.text}`).join("\n\n");
     const paintChip = (btn, cap) => {
       const on = selectedCaps.has(capKey(cap));
       btn.style.opacity = on ? "1" : ".55";
-      btn.style.outline = on ? `2px solid ${c.text}` : "none";
+      btn.style.outline = on ? `1px solid ${c.text}` : "none";
       btn.style.outlineOffset = "1px";
     };
     let selectedBtn = null;
