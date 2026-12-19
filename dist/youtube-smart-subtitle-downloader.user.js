@@ -68,7 +68,7 @@
     "settings.language": "Language",
     "settings.sectionInterface": "Interface",
     "settings.copyOnClick": "Copy subtitles instead of downloading",
-    "settings.multiSelect": "Multi-select tracks",
+    "settings.multiSelect": "Multi-select subtitles",
     "settings.suggestIdea": "Suggest an idea",
     "settings.devMode": "Developer mode",
     "settings.devModeHint": "Show diagnostics on the page",
@@ -128,7 +128,7 @@
     "settings.language": "Язык",
     "settings.sectionInterface": "Интерфейс",
     "settings.copyOnClick": "Копировать субтитры вместо скачивания",
-    "settings.multiSelect": "Мультивыбор треков",
+    "settings.multiSelect": "Выбор нескольких субтитров",
     "settings.suggestIdea": "Предложить идею",
     "settings.devMode": "Режим разработчика",
     "settings.devModeHint": "Показывать диагностику на странице",
@@ -188,7 +188,7 @@
     "settings.language": "Idioma",
     "settings.sectionInterface": "Interfaz",
     "settings.copyOnClick": "Copiar subtítulos en lugar de descargar",
-    "settings.multiSelect": "Selección múltiple de pistas",
+    "settings.multiSelect": "Selección múltiple de subtítulos",
     "settings.suggestIdea": "Sugerir una idea",
     "settings.devMode": "Modo desarrollador",
     "settings.devModeHint": "Mostrar diagnóstico en la página",
@@ -248,7 +248,7 @@
     "settings.language": "Idioma",
     "settings.sectionInterface": "Interface",
     "settings.copyOnClick": "Copiar legendas em vez de baixar",
-    "settings.multiSelect": "Seleção múltipla de faixas",
+    "settings.multiSelect": "Seleção múltipla de legendas",
     "settings.suggestIdea": "Sugerir uma ideia",
     "settings.devMode": "Modo desenvolvedor",
     "settings.devModeHint": "Mostrar diagnóstico na página",
@@ -308,7 +308,7 @@
     "settings.language": "भाषा",
     "settings.sectionInterface": "इंटरफ़ेस",
     "settings.copyOnClick": "डाउनलोड करने के बजाय सबटाइटल कॉपी करें",
-    "settings.multiSelect": "एक से अधिक ट्रैक चुनें",
+    "settings.multiSelect": "एक से अधिक सबटाइटल चुनें",
     "settings.suggestIdea": "आइडिया सुझाएँ",
     "settings.devMode": "डेवलपर मोड",
     "settings.devModeHint": "पेज पर डायग्नोस्टिक्स दिखाएँ",
@@ -368,7 +368,7 @@
     "settings.language": "Bahasa",
     "settings.sectionInterface": "Antarmuka",
     "settings.copyOnClick": "Salin subtitle alih-alih mengunduh",
-    "settings.multiSelect": "Pilih beberapa trek",
+    "settings.multiSelect": "Pilih beberapa subtitle",
     "settings.suggestIdea": "Usulkan ide",
     "settings.devMode": "Mode pengembang",
     "settings.devModeHint": "Tampilkan diagnostik di halaman",
@@ -428,7 +428,7 @@
     "settings.language": "Sprache",
     "settings.sectionInterface": "Oberfläche",
     "settings.copyOnClick": "Untertitel kopieren statt herunterladen",
-    "settings.multiSelect": "Mehrere Spuren auswählen",
+    "settings.multiSelect": "Mehrere Untertitel auswählen",
     "settings.suggestIdea": "Idee vorschlagen",
     "settings.devMode": "Entwicklermodus",
     "settings.devModeHint": "Diagnose auf der Seite anzeigen",
@@ -488,7 +488,7 @@
     "settings.language": "Langue",
     "settings.sectionInterface": "Interface",
     "settings.copyOnClick": "Copier les sous-titres au lieu de les télécharger",
-    "settings.multiSelect": "Sélection multiple de pistes",
+    "settings.multiSelect": "Sélection multiple de sous-titres",
     "settings.suggestIdea": "Proposer une idée",
     "settings.devMode": "Mode développeur",
     "settings.devModeHint": "Afficher les diagnostics sur la page",
@@ -1585,6 +1585,12 @@ ${p.text}`).join("\n\n");
       if (isOverflowing) container.appendChild(toggleBtn);
     }
     const trackButtons = /* @__PURE__ */ new Map();
+    const paintChip = (btn, cap) => {
+      const on = selectedCaps.has(capKey(cap));
+      btn.style.opacity = on ? "1" : ".55";
+      btn.style.outline = on ? `2px solid ${c.text}` : "none";
+      btn.style.outlineOffset = "1px";
+    };
     let selectedBtn = null;
     const updateSelectedButton = () => {
       if (!selectedBtn) {
@@ -1644,29 +1650,29 @@ ${text}`).join("\n\n");
             white-space: nowrap; flex: 0 0 auto;
         `;
       btn.onmouseenter = () => btn.style.opacity = "0.8";
-      btn.onmouseleave = () => btn.style.opacity = "1";
-      btn.addEventListener("click", () => processAndDownload(cap, btn));
-      trackButtons.set(capKey(cap), btn);
-      if (config.multiSelect) {
-        const wrap = document.createElement("span");
-        wrap.style.cssText = "display: inline-flex; align-items: center; gap: 4px;";
-        const box = document.createElement("input");
-        box.type = "checkbox";
-        box.style.cssText = "accent-color: #3ea6ff; cursor: pointer; margin: 0;";
-        box.checked = selectedCaps.has(capKey(cap));
-        box.onchange = () => {
-          if (box.checked) selectedCaps.add(capKey(cap));
-          else selectedCaps.delete(capKey(cap));
+      btn.onmouseleave = () => {
+        if (config.multiSelect) paintChip(btn, cap);
+        else btn.style.opacity = "1";
+      };
+      btn.addEventListener("click", () => {
+        if (config.multiSelect) {
+          const key = capKey(cap);
+          if (selectedCaps.has(key)) selectedCaps.delete(key);
+          else selectedCaps.add(key);
+          paintChip(btn, cap);
           updateSelectedButton();
-        };
-        wrap.appendChild(box);
-        wrap.appendChild(btn);
-        buttonsWrapper.appendChild(wrap);
-      } else {
-        buttonsWrapper.appendChild(btn);
-      }
+          return;
+        }
+        processAndDownload(cap, btn);
+      });
+      trackButtons.set(capKey(cap), btn);
+      buttonsWrapper.appendChild(btn);
+      if (config.multiSelect) paintChip(btn, cap);
     });
-    if (config.multiSelect) updateSelectedButton();
+    if (config.multiSelect) {
+      for (const key of selectedCaps) if (!trackButtons.has(key)) selectedCaps.delete(key);
+      updateSelectedButton();
+    }
     if (isShortsPage()) {
       const itemsContainer = document.querySelector("ytd-structured-description-content-renderer #items");
       if (!itemsContainer) {

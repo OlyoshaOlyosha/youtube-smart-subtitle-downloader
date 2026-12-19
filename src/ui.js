@@ -182,8 +182,16 @@ export function renderUI() {
         if (isOverflowing) container.appendChild(toggleBtn);
     }
 
-    // --- Multi-select: checkboxes per track plus one action for the selection ---
+    // --- Multi-select: the chips themselves toggle a selection, one action runs it ---
     const trackButtons = new Map();
+    // Selection follows what is actually shown: tracks from a previous video (or
+    // hidden behind "More") are dropped so the counter always equals what runs.
+    const paintChip = (btn, cap) => {
+        const on = selectedCaps.has(capKey(cap));
+        btn.style.opacity = on ? '1' : '.55';
+        btn.style.outline = on ? `2px solid ${c.text}` : 'none';
+        btn.style.outlineOffset = '1px';
+    };
     let selectedBtn = null;
     const updateSelectedButton = () => {
         if (!selectedBtn) {
@@ -241,31 +249,31 @@ export function renderUI() {
             white-space: nowrap; flex: 0 0 auto;
         `;
         btn.onmouseenter = () => btn.style.opacity = '0.8';
-        btn.onmouseleave = () => btn.style.opacity = '1';
+        btn.onmouseleave = () => {
+            if (config.multiSelect) paintChip(btn, cap);
+            else btn.style.opacity = '1';
+        };
 
-        btn.addEventListener('click', () => processAndDownload(cap, btn));
-        trackButtons.set(capKey(cap), btn);
-        if (config.multiSelect) {
-            const wrap = document.createElement('span');
-            wrap.style.cssText = 'display: inline-flex; align-items: center; gap: 4px;';
-            const box = document.createElement('input');
-            box.type = 'checkbox';
-            box.style.cssText = 'accent-color: #3ea6ff; cursor: pointer; margin: 0;';
-            box.checked = selectedCaps.has(capKey(cap));
-            box.onchange = () => {
-                if (box.checked) selectedCaps.add(capKey(cap));
-                else selectedCaps.delete(capKey(cap));
+        btn.addEventListener('click', () => {
+            if (config.multiSelect) {
+                const key = capKey(cap);
+                if (selectedCaps.has(key)) selectedCaps.delete(key);
+                else selectedCaps.add(key);
+                paintChip(btn, cap);
                 updateSelectedButton();
-            };
-            wrap.appendChild(box);
-            wrap.appendChild(btn);
-            buttonsWrapper.appendChild(wrap);
-        } else {
-            buttonsWrapper.appendChild(btn);
-        }
+                return;
+            }
+            processAndDownload(cap, btn);
+        });
+        trackButtons.set(capKey(cap), btn);
+        buttonsWrapper.appendChild(btn);
+        if (config.multiSelect) paintChip(btn, cap);
     });
 
-    if (config.multiSelect) updateSelectedButton();
+    if (config.multiSelect) {
+        for (const key of selectedCaps) if (!trackButtons.has(key)) selectedCaps.delete(key);
+        updateSelectedButton();
+    }
 
     // --- Placement ---
     if (isShortsPage()) {

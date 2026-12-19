@@ -37,7 +37,7 @@ export default {
     'settings.language': 'Bahasa',
     'settings.sectionInterface': 'Antarmuka',
     'settings.copyOnClick': 'Salin subtitle alih-alih mengunduh',
-    'settings.multiSelect': 'Pilih beberapa trek',
+    'settings.multiSelect': 'Pilih beberapa subtitle',
     'settings.suggestIdea': 'Usulkan ide',
     'settings.devMode': 'Mode pengembang',
     'settings.devModeHint': 'Tampilkan diagnostik di halaman',

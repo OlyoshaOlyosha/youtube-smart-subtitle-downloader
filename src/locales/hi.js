@@ -37,7 +37,7 @@ export default {
     'settings.language': 'भाषा',
     'settings.sectionInterface': 'इंटरफ़ेस',
     'settings.copyOnClick': 'डाउनलोड करने के बजाय सबटाइटल कॉपी करें',
-    'settings.multiSelect': 'एक से अधिक ट्रैक चुनें',
+    'settings.multiSelect': 'एक से अधिक सबटाइटल चुनें',
     'settings.suggestIdea': 'आइडिया सुझाएँ',
     'settings.devMode': 'डेवलपर मोड',
     'settings.devModeHint': 'पेज पर डायग्नोस्टिक्स दिखाएँ',

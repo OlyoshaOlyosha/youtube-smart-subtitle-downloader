@@ -37,7 +37,7 @@ export default {
     'settings.language': 'Idioma',
     'settings.sectionInterface': 'Interface',
     'settings.copyOnClick': 'Copiar legendas em vez de baixar',
-    'settings.multiSelect': 'Seleção múltipla de faixas',
+    'settings.multiSelect': 'Seleção múltipla de legendas',
     'settings.suggestIdea': 'Sugerir uma ideia',
     'settings.devMode': 'Modo desenvolvedor',
     'settings.devModeHint': 'Mostrar diagnóstico na página',
