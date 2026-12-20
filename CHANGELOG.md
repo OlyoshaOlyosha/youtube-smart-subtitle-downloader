@@ -2,13 +2,13 @@
 
 All notable changes to this project are documented here.
 
-## [1.7.0] - 2026-12-20
+## [1.7.0] - 2026-12-21
 
 ### Added
 
-- Text cleanup in the settings: a list of filters, each can be switched off or deleted. It starts with one built-in filter for sound annotations like `[music]`, `(applause)` or `♪ … ♪`; add your own regex filters, either removing just the match or whole matching lines.
+- Text cleanup in the settings: a list of filters, each can be switched off, edited or deleted. It starts with one built-in filter for sound annotations like `[music]`, `(applause)` or `♪ … ♪`; add your own regex filters, either removing just the match or whole matching lines.
+- The filter list lives on its own page inside the settings modal, with quick on/off switches and a filter count in the cleanup card; the list scrolls with a draggable scrollbar and always keeps one empty row to type into.
 - Reset all settings to defaults from the diagnostics card (with a confirmation).
-- Filter icons and a trash button for every filter row.
 
 ### Changed
 
@@ -18,6 +18,7 @@ All notable changes to this project are documented here.
 ### Fixed
 
 - The old single-filter settings are migrated into the filter list, so nothing is lost on update.
+- The settings grid keeps its two-column layout after leaving the filter page.
 
 ## [1.6.0] - 2026-12-20
 
