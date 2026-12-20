@@ -72,6 +72,9 @@
     "settings.copyOnClick": "Copy subtitles instead of downloading",
     "settings.cleanAnnotations": "Remove sound annotations like [music]",
     "settings.cleanHint": "Applies to the saved or copied text, line by line",
+    "settings.filtersSummary": "Active filters: {count}",
+    "settings.configureFilters": "Configure…",
+    "settings.back": "Back",
     "settings.addFilter": "Add filter",
     "settings.resetAll": "Reset all settings",
     "settings.resetAllConfirm": "Reset every setting to its default? This cannot be undone.",
@@ -151,6 +154,9 @@
     "settings.copyOnClick": "Копировать субтитры вместо скачивания",
     "settings.cleanAnnotations": "Убирать пометки вроде [музыка]",
     "settings.cleanHint": "Применяется к сохранённому или скопированному тексту, построчно",
+    "settings.filtersSummary": "Активных фильтров: {count}",
+    "settings.configureFilters": "Настроить…",
+    "settings.back": "Назад",
     "settings.addFilter": "Добавить фильтр",
     "settings.resetAll": "Сбросить все настройки",
     "settings.resetAllConfirm": "Сбросить все настройки по умолчанию? Это нельзя отменить.",
@@ -230,6 +236,9 @@
     "settings.copyOnClick": "Copiar subtítulos en lugar de descargar",
     "settings.cleanAnnotations": "Quitar anotaciones de sonido como [música]",
     "settings.cleanHint": "Se aplica al texto guardado o copiado, línea por línea",
+    "settings.filtersSummary": "Filtros activos: {count}",
+    "settings.configureFilters": "Configurar…",
+    "settings.back": "Atrás",
     "settings.addFilter": "Añadir filtro",
     "settings.resetAll": "Restablecer todos los ajustes",
     "settings.resetAllConfirm": "¿Restablecer todos los ajustes a sus valores por defecto? No se puede deshacer.",
@@ -309,6 +318,9 @@
     "settings.copyOnClick": "Copiar legendas em vez de baixar",
     "settings.cleanAnnotations": "Remover anotações de som como [música]",
     "settings.cleanHint": "Aplica-se ao texto salvo ou copiado, linha a linha",
+    "settings.filtersSummary": "Filtros ativos: {count}",
+    "settings.configureFilters": "Configurar…",
+    "settings.back": "Voltar",
     "settings.addFilter": "Adicionar filtro",
     "settings.resetAll": "Redefinir todas as configurações",
     "settings.resetAllConfirm": "Redefinir todas as configurações para o padrão? Isso não pode ser desfeito.",
@@ -388,6 +400,9 @@
     "settings.copyOnClick": "डाउनलोड करने के बजाय सबटाइटल कॉपी करें",
     "settings.cleanAnnotations": "[music] जैसी ध्वनि टिप्पणियाँ हटाएँ",
     "settings.cleanHint": "सहेजे या कॉपी किए गए टेक्स्ट पर, पंक्ति दर पंक्ति लागू होता है",
+    "settings.filtersSummary": "सक्रिय फ़िल्टर: {count}",
+    "settings.configureFilters": "कॉन्फ़िगर करें…",
+    "settings.back": "वापस",
     "settings.addFilter": "फ़िल्टर जोड़ें",
     "settings.resetAll": "सभी सेटिंग्स रीसेट करें",
     "settings.resetAllConfirm": "सभी सेटिंग्स को डिफ़ॉल्ट पर रीसेट करें? इसे पूर्ववत नहीं किया जा सकता।",
@@ -467,6 +482,9 @@
     "settings.copyOnClick": "Salin subtitle alih-alih mengunduh",
     "settings.cleanAnnotations": "Hapus anotasi suara seperti [musik]",
     "settings.cleanHint": "Berlaku untuk teks yang disimpan atau disalin, baris demi baris",
+    "settings.filtersSummary": "Filter aktif: {count}",
+    "settings.configureFilters": "Konfigurasi…",
+    "settings.back": "Kembali",
     "settings.addFilter": "Tambah filter",
     "settings.resetAll": "Setel ulang semua pengaturan",
     "settings.resetAllConfirm": "Setel ulang semua pengaturan ke bawaan? Ini tidak bisa dibatalkan.",
@@ -546,6 +564,9 @@
     "settings.copyOnClick": "Untertitel kopieren statt herunterladen",
     "settings.cleanAnnotations": "Geräusch-Anmerkungen wie [Musik] entfernen",
     "settings.cleanHint": "Gilt für den gespeicherten oder kopierten Text, Zeile für Zeile",
+    "settings.filtersSummary": "Aktive Filter: {count}",
+    "settings.configureFilters": "Konfigurieren…",
+    "settings.back": "Zurück",
     "settings.addFilter": "Filter hinzufügen",
     "settings.resetAll": "Alle Einstellungen zurücksetzen",
     "settings.resetAllConfirm": "Alle Einstellungen auf die Standardwerte zurücksetzen? Das lässt sich nicht rückgängig machen.",
@@ -625,6 +646,9 @@
     "settings.copyOnClick": "Copier les sous-titres au lieu de les télécharger",
     "settings.cleanAnnotations": "Supprimer les annotations sonores comme [musique]",
     "settings.cleanHint": "S’applique au texte enregistré ou copié, ligne par ligne",
+    "settings.filtersSummary": "Filtres actifs : {count}",
+    "settings.configureFilters": "Configurer…",
+    "settings.back": "Retour",
     "settings.addFilter": "Ajouter un filtre",
     "settings.resetAll": "Réinitialiser tous les réglages",
     "settings.resetAllConfirm": "Réinitialiser tous les réglages aux valeurs par défaut ? Irréversible.",
@@ -2105,8 +2129,22 @@ ${text}`).join("\n\n");
     interfaceCard.appendChild(legend);
     const textCard = card(t("settings.sectionText"), "filter");
     textCard.appendChild(make("div", `font-size: 12px; color: ${c.subtle}; margin: 0 0 6px;`, t("settings.cleanHint")));
+    const summaryLine = make("div", "display: flex; align-items: center; justify-content: space-between; gap: 8px;");
+    const summaryText = make("span", "font-size: 13px;");
+    const openFiltersBtn = make("button", `flex: 0 0 auto; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 4px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`, t("settings.configureFilters"));
+    openFiltersBtn.id = "yt-sub-open-filters";
+    summaryLine.append(summaryText, openFiltersBtn);
+    textCard.appendChild(summaryLine);
+    const filterPage = make("div", "display: none;");
+    const filterHead = make("div", "display: flex; align-items: center; gap: 4px;");
+    const backBtn = make("button", `background: none; border: none; color: ${c.muted}; font-size: 18px; cursor: pointer; padding: 0 4px;`, "←");
+    backBtn.id = "yt-sub-filters-back";
+    backBtn.title = t("settings.back");
+    filterHead.append(backBtn, make("h2", "margin: 0; font-size: 15px; font-weight: 500;", t("settings.sectionText")));
+    filterPage.appendChild(filterHead);
+    filterPage.appendChild(make("div", `font-size: 12px; color: ${c.subtle}; margin: 4px 0 10px;`, t("settings.cleanHint")));
     const filterList = make("div", "display: flex; flex-direction: column; gap: 8px;");
-    textCard.appendChild(filterList);
+    filterPage.appendChild(filterList);
     const saveList = () => saveFilters(config.filters.map((entry) => ({ ...entry })));
     const trashButton = (action) => {
       const node = make("button", `display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 24px; height: 24px; padding: 0; background: none; border: none; border-radius: 6px; cursor: pointer; color: ${c.muted};`);
@@ -2194,8 +2232,12 @@ ${text}`).join("\n\n");
       const inputs = [...filterList.querySelectorAll('input:not([type="checkbox"])')];
       inputs[inputs.length - 1]?.focus();
     };
-    textCard.appendChild(addFilterBtn);
+    filterPage.appendChild(addFilterBtn);
     renderFilterList();
+    const updateFilterSummary = () => {
+      summaryText.textContent = t("settings.filtersSummary", { count: config.filters.filter((f) => f.enabled).length });
+    };
+    updateFilterSummary();
     const sbCard = card("SponsorBlock", "skipForward");
     sbCard.style.gridColumn = "1 / -1";
     const sbLine = row();
@@ -2235,6 +2277,14 @@ ${text}`).join("\n\n");
     const grid = make("div", "display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; align-items: start;");
     grid.append(interfaceCard, textCard, sbCard, diagCard);
     modal.appendChild(grid);
+    modal.appendChild(filterPage);
+    const showFiltersPage = (show) => {
+      grid.style.display = show ? "none" : "";
+      filterPage.style.display = show ? "" : "none";
+      if (!show) updateFilterSummary();
+    };
+    openFiltersBtn.onclick = () => showFiltersPage(true);
+    backBtn.onclick = () => showFiltersPage(false);
     modal.appendChild(make("div", `margin-top: 10px; text-align: right; font-size: 11px; color: ${c.subtle};`, "v" + GM_info.script.version));
     overlay.appendChild(modal);
     document.body.appendChild(overlay);

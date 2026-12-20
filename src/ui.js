@@ -437,11 +437,28 @@ export function openSettingsModal() {
 
     // Text cleanup lives next to SponsorBlock: both decide what content ends
     // up in the output, but this one edits the text, not the timeline.
+    // The list has no natural limit, so it gets its own page and the card
+    // only shows a summary - otherwise it pushes every other card down.
     const textCard = card(t('settings.sectionText'), 'filter');
     textCard.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 0 0 6px;`, t('settings.cleanHint')));
+    const summaryLine = make('div', 'display: flex; align-items: center; justify-content: space-between; gap: 8px;');
+    const summaryText = make('span', 'font-size: 13px;');
+    const openFiltersBtn = make('button', `flex: 0 0 auto; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 4px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`, t('settings.configureFilters'));
+    openFiltersBtn.id = 'yt-sub-open-filters';
+    summaryLine.append(summaryText, openFiltersBtn);
+    textCard.appendChild(summaryLine);
+
+    const filterPage = make('div', 'display: none;');
+    const filterHead = make('div', 'display: flex; align-items: center; gap: 4px;');
+    const backBtn = make('button', `background: none; border: none; color: ${c.muted}; font-size: 18px; cursor: pointer; padding: 0 4px;`, '←');
+    backBtn.id = 'yt-sub-filters-back';
+    backBtn.title = t('settings.back');
+    filterHead.append(backBtn, make('h2', 'margin: 0; font-size: 15px; font-weight: 500;', t('settings.sectionText')));
+    filterPage.appendChild(filterHead);
+    filterPage.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 4px 0 10px;`, t('settings.cleanHint')));
 
     const filterList = make('div', 'display: flex; flex-direction: column; gap: 8px;');
-    textCard.appendChild(filterList);
+    filterPage.appendChild(filterList);
 
     const saveList = () => saveFilters(config.filters.map(entry => ({ ...entry })));
 
@@ -544,8 +561,13 @@ export function openSettingsModal() {
         const inputs = [...filterList.querySelectorAll('input:not([type="checkbox"])')];
         inputs[inputs.length - 1]?.focus();
     };
-    textCard.appendChild(addFilterBtn);
+    filterPage.appendChild(addFilterBtn);
     renderFilterList();
+
+    const updateFilterSummary = () => {
+        summaryText.textContent = t('settings.filtersSummary', { count: config.filters.filter(f => f.enabled).length });
+    };
+    updateFilterSummary();
 
     const sbCard = card('SponsorBlock', 'skipForward');
     sbCard.style.gridColumn = '1 / -1';
@@ -593,6 +615,18 @@ export function openSettingsModal() {
     const grid = make('div', 'display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; align-items: start;');
     grid.append(interfaceCard, textCard, sbCard, diagCard);
     modal.appendChild(grid);
+    modal.appendChild(filterPage);
+
+    // The filter list is a second page of the same modal, not a second
+    // overlay: one overlay means no stacking problems, and it reads like a
+    // settings sub-screen.
+    const showFiltersPage = (show) => {
+        grid.style.display = show ? 'none' : '';
+        filterPage.style.display = show ? '' : 'none';
+        if (!show) updateFilterSummary();
+    };
+    openFiltersBtn.onclick = () => showFiltersPage(true);
+    backBtn.onclick = () => showFiltersPage(false);
 
     modal.appendChild(make('div', `margin-top: 10px; text-align: right; font-size: 11px; color: ${c.subtle};`, 'v' + GM_info.script.version));
     overlay.appendChild(modal);
