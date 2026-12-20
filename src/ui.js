@@ -376,12 +376,24 @@ export function openSettingsModal() {
     };
 
     const header = make('div', 'display: flex; align-items: center; gap: 10px;');
-    // The filter page replaces the modal title with its own: a back pill on
-    // the left, the section name where the title was, no X (back is the only
-    // way out of the sub-page, so the two do not compete).
-    const backBtn = make('button', `display: none; align-items: center; gap: 5px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 7px 12px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`, '← ' + t('settings.back'));
+    // The filter page is a sub-page of the same modal: the header keeps the
+    // title as a breadcrumb ("Settings > Text cleanup") so nothing vanishes,
+    // the back arrow leads to the parent, and the X still closes everything.
+    const backBtn = make('button', `display: none; align-items: center; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 7px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`, '←');
     backBtn.id = 'yt-sub-filters-back';
-    const headerTitle = make('h2', 'margin: 0; flex: 1 1 auto; font-size: 17px; font-weight: 500;', t('settings.title'));
+    backBtn.title = t('settings.back');
+    const headerTitle = make('h2', 'margin: 0; flex: 1 1 auto; font-size: 17px; font-weight: 500;');
+    const renderHeaderTitle = (sub) => {
+        headerTitle.textContent = '';
+        if (!sub) {
+            headerTitle.textContent = t('settings.title');
+            return;
+        }
+        const parent = make('span', `color: ${c.muted}; font-weight: 400; cursor: pointer;`, t('settings.title'));
+        parent.onclick = () => showFiltersPage(false);
+        headerTitle.append(parent, document.createTextNode(' › '), make('span', '', t('settings.sectionText')));
+    };
+    renderHeaderTitle(false);
     const closeBtn = make('button', `background: none; border: none; color: ${c.muted}; font-size: 18px; cursor: pointer; padding: 0 4px;`, '✖');
     closeBtn.id = 'yt-sub-close';
     header.append(backBtn, headerTitle, closeBtn);
@@ -679,8 +691,7 @@ export function openSettingsModal() {
         grid.style.display = show ? 'none' : 'grid';
         filterPage.style.display = show ? '' : 'none';
         backBtn.style.display = show ? 'inline-flex' : 'none';
-        closeBtn.style.display = show ? 'none' : '';
-        headerTitle.textContent = show ? t('settings.sectionText') : t('settings.title');
+        renderHeaderTitle(show);
         if (!show) updateFilterSummary();
     };
     openFiltersBtn.onclick = () => showFiltersPage(true);
