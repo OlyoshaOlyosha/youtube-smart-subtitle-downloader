@@ -27,6 +27,7 @@ Berfungsi di video biasa dan Shorts.
 - Mode salin opsional: klik pada bahasa menyalin subtitle ke papan klip alih-alih mengunduh berkas
 - Filter [SponsorBlock](https://sponsor.ajay.app/) opsional: lewati segmen sponsor, intro, outro dan lainnya saat mengunduh caption asli (nonaktif secara default, kategori bisa dipilih)
 - Multi-pilih opsional: centang beberapa trek lalu unduh atau salin sekaligus
+- Pembersihan teks opsional di pengaturan: daftar filter untuk anotasi seperti [musik] atau (tepuk tangan) dan filter regex Anda sendiri
 
 ## Pemasangan
 

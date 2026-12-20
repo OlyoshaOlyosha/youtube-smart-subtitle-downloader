@@ -20,6 +20,7 @@ export default [
                 GM_notification: "readonly",
                 GM_registerMenuCommand: "readonly",
                 GM_setClipboard: "readonly",
+                GM_deleteValue: "readonly",
                 GM_info: "readonly",
             },
         },

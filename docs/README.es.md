@@ -27,6 +27,7 @@ Funciona en vídeos normales y en Shorts.
 - Modo copiar opcional: al hacer clic en un idioma se copian los subtítulos al portapapeles en lugar de descargar un archivo
 - Filtro opcional de [SponsorBlock](https://sponsor.ajay.app/): omite patrocinios, intro, outro y otros segmentos al descargar subtítulos nativos (desactivado por defecto, categorías seleccionables)
 - Selección múltiple opcional: marca varias pistas y descárgalas o cópialas de una vez
+- Limpieza opcional del texto en los ajustes: una lista de filtros para anotaciones como [música] o (aplausos) y tus propios filtros regex
 
 ## Instalación
 

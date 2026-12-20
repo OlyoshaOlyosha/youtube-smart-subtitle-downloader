@@ -1,5 +1,6 @@
 import { state } from './state.js';
-import { config, saveFormat, savePlacement, saveDevMode, saveSbEnabled, saveSbCategories, saveCopyOnClick, saveMultiSelect, SB_CATEGORIES } from './settings.js';
+import { config, saveFormat, savePlacement, saveDevMode, saveSbEnabled, saveSbCategories, saveCopyOnClick, saveFilters, saveRegexFilters, resetSettings, saveMultiSelect, SB_CATEGORIES } from './settings.js';
+import { nextFilterId } from './filters.js';
 import { t, locales, languageNames, getLanguage, setLanguage } from './i18n.js';
 import { isShortsPage } from './youtube.js';
 import { processAndDownload, copyToClipboard } from './download.js';
@@ -315,7 +316,7 @@ export function openSettingsModal() {
     overlay.classList.add('notranslate');
     overlay.style.cssText = `position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); z-index: 9999999; display: flex; align-items: center; justify-content: center; font-family: 'Roboto', sans-serif; color: ${c.text};`;
     const modal = document.createElement('div');
-    modal.style.cssText = `background: ${c.bg}; color: ${c.text}; border: 1px solid ${c.border}; border-radius: 14px; padding: 18px 18px 14px; width: 360px; box-shadow: 0 24px 70px rgba(0,0,0,0.7); max-height: 88vh; overflow-y: auto;`;
+    modal.style.cssText = `background: ${c.bg}; color: ${c.text}; border: 1px solid ${c.border}; border-radius: 14px; padding: 18px 18px 14px; width: min(520px, 94vw); box-shadow: 0 24px 70px rgba(0,0,0,0.7); max-height: 88vh; overflow-y: auto;`;
     // Built with DOM APIs, not innerHTML: YouTube's Trusted Types policy rejects string HTML in Chrome.
     const make = (tag, style, text) => {
         const node = document.createElement(tag);
@@ -324,7 +325,7 @@ export function openSettingsModal() {
         return node;
     };
     const card = (title, iconName) => {
-        const box = make('div', `background: ${c.card}; border: 1px solid ${c.border}; border-radius: 10px; padding: 12px 14px; margin-top: 10px;`);
+        const box = make('div', `background: ${c.card}; border: 1px solid ${c.border}; border-radius: 10px; padding: 12px 14px;`);
         if (title) {
             const head = make('h3', `display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .08em; color: ${c.subtle}; text-transform: uppercase;`);
             const icon = iconName ? createIcon(iconName, 13) : null;
@@ -374,11 +375,30 @@ export function openSettingsModal() {
         return node;
     };
 
-    const header = make('div', 'display: flex; justify-content: space-between; align-items: center;');
-    header.appendChild(make('h2', 'margin: 0; font-size: 17px; font-weight: 500;', t('settings.title')));
+    const header = make('div', 'display: flex; align-items: center; gap: 10px;');
+    // The filter page is a sub-page of the same modal: the header keeps the
+    // title as a breadcrumb ("Settings > Text cleanup") so nothing vanishes,
+    // the back arrow leads to the parent, and the X still closes everything.
+    const backBtn = make('button', `display: none; align-items: center; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 7px 9px; cursor: pointer;`, null);
+    const backIcon = createIcon('arrowLeft', 16);
+    if (backIcon) backBtn.appendChild(backIcon);
+    backBtn.id = 'yt-sub-filters-back';
+    backBtn.title = t('settings.back');
+    const headerTitle = make('h2', 'margin: 0; flex: 1 1 auto; font-size: 17px; font-weight: 500;');
+    const renderHeaderTitle = (sub) => {
+        headerTitle.textContent = '';
+        if (!sub) {
+            headerTitle.textContent = t('settings.title');
+            return;
+        }
+        const parent = make('span', `color: ${c.muted}; font-weight: 400; cursor: pointer;`, t('settings.title'));
+        parent.onclick = () => showFiltersPage(false);
+        headerTitle.append(parent, document.createTextNode(' › '), make('span', '', t('settings.sectionText')));
+    };
+    renderHeaderTitle(false);
     const closeBtn = make('button', `background: none; border: none; color: ${c.muted}; font-size: 18px; cursor: pointer; padding: 0 4px;`, '✖');
     closeBtn.id = 'yt-sub-close';
-    header.appendChild(closeBtn);
+    header.append(backBtn, headerTitle, closeBtn);
     modal.appendChild(header);
 
     const interfaceCard = card(t('settings.sectionInterface'), 'globe');
@@ -433,9 +453,249 @@ export function openSettingsModal() {
     legend.appendChild(legendItem('#fff', t('settings.colorAutoDesc')));
     legend.appendChild(legendItem('#ff9800', t('settings.colorVotDesc')));
     interfaceCard.appendChild(legend);
-    modal.appendChild(interfaceCard);
+
+    // Text cleanup lives next to SponsorBlock: both decide what content ends
+    // up in the output, but this one edits the text, not the timeline.
+    // The list has no natural limit, so it gets its own page and the card
+    // only shows a summary - otherwise it pushes every other card down.
+    const textCard = card(t('settings.sectionText'), 'filter');
+    // Column layout so the summary row can sit at the card bottom: the card
+    // stretches to match the Interface card, and the spare height stays
+    // between the switches and the summary instead of hanging below it.
+    textCard.style.display = 'flex';
+    textCard.style.flexDirection = 'column';
+    textCard.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 0 0 6px;`, t('settings.cleanHint')));
+    // Quick gates in the card: annotations have their own flag, user regex
+    // filters share a master switch (like SponsorBlock and its categories).
+    // Switches stay at the top; the spare height of the stretched card is
+    // filled with what each gate actually does instead of spread gaps.
+    const gates = make('div', 'display: flex; flex-direction: column;');
+    const annLine = row();
+    const annToggle = toggle('yt-sub-annotations', config.filters.find(f => f.kind === 'annotations')?.enabled ?? false);
+    annLine.append(annToggle, make('span', 'font-size: 13px;', t('settings.cleanAnnotations')));
+    gates.appendChild(annLine);
+    gates.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 0 0 10px 44px;`, t('settings.annotationsHint')));
+    const regexLine = row();
+    const regexToggle = toggle('yt-sub-regexfilters', config.regexFilters);
+    regexLine.append(regexToggle, make('span', 'font-size: 13px;', t('settings.regexFilters')));
+    gates.appendChild(regexLine);
+    gates.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 0 0 0 44px;`, t('settings.regexFiltersHint')));
+    textCard.appendChild(gates);
+    const summaryLine = make('div', 'display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 6px;');
+    const summaryText = make('span', 'font-size: 13px;');
+    const openFiltersBtn = make('button', `flex: 0 0 auto; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 8px 12px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`, t('settings.configureFilters'));
+    openFiltersBtn.id = 'yt-sub-open-filters';
+    summaryLine.append(summaryText, openFiltersBtn);
+    textCard.appendChild(summaryLine);
+
+    const filterPage = make('div', 'display: none;');
+    filterPage.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 8px 0 10px;`, t('settings.cleanHint')));
+
+    // The scrollbar is drawn by us (a thumb div below) instead of the browser's:
+    // Firefox's native scrollbar was invisible in the dark theme and Chrome's
+    // styling was inconsistent, so the cue now looks the same everywhere.
+    const listWrap = make('div', 'position: relative;');
+    const filterList = make('div', `display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; border: 1px solid ${c.border}; border-radius: 8px; padding: 8px 18px 8px 8px; background: rgba(128,128,128,.05); scrollbar-width: none;`);
+    filterList.id = 'yt-sub-filter-list';
+    const filterThumb = make('div', 'position: absolute; right: 4px; width: 12px; border-radius: 6px; background: #999; cursor: grab; opacity: .8; display: none;');
+    listWrap.append(filterList, filterThumb);
+    filterPage.appendChild(listWrap);
+
+    // Hide the native webkit scrollbar too - the thumb above replaces it.
+    const scrollStyle = make('style');
+    scrollStyle.textContent = `#yt-sub-filter-list::-webkit-scrollbar { display: none; }`;
+    modal.appendChild(scrollStyle);
+
+    const saveList = () => saveFilters(config.filters.map(entry => ({ ...entry })));
+
+    const trashButton = (action) => {
+        const node = make('button', `display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 24px; height: 24px; padding: 0; background: none; border: none; border-radius: 6px; cursor: pointer; color: ${c.muted};`);
+        const icon = createIcon('trash', 14);
+        if (icon) node.appendChild(icon);
+        node.onclick = action;
+        return node;
+    };
+
+    // Shadow at the bottom edge while more rows are hidden below, and the
+    // thumb of our own scrollbar.
+    const updateScrollHint = () => {
+        const overflowing = filterList.scrollHeight > filterList.clientHeight + 1;
+        const atBottom = filterList.scrollTop + filterList.clientHeight >= filterList.scrollHeight - 1;
+        filterList.style.boxShadow = overflowing && !atBottom ? 'inset 0 -20px 14px -14px rgba(0,0,0,.35)' : 'none';
+
+        if (!overflowing) {
+            filterThumb.style.display = 'none';
+            return;
+        }
+        const track = filterList.clientHeight - 8;
+        const thumbHeight = Math.max(20, Math.round(track * filterList.clientHeight / filterList.scrollHeight));
+        const maxTop = track - thumbHeight;
+        const top = maxTop * (filterList.scrollTop / (filterList.scrollHeight - filterList.clientHeight));
+        filterThumb.style.display = 'block';
+        filterThumb.style.height = thumbHeight + 'px';
+        filterThumb.style.top = (4 + top) + 'px';
+    };
+    filterList.addEventListener('scroll', updateScrollHint);
+
+    // The thumb is a real control, not just a cue: dragging it scrolls the list
+    // (the browser's own scrollbar is hidden, so without this there is none to grab).
+    let dragStart = null;
+    filterThumb.addEventListener('pointerdown', (e) => {
+        dragStart = { y: e.clientY, scrollTop: filterList.scrollTop };
+        filterThumb.setPointerCapture(e.pointerId);
+        filterThumb.style.cursor = 'grabbing';
+        e.preventDefault();
+    });
+    filterThumb.addEventListener('pointermove', (e) => {
+        if (!dragStart) return;
+        const maxTop = filterList.clientHeight - 8 - filterThumb.offsetHeight;
+        if (maxTop <= 0) return;
+        const ratio = (filterList.scrollHeight - filterList.clientHeight) / maxTop;
+        filterList.scrollTop = dragStart.scrollTop + (e.clientY - dragStart.y) * ratio;
+    });
+    const endDrag = () => {
+        dragStart = null;
+        filterThumb.style.cursor = 'grab';
+    };
+    filterThumb.addEventListener('pointerup', endDrag);
+    filterThumb.addEventListener('pointercancel', endDrag);
+
+    const renderFilterList = () => {
+        filterList.textContent = '';
+        // Keep one empty row to type into: an empty page read as a void, and
+        // deleting the last filter simply brings this placeholder back.
+        if (!config.filters.some(f => f.kind === 'regex')) {
+            config.filters.push({ id: nextFilterId(config.filters), kind: 'regex', pattern: '', mode: 'match', enabled: true });
+            saveList();
+        }
+        // The annotations cleanup has its own switch on the main card; this
+        // page lists only the user's own filters.
+        for (const entry of config.filters.filter(f => f.kind === 'regex')) {
+            const box = make('div', `border: 1px solid ${c.border}; border-radius: 8px; padding: 6px 8px;`);
+            // The empty placeholder row stays usable: gating it would look
+            // disabled exactly when the user has nothing configured yet.
+            const gated = !config.regexFilters && entry.pattern;
+            if (gated) box.style.opacity = '.45';
+            const head = row();
+            head.style.gap = '6px';
+            const entryToggle = toggle(null, entry.enabled);
+            entryToggle.disabled = gated;
+            entryToggle.onchange = (e) => {
+                entry.enabled = e.target.checked;
+                saveList();
+                updateFilterSummary();
+            };
+            head.appendChild(entryToggle);
+
+            const input = make('input', `flex: 1 1 auto; min-width: 0; box-sizing: border-box; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 6px; padding: 4px 6px; font: 12px Roboto, sans-serif;`);
+            input.placeholder = t('settings.customFilterPlaceholder');
+            input.value = entry.pattern;
+            input.dataset.id = entry.id;
+            input.oninput = () => {
+                entry.pattern = input.value;
+                // Typing into the placeholder turns it into a real filter; the
+                // master gate must not silently keep it off.
+                if (input.value && !config.regexFilters) {
+                    saveRegexFilters(true);
+                    updateFilterSummary();
+                }
+                let valid = true;
+                try {
+                    new RegExp(input.value);
+                } catch {
+                    valid = false;
+                }
+                input.style.borderColor = input.value && !valid ? '#f44336' : c.controlBorder;
+                // The placeholder row gets its delete button as soon as it
+                // holds something worth deleting.
+                if (input.value && !head.querySelector('button')) head.appendChild(trashButton(removeRow));
+                saveList();
+            };
+            head.appendChild(input);
+
+            const removeRow = () => {
+                config.filters = config.filters.filter(item => item.id !== entry.id);
+                saveList();
+                renderFilterList();
+                updateFilterSummary();
+            };
+            if (entry.pattern) head.appendChild(trashButton(removeRow));
+            box.appendChild(head);
+
+            const mode = make('select', `width: 100%; margin-top: 6px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 6px; padding: 3px 4px; font: 12px Roboto, sans-serif;`);
+                for (const [value, label] of [
+                    ['match', t('settings.customFilterMatch')],
+                    ['line', t('settings.customFilterLine')]
+                ]) {
+                    const option = make('option', '', label);
+                    option.value = value;
+                    option.selected = entry.mode === value;
+                    mode.appendChild(option);
+                }
+                mode.onchange = (e) => {
+                    entry.mode = e.target.value;
+                    saveList();
+                };
+                box.appendChild(mode);
+            filterList.appendChild(box);
+        }
+        updateScrollHint();
+    };
+
+    const addFilterBtn = make('button', `display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; background: none; border: 1px dashed ${c.controlBorder}; color: ${c.controlText}; border-radius: 8px; padding: 5px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`);
+    const plusIcon = createIcon('plus', 16);
+    if (plusIcon) addFilterBtn.appendChild(plusIcon);
+    addFilterBtn.appendChild(make('span', '', t('settings.addFilter')));
+    addFilterBtn.onclick = () => {
+        // An empty regex row already waits for input: focus it instead of
+        // piling up identical rows. Checked at click time - a disabled flag
+        // went stale because typing does not re-render the list.
+        const empty = config.filters.find(f => f.kind === 'regex' && !f.pattern);
+        if (empty) {
+            filterList.querySelector(`input[data-id="${empty.id}"]`)?.focus();
+            return;
+        }
+        // A fresh filter should work right away: enable the master gate if
+        // it is off (it defaults to off because there are no filters then).
+        if (!config.regexFilters) saveRegexFilters(true);
+        config.filters.push({ id: nextFilterId(config.filters), kind: 'regex', pattern: '', mode: 'match', enabled: true });
+        saveList();
+        renderFilterList();
+        // Jump into the new row so it is clear where to type.
+        const inputs = [...filterList.querySelectorAll('input:not([type="checkbox"])')];
+        inputs[inputs.length - 1]?.focus();
+        updateFilterSummary();
+    };
+    filterPage.appendChild(addFilterBtn);
+    renderFilterList();
+
+    const updateFilterSummary = () => {
+        const ann = config.filters.find(f => f.kind === 'annotations');
+        // The summary describes the page it opens: the user's own filters.
+        summaryText.textContent = t('settings.filtersSummary', {
+            count: config.regexFilters ? config.filters.filter(f => f.enabled && f.kind === 'regex' && f.pattern).length : 0
+        });
+        // The card toggles mirror the same flags edited on the filter page.
+        annToggle.checked = ann ? ann.enabled : false;
+        regexToggle.checked = config.regexFilters;
+    };
+    updateFilterSummary();
+    annToggle.onchange = (e) => {
+        const ann = config.filters.find(f => f.kind === 'annotations');
+        if (!ann) return;
+        ann.enabled = e.target.checked;
+        saveList();
+        renderFilterList();
+        updateFilterSummary();
+    };
+    regexToggle.onchange = (e) => {
+        saveRegexFilters(e.target.checked);
+        renderFilterList();
+        updateFilterSummary();
+    };
 
     const sbCard = card('SponsorBlock', 'skipForward');
+    sbCard.style.gridColumn = '1 / -1';
     const sbLine = row();
     const sbBox = toggle('yt-sub-sb', config.sbEnabled);
     sbLine.appendChild(sbBox);
@@ -456,9 +716,12 @@ export function openSettingsModal() {
         categoryGrid.appendChild(categoryLine);
     }
     sbCard.appendChild(categoryGrid);
-    modal.appendChild(sbCard);
 
     const diagCard = card(t('settings.diagnostics'), 'github');
+    diagCard.style.gridColumn = '1 / -1';
+    // The version lives with the diagnostics instead of a lone line at the
+    // modal bottom, which only added an empty row.
+    diagCard.firstChild.appendChild(make('span', `margin-left: auto; font-size: 10px; font-weight: 400; letter-spacing: normal; text-transform: none;`, 'v' + GM_info.script.version));
     const devLine = row();
     const devBox = toggle('yt-sub-devmode', config.devMode);
     devLine.appendChild(devBox);
@@ -466,14 +729,40 @@ export function openSettingsModal() {
     diagCard.appendChild(devLine);
     diagCard.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 2px 0 0 24px;`, t('settings.devModeHint')));
 
-    const diagnostics = make('div', 'display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;');
+    const diagnostics = make('div', 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px;');
     diagnostics.appendChild(actionButton('yt-sub-copy', t('settings.copyDiagnostics'), 'clipboard'));
     diagnostics.appendChild(actionButton('yt-sub-report', t('settings.reportIssue'), 'bug', true));
     diagnostics.appendChild(actionButton('yt-sub-idea', t('settings.suggestIdea'), 'lightbulb', true));
+    const resetBtn = actionButton('yt-sub-reset', t('settings.resetAll'), 'trash');
+    resetBtn.style.color = '#f44336';
+    diagnostics.appendChild(resetBtn);
     diagCard.appendChild(diagnostics);
-    modal.appendChild(diagCard);
 
-    modal.appendChild(make('div', `margin-top: 10px; text-align: right; font-size: 11px; color: ${c.subtle};`, 'v' + GM_info.script.version));
+    // Two columns keep the modal squarish as the settings grow; the wide
+    // cards (SponsorBlock, Diagnostics) span both. Cards stretch to the row
+    // height so the pair reads as one aligned block.
+    const grid = make('div', 'display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;');
+    grid.append(interfaceCard, textCard, sbCard, diagCard);
+    modal.appendChild(grid);
+    modal.appendChild(filterPage);
+
+    // The filter list is a second page of the same modal, not a second
+    // overlay: one overlay means no stacking problems, and it reads like a
+    // settings sub-screen.
+    const showFiltersPage = (show) => {
+        // 'grid' explicitly: clearing the inline display would fall back to
+        // block and stack the cards in one column after coming back.
+        grid.style.display = show ? 'none' : 'grid';
+        filterPage.style.display = show ? '' : 'none';
+        backBtn.style.display = show ? 'inline-flex' : 'none';
+        renderHeaderTitle(show);
+        // The hint needs real geometry: while hidden the list measures 0.
+        if (show) updateScrollHint();
+        else updateFilterSummary();
+    };
+    openFiltersBtn.onclick = () => showFiltersPage(true);
+    backBtn.onclick = () => showFiltersPage(false);
+
     overlay.appendChild(modal);
     document.body.appendChild(overlay);
 
@@ -535,5 +824,11 @@ export function openSettingsModal() {
 
     document.getElementById('yt-sub-idea').onclick = () => {
         window.open(IDEA_URL, '_blank', 'noopener');
+    };
+
+    document.getElementById('yt-sub-reset').onclick = () => {
+        if (!confirm(t('settings.resetAllConfirm'))) return;
+        resetSettings();
+        location.reload();
     };
 }

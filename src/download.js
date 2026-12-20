@@ -3,6 +3,7 @@ import { t } from './i18n.js';
 import { getTimedTextUrl, getTimedTextRequest, getTimedTextVideoIds, extractPot, getOriginalCreateObjectURL } from './intercept.js';
 import { getCurrentVideoId, getPlayerElement } from './youtube.js';
 import { parseJSON3, parseXML, parseVTT, cleanToTXT, linesToTXT, linesToSRT } from './parsers.js';
+import { filtersActive, applyFilters } from './filters.js';
 import { showToast } from './toast.js';
 import { logLine, logWarn, logError } from './diagnostics.js';
 import { fetchSegments, filterLines } from './sponsorblock.js';
@@ -63,37 +64,50 @@ export const copyToClipboard = async (text) => {
     }
 };
 
+// Text cleanup runs per line through the configured filter list and drops
+// lines that become empty (an SRT block with no text is invalid).
+const cleanLine = (text) => applyFilters(text, config.filters, config.regexFilters).trim();
+const cleanLines = (lines) => filtersActive(config.filters, config.regexFilters)
+    ? lines.map(line => ({ ...line, text: cleanLine(line.text) })).filter(line => line.text)
+    : lines;
+const cleanText = (text) => filtersActive(config.filters, config.regexFilters)
+    ? text.split('\n').map(cleanLine).filter(Boolean).join('\n')
+    : text;
+
 // Turn a raw caption response into the final TXT/SRT text. Shared by the
 // download and copy actions so both always produce exactly the same output.
 export function buildCaptionText(captionObj, text, type, segments = []) {
     if (type === 'xml') {
-        const kept = filterLines(parseXML(text), segments);
+        const kept = cleanLines(filterLines(parseXML(text), segments));
         if (kept.length === 0) throw new Error("Empty subtitles");
         return config.format === 'txt' ? linesToTXT(kept) : linesToSRT(kept);
     }
     if (type === 'vtt') {
         if (segments.length) {
-            const kept = filterLines(parseVTT(text), segments);
+            const kept = cleanLines(filterLines(parseVTT(text), segments));
             if (kept.length === 0) throw new Error("Empty subtitles");
             return config.format === 'txt' ? linesToTXT(kept) : linesToSRT(kept);
         }
-        return config.format === 'txt' ? cleanToTXT(text, 'vtt') : text;
+        const plain = config.format === 'txt' ? cleanToTXT(text, 'vtt') : text;
+        return cleanText(plain);
     }
     if (type === 'json') {
         if (typeof captionObj.data === 'object' && captionObj.data.subtitles) {
             // VOT format
-            const parsed = captionObj.data.subtitles;
+            const parsed = captionObj.data.subtitles
+                .map(p => ({ text: cleanLine(p.text) }))
+                .filter(p => p.text);
             if (config.format === 'txt') return parsed.map(p => p.text).join('\n');
             return parsed.map((p, i) => `${i + 1}\n00:00:00,000 --> 00:00:05,000\n${p.text}`).join('\n\n');
         }
         // YouTube JSON3 format
         const parsed = parseJSON3(text);
         if (parsed.length === 0) throw new Error("Empty subtitles");
-        const kept = filterLines(parsed, segments);
+        const kept = cleanLines(filterLines(parsed, segments));
         if (kept.length === 0) throw new Error("Empty subtitles");
         return config.format === 'txt' ? linesToTXT(kept) : linesToSRT(kept);
     }
-    return text;
+    return cleanText(text);
 }
 
 export async function processAndDownload(captionObj, btnElement, collect = null) {

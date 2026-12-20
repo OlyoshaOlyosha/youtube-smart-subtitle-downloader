@@ -73,6 +73,31 @@ export const linesToSRT = (lines) => lines
     .map((line, i) => `${i + 1}\n${formatTimeSRT(line.start)} --> ${formatTimeSRT(line.start + line.dur)}\n${line.text}`)
     .join('\n\n');
 
+// Remove non-speech annotations like [музыка], (applause), {static}, ♪ music ♪.
+// Pairs are matched innermost-first within ONE line, so an unbalanced or
+// cross-line bracket is left untouched instead of swallowing real dialogue.
+export function stripAnnotations(text) {
+    let result = text;
+    let previous;
+    do {
+        previous = result;
+        result = result.replace(/\([^()]*\)|\[[^[\]]*\]|\{[^{}]*\}/g, '');
+        result = result.replace(/♪[^♪]*♪/g, '');
+    } while (result !== previous);
+    return result.replace(/\s+/g, ' ').trim();
+}
+
+export function applyRegexFilter(text, pattern, mode = 'match') {
+    if (!pattern) return text;
+    try {
+        if (mode === 'line') return new RegExp(pattern).test(text) ? '' : text;
+        return text.replace(new RegExp(pattern, 'g'), '');
+    } catch {
+        // An invalid pattern is ignored rather than breaking the whole download.
+        return text;
+    }
+}
+
 export function cleanToTXT(text, type) {
     let rawLines = [];
     if (type === 'vtt' || type === 'srt') {

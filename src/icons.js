@@ -56,6 +56,32 @@ const ICONS = {
             ['path', { d: 'M10 14 21 3' }],
             ['path', { d: 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6' }]
         ]
+    },
+    filter: {
+        shapes: [
+            ['path', { d: 'M22 3H2l8 9.46V19l4 2v-8.54L22 3z' }]
+        ]
+    },
+    arrowLeft: {
+        shapes: [
+            ['path', { d: 'm12 19-7-7 7-7' }],
+            ['path', { d: 'M19 12H5' }]
+        ]
+    },
+    trash: {
+        shapes: [
+            ['path', { d: 'M3 6h18' }],
+            ['path', { d: 'M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6' }],
+            ['path', { d: 'M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2' }],
+            ['path', { d: 'M10 11v6' }],
+            ['path', { d: 'M14 11v6' }]
+        ]
+    },
+    plus: {
+        shapes: [
+            ['path', { d: 'M5 12h14' }],
+            ['path', { d: 'M12 5v14' }]
+        ]
     }
 };
 

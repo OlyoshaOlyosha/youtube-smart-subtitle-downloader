@@ -27,6 +27,7 @@ Works on regular videos and Shorts.
 - Optional copy mode: a language click copies the subtitles to the clipboard instead of downloading a file
 - Optional [SponsorBlock](https://sponsor.ajay.app/) filter: skip sponsor, intro, outro and other segments when downloading native captions (off by default, categories selectable)
 - Optional multi-select: tick several tracks and download or copy them all at once
+- Optional text cleanup in the settings: a filter list for sound annotations like [music], (applause) or ♪ … ♪ plus your own regex filters
 
 ## Install
 
