@@ -562,11 +562,19 @@ export function openSettingsModal() {
 
     const renderFilterList = () => {
         filterList.textContent = '';
+        // Keep one empty row to type into: an empty page read as a void, and
+        // deleting the last filter simply brings this placeholder back.
+        if (!config.filters.some(f => f.kind === 'regex')) {
+            config.filters.push({ id: nextFilterId(config.filters), kind: 'regex', pattern: '', mode: 'match', enabled: true });
+            saveList();
+        }
         // The annotations cleanup has its own switch on the main card; this
         // page lists only the user's own filters.
         for (const entry of config.filters.filter(f => f.kind === 'regex')) {
             const box = make('div', `border: 1px solid ${c.border}; border-radius: 8px; padding: 6px 8px;`);
-            const gated = !config.regexFilters;
+            // The empty placeholder row stays usable: gating it would look
+            // disabled exactly when the user has nothing configured yet.
+            const gated = !config.regexFilters && entry.pattern;
             if (gated) box.style.opacity = '.45';
             const head = row();
             head.style.gap = '6px';
@@ -585,6 +593,12 @@ export function openSettingsModal() {
             input.dataset.id = entry.id;
             input.oninput = () => {
                 entry.pattern = input.value;
+                // Typing into the placeholder turns it into a real filter; the
+                // master gate must not silently keep it off.
+                if (input.value && !config.regexFilters) {
+                    saveRegexFilters(true);
+                    updateFilterSummary();
+                }
                 let valid = true;
                 try {
                     new RegExp(input.value);
@@ -592,16 +606,20 @@ export function openSettingsModal() {
                     valid = false;
                 }
                 input.style.borderColor = input.value && !valid ? '#f44336' : c.controlBorder;
+                // The placeholder row gets its delete button as soon as it
+                // holds something worth deleting.
+                if (input.value && !head.querySelector('button')) head.appendChild(trashButton(removeRow));
                 saveList();
             };
             head.appendChild(input);
 
-            head.appendChild(trashButton(() => {
+            const removeRow = () => {
                 config.filters = config.filters.filter(item => item.id !== entry.id);
                 saveList();
                 renderFilterList();
                 updateFilterSummary();
-            }));
+            };
+            if (entry.pattern) head.appendChild(trashButton(removeRow));
             box.appendChild(head);
 
             const mode = make('select', `width: 100%; margin-top: 6px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 6px; padding: 3px 4px; font: 12px Roboto, sans-serif;`);
@@ -655,7 +673,7 @@ export function openSettingsModal() {
         const ann = config.filters.find(f => f.kind === 'annotations');
         // The summary describes the page it opens: the user's own filters.
         summaryText.textContent = t('settings.filtersSummary', {
-            count: config.regexFilters ? config.filters.filter(f => f.enabled && f.kind === 'regex').length : 0
+            count: config.regexFilters ? config.filters.filter(f => f.enabled && f.kind === 'regex' && f.pattern).length : 0
         });
         // The card toggles mirror the same flags edited on the filter page.
         annToggle.checked = ann ? ann.enabled : false;

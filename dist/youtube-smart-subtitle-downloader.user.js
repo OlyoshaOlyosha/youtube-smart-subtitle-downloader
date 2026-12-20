@@ -2260,9 +2260,13 @@ ${text}`).join("\n\n");
     filterThumb.addEventListener("pointercancel", endDrag);
     const renderFilterList = () => {
       filterList.textContent = "";
+      if (!config.filters.some((f) => f.kind === "regex")) {
+        config.filters.push({ id: nextFilterId(config.filters), kind: "regex", pattern: "", mode: "match", enabled: true });
+        saveList();
+      }
       for (const entry of config.filters.filter((f) => f.kind === "regex")) {
         const box = make("div", `border: 1px solid ${c.border}; border-radius: 8px; padding: 6px 8px;`);
-        const gated = !config.regexFilters;
+        const gated = !config.regexFilters && entry.pattern;
         if (gated) box.style.opacity = ".45";
         const head = row();
         head.style.gap = "6px";
@@ -2280,6 +2284,10 @@ ${text}`).join("\n\n");
         input.dataset.id = entry.id;
         input.oninput = () => {
           entry.pattern = input.value;
+          if (input.value && !config.regexFilters) {
+            saveRegexFilters(true);
+            updateFilterSummary();
+          }
           let valid = true;
           try {
             new RegExp(input.value);
@@ -2287,15 +2295,17 @@ ${text}`).join("\n\n");
             valid = false;
           }
           input.style.borderColor = input.value && !valid ? "#f44336" : c.controlBorder;
+          if (input.value && !head.querySelector("button")) head.appendChild(trashButton(removeRow));
           saveList();
         };
         head.appendChild(input);
-        head.appendChild(trashButton(() => {
+        const removeRow = () => {
           config.filters = config.filters.filter((item) => item.id !== entry.id);
           saveList();
           renderFilterList();
           updateFilterSummary();
-        }));
+        };
+        if (entry.pattern) head.appendChild(trashButton(removeRow));
         box.appendChild(head);
         const mode = make("select", `width: 100%; margin-top: 6px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 6px; padding: 3px 4px; font: 12px Roboto, sans-serif;`);
         for (const [value, label] of [
@@ -2339,7 +2349,7 @@ ${text}`).join("\n\n");
     const updateFilterSummary = () => {
       const ann = config.filters.find((f) => f.kind === "annotations");
       summaryText.textContent = t("settings.filtersSummary", {
-        count: config.regexFilters ? config.filters.filter((f) => f.enabled && f.kind === "regex").length : 0
+        count: config.regexFilters ? config.filters.filter((f) => f.enabled && f.kind === "regex" && f.pattern).length : 0
       });
       annToggle.checked = ann ? ann.enabled : false;
       regexToggle.checked = config.regexFilters;
