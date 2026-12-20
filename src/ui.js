@@ -315,7 +315,7 @@ export function openSettingsModal() {
     overlay.classList.add('notranslate');
     overlay.style.cssText = `position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); z-index: 9999999; display: flex; align-items: center; justify-content: center; font-family: 'Roboto', sans-serif; color: ${c.text};`;
     const modal = document.createElement('div');
-    modal.style.cssText = `background: ${c.bg}; color: ${c.text}; border: 1px solid ${c.border}; border-radius: 14px; padding: 18px 18px 14px; width: 360px; box-shadow: 0 24px 70px rgba(0,0,0,0.7); max-height: 88vh; overflow-y: auto;`;
+    modal.style.cssText = `background: ${c.bg}; color: ${c.text}; border: 1px solid ${c.border}; border-radius: 14px; padding: 18px 18px 14px; width: min(520px, 94vw); box-shadow: 0 24px 70px rgba(0,0,0,0.7); max-height: 88vh; overflow-y: auto;`;
     // Built with DOM APIs, not innerHTML: YouTube's Trusted Types policy rejects string HTML in Chrome.
     const make = (tag, style, text) => {
         const node = document.createElement(tag);
@@ -324,7 +324,7 @@ export function openSettingsModal() {
         return node;
     };
     const card = (title, iconName) => {
-        const box = make('div', `background: ${c.card}; border: 1px solid ${c.border}; border-radius: 10px; padding: 12px 14px; margin-top: 10px;`);
+        const box = make('div', `background: ${c.card}; border: 1px solid ${c.border}; border-radius: 10px; padding: 12px 14px;`);
         if (title) {
             const head = make('h3', `display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .08em; color: ${c.subtle}; text-transform: uppercase;`);
             const icon = iconName ? createIcon(iconName, 13) : null;
@@ -415,33 +415,6 @@ export function openSettingsModal() {
     copyLine.appendChild(make('span', 'font-size: 13px;', t('settings.copyOnClick')));
     interfaceCard.appendChild(copyLine);
 
-    const cleanLine = row();
-    cleanLine.style.marginTop = '6px';
-    const cleanBox = toggle('yt-sub-cleanann', config.cleanAnnotations);
-    cleanLine.appendChild(cleanBox);
-    cleanLine.appendChild(make('span', 'font-size: 13px;', t('settings.cleanAnnotations')));
-    interfaceCard.appendChild(cleanLine);
-
-    interfaceCard.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 2px 0 0 24px;`, t('settings.cleanHint')));
-
-    const filterInput = make('input', `box-sizing: border-box; width: 100%; margin-top: 8px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 6px 8px; font: 13px Roboto, sans-serif;`);
-    filterInput.id = 'yt-sub-customfilter';
-    filterInput.placeholder = t('settings.customFilterPlaceholder');
-    filterInput.value = config.customFilter;
-    interfaceCard.appendChild(filterInput);
-
-    const filterMode = make('select', `width: 100%; margin-top: 6px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 6px 8px; font: 13px Roboto, sans-serif;`);
-    for (const [value, label] of [
-        ['match', t('settings.customFilterMatch')],
-        ['line', t('settings.customFilterLine')]
-    ]) {
-        const option = make('option', '', label);
-        option.value = value;
-        option.selected = config.customFilterMode === value;
-        filterMode.appendChild(option);
-    }
-    interfaceCard.appendChild(filterMode);
-
     const multiLine = row();
     multiLine.style.marginTop = '6px';
     const multiBox = toggle('yt-sub-multiselect', config.multiSelect);
@@ -460,9 +433,39 @@ export function openSettingsModal() {
     legend.appendChild(legendItem('#fff', t('settings.colorAutoDesc')));
     legend.appendChild(legendItem('#ff9800', t('settings.colorVotDesc')));
     interfaceCard.appendChild(legend);
-    modal.appendChild(interfaceCard);
+
+    // Text cleanup lives next to SponsorBlock: both decide what content ends
+    // up in the output, but this one edits the text, not the timeline.
+    const textCard = card(t('settings.sectionText'), 'filter');
+
+    const cleanLine = row();
+    const cleanBox = toggle('yt-sub-cleanann', config.cleanAnnotations);
+    cleanLine.appendChild(cleanBox);
+    cleanLine.appendChild(make('span', 'font-size: 13px;', t('settings.cleanAnnotations')));
+    textCard.appendChild(cleanLine);
+
+    textCard.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 2px 0 0 24px;`, t('settings.cleanHint')));
+
+    const filterInput = make('input', `box-sizing: border-box; width: 100%; margin-top: 8px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 6px 8px; font: 13px Roboto, sans-serif;`);
+    filterInput.id = 'yt-sub-customfilter';
+    filterInput.placeholder = t('settings.customFilterPlaceholder');
+    filterInput.value = config.customFilter;
+    textCard.appendChild(filterInput);
+
+    const filterMode = make('select', `width: 100%; margin-top: 6px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 6px 8px; font: 13px Roboto, sans-serif;`);
+    for (const [value, label] of [
+        ['match', t('settings.customFilterMatch')],
+        ['line', t('settings.customFilterLine')]
+    ]) {
+        const option = make('option', '', label);
+        option.value = value;
+        option.selected = config.customFilterMode === value;
+        filterMode.appendChild(option);
+    }
+    textCard.appendChild(filterMode);
 
     const sbCard = card('SponsorBlock', 'skipForward');
+    sbCard.style.gridColumn = '1 / -1';
     const sbLine = row();
     const sbBox = toggle('yt-sub-sb', config.sbEnabled);
     sbLine.appendChild(sbBox);
@@ -483,9 +486,9 @@ export function openSettingsModal() {
         categoryGrid.appendChild(categoryLine);
     }
     sbCard.appendChild(categoryGrid);
-    modal.appendChild(sbCard);
 
     const diagCard = card(t('settings.diagnostics'), 'github');
+    diagCard.style.gridColumn = '1 / -1';
     const devLine = row();
     const devBox = toggle('yt-sub-devmode', config.devMode);
     devLine.appendChild(devBox);
@@ -498,7 +501,12 @@ export function openSettingsModal() {
     diagnostics.appendChild(actionButton('yt-sub-report', t('settings.reportIssue'), 'bug', true));
     diagnostics.appendChild(actionButton('yt-sub-idea', t('settings.suggestIdea'), 'lightbulb', true));
     diagCard.appendChild(diagnostics);
-    modal.appendChild(diagCard);
+
+    // Two columns keep the modal squarish as the settings grow; the wide
+    // cards (SponsorBlock, Diagnostics) span both.
+    const grid = make('div', 'display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; align-items: start;');
+    grid.append(interfaceCard, textCard, sbCard, diagCard);
+    modal.appendChild(grid);
 
     modal.appendChild(make('div', `margin-top: 10px; text-align: right; font-size: 11px; color: ${c.subtle};`, 'v' + GM_info.script.version));
     overlay.appendChild(modal);

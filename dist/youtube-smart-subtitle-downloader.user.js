@@ -67,12 +67,13 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Language",
     "settings.sectionInterface": "Interface",
+    "settings.sectionText": "Text cleanup",
     "settings.copyOnClick": "Copy subtitles instead of downloading",
     "settings.cleanAnnotations": "Remove sound annotations like [music]",
     "settings.cleanHint": "Applies to the saved or copied text, line by line",
     "settings.customFilterPlaceholder": "Custom filter (regex), e.g. \\[.*?\\]",
-    "settings.customFilterMatch": "Remove the match",
-    "settings.customFilterLine": "Remove whole lines",
+    "settings.customFilterMatch": "Remove matched text only",
+    "settings.customFilterLine": "Remove entire matching lines",
     "settings.multiSelect": "Multi-select subtitles",
     "settings.suggestIdea": "Suggest an idea",
     "settings.devMode": "Developer mode",
@@ -142,12 +143,13 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Язык",
     "settings.sectionInterface": "Интерфейс",
+    "settings.sectionText": "Очистка текста",
     "settings.copyOnClick": "Копировать субтитры вместо скачивания",
     "settings.cleanAnnotations": "Убирать пометки вроде [музыка]",
     "settings.cleanHint": "Применяется к сохранённому или скопированному тексту, построчно",
     "settings.customFilterPlaceholder": "Свой фильтр (regex), напр. \\[.*?\\]",
-    "settings.customFilterMatch": "Удалять совпадение",
-    "settings.customFilterLine": "Удалять строки целиком",
+    "settings.customFilterMatch": "Удалить только совпавший текст",
+    "settings.customFilterLine": "Удалить строки целиком",
     "settings.multiSelect": "Выбор нескольких субтитров",
     "settings.suggestIdea": "Предложить идею",
     "settings.devMode": "Режим разработчика",
@@ -217,12 +219,13 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Idioma",
     "settings.sectionInterface": "Interfaz",
+    "settings.sectionText": "Limpieza de texto",
     "settings.copyOnClick": "Copiar subtítulos en lugar de descargar",
     "settings.cleanAnnotations": "Quitar anotaciones de sonido como [música]",
     "settings.cleanHint": "Se aplica al texto guardado o copiado, línea por línea",
     "settings.customFilterPlaceholder": "Filtro propio (regex), p. ej. \\[.*?\\]",
-    "settings.customFilterMatch": "Quitar la coincidencia",
-    "settings.customFilterLine": "Quitar líneas enteras",
+    "settings.customFilterMatch": "Eliminar solo el texto coincidente",
+    "settings.customFilterLine": "Eliminar las líneas coincidentes enteras",
     "settings.multiSelect": "Selección múltiple de subtítulos",
     "settings.suggestIdea": "Sugerir una idea",
     "settings.devMode": "Modo desarrollador",
@@ -292,12 +295,13 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Idioma",
     "settings.sectionInterface": "Interface",
+    "settings.sectionText": "Limpeza de texto",
     "settings.copyOnClick": "Copiar legendas em vez de baixar",
     "settings.cleanAnnotations": "Remover anotações de som como [música]",
     "settings.cleanHint": "Aplica-se ao texto salvo ou copiado, linha a linha",
     "settings.customFilterPlaceholder": "Filtro personalizado (regex), ex. \\[.*?\\]",
-    "settings.customFilterMatch": "Remover a correspondência",
-    "settings.customFilterLine": "Remover linhas inteiras",
+    "settings.customFilterMatch": "Remover somente o texto correspondente",
+    "settings.customFilterLine": "Remover as linhas correspondentes inteiras",
     "settings.multiSelect": "Seleção múltipla de legendas",
     "settings.suggestIdea": "Sugerir uma ideia",
     "settings.devMode": "Modo desenvolvedor",
@@ -367,12 +371,13 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "भाषा",
     "settings.sectionInterface": "इंटरफ़ेस",
+    "settings.sectionText": "टेक्स्ट सफ़ाई",
     "settings.copyOnClick": "डाउनलोड करने के बजाय सबटाइटल कॉपी करें",
     "settings.cleanAnnotations": "[music] जैसी ध्वनि टिप्पणियाँ हटाएँ",
     "settings.cleanHint": "सहेजे या कॉपी किए गए टेक्स्ट पर, पंक्ति दर पंक्ति लागू होता है",
     "settings.customFilterPlaceholder": "कस्टम फ़िल्टर (regex), जैसे \\[.*?\\]",
-    "settings.customFilterMatch": "मैच हटाएँ",
-    "settings.customFilterLine": "पूरी पंक्तियाँ हटाएँ",
+    "settings.customFilterMatch": "केवल मेल खाता टेक्स्ट हटाएँ",
+    "settings.customFilterLine": "मेल खाती पूरी पंक्तियाँ हटाएँ",
     "settings.multiSelect": "एक से अधिक सबटाइटल चुनें",
     "settings.suggestIdea": "आइडिया सुझाएँ",
     "settings.devMode": "डेवलपर मोड",
@@ -442,12 +447,13 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Bahasa",
     "settings.sectionInterface": "Antarmuka",
+    "settings.sectionText": "Pembersihan teks",
     "settings.copyOnClick": "Salin subtitle alih-alih mengunduh",
     "settings.cleanAnnotations": "Hapus anotasi suara seperti [musik]",
     "settings.cleanHint": "Berlaku untuk teks yang disimpan atau disalin, baris demi baris",
     "settings.customFilterPlaceholder": "Filter khusus (regex), mis. \\[.*?\\]",
-    "settings.customFilterMatch": "Hapus yang cocok",
-    "settings.customFilterLine": "Hapus seluruh baris",
+    "settings.customFilterMatch": "Hapus hanya teks yang cocok",
+    "settings.customFilterLine": "Hapus seluruh baris yang cocok",
     "settings.multiSelect": "Pilih beberapa subtitle",
     "settings.suggestIdea": "Usulkan ide",
     "settings.devMode": "Mode pengembang",
@@ -517,12 +523,13 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Sprache",
     "settings.sectionInterface": "Oberfläche",
+    "settings.sectionText": "Textbereinigung",
     "settings.copyOnClick": "Untertitel kopieren statt herunterladen",
     "settings.cleanAnnotations": "Geräusch-Anmerkungen wie [Musik] entfernen",
     "settings.cleanHint": "Gilt für den gespeicherten oder kopierten Text, Zeile für Zeile",
     "settings.customFilterPlaceholder": "Eigener Filter (Regex), z. B. \\[.*?\\]",
-    "settings.customFilterMatch": "Treffer entfernen",
-    "settings.customFilterLine": "Ganze Zeilen entfernen",
+    "settings.customFilterMatch": "Nur den Treffer entfernen",
+    "settings.customFilterLine": "Ganze passende Zeilen entfernen",
     "settings.multiSelect": "Mehrere Untertitel auswählen",
     "settings.suggestIdea": "Idee vorschlagen",
     "settings.devMode": "Entwicklermodus",
@@ -592,12 +599,13 @@
     "settings.colorVotDesc": "VOT",
     "settings.language": "Langue",
     "settings.sectionInterface": "Interface",
+    "settings.sectionText": "Nettoyage du texte",
     "settings.copyOnClick": "Copier les sous-titres au lieu de les télécharger",
     "settings.cleanAnnotations": "Supprimer les annotations sonores comme [musique]",
     "settings.cleanHint": "S’applique au texte enregistré ou copié, ligne par ligne",
     "settings.customFilterPlaceholder": "Filtre personnalisé (regex), p. ex. \\[.*?\\]",
-    "settings.customFilterMatch": "Supprimer la correspondance",
-    "settings.customFilterLine": "Supprimer des lignes entières",
+    "settings.customFilterMatch": "Supprimer uniquement le texte trouvé",
+    "settings.customFilterLine": "Supprimer les lignes entières trouvées",
     "settings.multiSelect": "Sélection multiple de sous-titres",
     "settings.suggestIdea": "Proposer une idée",
     "settings.devMode": "Mode développeur",
@@ -1558,6 +1566,11 @@ ${p.text}`).join("\n\n");
         ["path", { d: "M10 14 21 3" }],
         ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" }]
       ]
+    },
+    filter: {
+      shapes: [
+        ["path", { d: "M22 3H2l8 9.46V19l4 2v-8.54L22 3z" }]
+      ]
     }
   };
   var createIcon = (name, size = 16) => {
@@ -1874,7 +1887,7 @@ ${text}`).join("\n\n");
     overlay.classList.add("notranslate");
     overlay.style.cssText = `position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); z-index: 9999999; display: flex; align-items: center; justify-content: center; font-family: 'Roboto', sans-serif; color: ${c.text};`;
     const modal = document.createElement("div");
-    modal.style.cssText = `background: ${c.bg}; color: ${c.text}; border: 1px solid ${c.border}; border-radius: 14px; padding: 18px 18px 14px; width: 360px; box-shadow: 0 24px 70px rgba(0,0,0,0.7); max-height: 88vh; overflow-y: auto;`;
+    modal.style.cssText = `background: ${c.bg}; color: ${c.text}; border: 1px solid ${c.border}; border-radius: 14px; padding: 18px 18px 14px; width: min(520px, 94vw); box-shadow: 0 24px 70px rgba(0,0,0,0.7); max-height: 88vh; overflow-y: auto;`;
     const make = (tag, style, text) => {
       const node = document.createElement(tag);
       if (style) node.style.cssText = style;
@@ -1882,7 +1895,7 @@ ${text}`).join("\n\n");
       return node;
     };
     const card = (title, iconName) => {
-      const box = make("div", `background: ${c.card}; border: 1px solid ${c.border}; border-radius: 10px; padding: 12px 14px; margin-top: 10px;`);
+      const box = make("div", `background: ${c.card}; border: 1px solid ${c.border}; border-radius: 10px; padding: 12px 14px;`);
       if (title) {
         const head = make("h3", `display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .08em; color: ${c.subtle}; text-transform: uppercase;`);
         const icon = iconName ? createIcon(iconName, 13) : null;
@@ -1965,29 +1978,6 @@ ${text}`).join("\n\n");
     copyLine.appendChild(copyBox);
     copyLine.appendChild(make("span", "font-size: 13px;", t("settings.copyOnClick")));
     interfaceCard.appendChild(copyLine);
-    const cleanLine2 = row();
-    cleanLine2.style.marginTop = "6px";
-    const cleanBox = toggle("yt-sub-cleanann", config.cleanAnnotations);
-    cleanLine2.appendChild(cleanBox);
-    cleanLine2.appendChild(make("span", "font-size: 13px;", t("settings.cleanAnnotations")));
-    interfaceCard.appendChild(cleanLine2);
-    interfaceCard.appendChild(make("div", `font-size: 12px; color: ${c.subtle}; margin: 2px 0 0 24px;`, t("settings.cleanHint")));
-    const filterInput = make("input", `box-sizing: border-box; width: 100%; margin-top: 8px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 6px 8px; font: 13px Roboto, sans-serif;`);
-    filterInput.id = "yt-sub-customfilter";
-    filterInput.placeholder = t("settings.customFilterPlaceholder");
-    filterInput.value = config.customFilter;
-    interfaceCard.appendChild(filterInput);
-    const filterMode = make("select", `width: 100%; margin-top: 6px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 6px 8px; font: 13px Roboto, sans-serif;`);
-    for (const [value, label] of [
-      ["match", t("settings.customFilterMatch")],
-      ["line", t("settings.customFilterLine")]
-    ]) {
-      const option = make("option", "", label);
-      option.value = value;
-      option.selected = config.customFilterMode === value;
-      filterMode.appendChild(option);
-    }
-    interfaceCard.appendChild(filterMode);
     const multiLine = row();
     multiLine.style.marginTop = "6px";
     const multiBox = toggle("yt-sub-multiselect", config.multiSelect);
@@ -2005,8 +1995,31 @@ ${text}`).join("\n\n");
     legend.appendChild(legendItem("#fff", t("settings.colorAutoDesc")));
     legend.appendChild(legendItem("#ff9800", t("settings.colorVotDesc")));
     interfaceCard.appendChild(legend);
-    modal.appendChild(interfaceCard);
+    const textCard = card(t("settings.sectionText"), "filter");
+    const cleanLine2 = row();
+    const cleanBox = toggle("yt-sub-cleanann", config.cleanAnnotations);
+    cleanLine2.appendChild(cleanBox);
+    cleanLine2.appendChild(make("span", "font-size: 13px;", t("settings.cleanAnnotations")));
+    textCard.appendChild(cleanLine2);
+    textCard.appendChild(make("div", `font-size: 12px; color: ${c.subtle}; margin: 2px 0 0 24px;`, t("settings.cleanHint")));
+    const filterInput = make("input", `box-sizing: border-box; width: 100%; margin-top: 8px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 6px 8px; font: 13px Roboto, sans-serif;`);
+    filterInput.id = "yt-sub-customfilter";
+    filterInput.placeholder = t("settings.customFilterPlaceholder");
+    filterInput.value = config.customFilter;
+    textCard.appendChild(filterInput);
+    const filterMode = make("select", `width: 100%; margin-top: 6px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 6px 8px; font: 13px Roboto, sans-serif;`);
+    for (const [value, label] of [
+      ["match", t("settings.customFilterMatch")],
+      ["line", t("settings.customFilterLine")]
+    ]) {
+      const option = make("option", "", label);
+      option.value = value;
+      option.selected = config.customFilterMode === value;
+      filterMode.appendChild(option);
+    }
+    textCard.appendChild(filterMode);
     const sbCard = card("SponsorBlock", "skipForward");
+    sbCard.style.gridColumn = "1 / -1";
     const sbLine = row();
     const sbBox = toggle("yt-sub-sb", config.sbEnabled);
     sbLine.appendChild(sbBox);
@@ -2025,8 +2038,8 @@ ${text}`).join("\n\n");
       categoryGrid.appendChild(categoryLine);
     }
     sbCard.appendChild(categoryGrid);
-    modal.appendChild(sbCard);
     const diagCard = card(t("settings.diagnostics"), "github");
+    diagCard.style.gridColumn = "1 / -1";
     const devLine = row();
     const devBox = toggle("yt-sub-devmode", config.devMode);
     devLine.appendChild(devBox);
@@ -2038,7 +2051,9 @@ ${text}`).join("\n\n");
     diagnostics.appendChild(actionButton("yt-sub-report", t("settings.reportIssue"), "bug", true));
     diagnostics.appendChild(actionButton("yt-sub-idea", t("settings.suggestIdea"), "lightbulb", true));
     diagCard.appendChild(diagnostics);
-    modal.appendChild(diagCard);
+    const grid = make("div", "display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; align-items: start;");
+    grid.append(interfaceCard, textCard, sbCard, diagCard);
+    modal.appendChild(grid);
     modal.appendChild(make("div", `margin-top: 10px; text-align: right; font-size: 11px; color: ${c.subtle};`, "v" + GM_info.script.version));
     overlay.appendChild(modal);
     document.body.appendChild(overlay);
