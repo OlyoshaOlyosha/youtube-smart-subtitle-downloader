@@ -375,11 +375,16 @@ export function openSettingsModal() {
         return node;
     };
 
-    const header = make('div', 'display: flex; justify-content: space-between; align-items: center;');
-    header.appendChild(make('h2', 'margin: 0; font-size: 17px; font-weight: 500;', t('settings.title')));
+    const header = make('div', 'display: flex; align-items: center; gap: 10px;');
+    // The filter page replaces the modal title with its own: a back pill on
+    // the left, the section name where the title was, no X (back is the only
+    // way out of the sub-page, so the two do not compete).
+    const backBtn = make('button', `display: none; align-items: center; gap: 5px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 7px 12px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`, '← ' + t('settings.back'));
+    backBtn.id = 'yt-sub-filters-back';
+    const headerTitle = make('h2', 'margin: 0; flex: 1 1 auto; font-size: 17px; font-weight: 500;', t('settings.title'));
     const closeBtn = make('button', `background: none; border: none; color: ${c.muted}; font-size: 18px; cursor: pointer; padding: 0 4px;`, '✖');
     closeBtn.id = 'yt-sub-close';
-    header.appendChild(closeBtn);
+    header.append(backBtn, headerTitle, closeBtn);
     modal.appendChild(header);
 
     const interfaceCard = card(t('settings.sectionInterface'), 'globe');
@@ -440,6 +445,11 @@ export function openSettingsModal() {
     // The list has no natural limit, so it gets its own page and the card
     // only shows a summary - otherwise it pushes every other card down.
     const textCard = card(t('settings.sectionText'), 'filter');
+    // Column layout so the summary row can sit at the card bottom: the card
+    // stretches to match the Interface card, and the spare height stays
+    // between the switches and the summary instead of hanging below it.
+    textCard.style.display = 'flex';
+    textCard.style.flexDirection = 'column';
     textCard.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 0 0 6px;`, t('settings.cleanHint')));
     // Quick gates in the card: annotations have their own flag, user regex
     // filters share a master switch (like SponsorBlock and its categories).
@@ -451,23 +461,27 @@ export function openSettingsModal() {
     const regexToggle = toggle('yt-sub-regexfilters', config.regexFilters);
     regexLine.append(regexToggle, make('span', 'font-size: 13px;', t('settings.regexFilters')));
     textCard.appendChild(regexLine);
-    const summaryLine = make('div', 'display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px;');
+    const summaryLine = make('div', 'display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 6px;');
     const summaryText = make('span', 'font-size: 13px;');
-    const openFiltersBtn = make('button', `flex: 0 0 auto; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 4px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`, t('settings.configureFilters'));
+    const openFiltersBtn = make('button', `flex: 0 0 auto; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 8px 12px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`, t('settings.configureFilters'));
     openFiltersBtn.id = 'yt-sub-open-filters';
     summaryLine.append(summaryText, openFiltersBtn);
     textCard.appendChild(summaryLine);
 
     const filterPage = make('div', 'display: none;');
-    const filterHead = make('div', 'display: flex; align-items: center; gap: 10px;');
-    const backBtn = make('button', `display: inline-flex; align-items: center; gap: 5px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 4px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`, '← ' + t('settings.back'));
-    backBtn.id = 'yt-sub-filters-back';
-    filterHead.append(backBtn, make('h2', 'margin: 0; font-size: 15px; font-weight: 500;', t('settings.sectionText')));
-    filterPage.appendChild(filterHead);
-    filterPage.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 4px 0 10px;`, t('settings.cleanHint')));
+    filterPage.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 0 0 10px;`, t('settings.cleanHint')));
 
-    const filterList = make('div', 'display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; padding-right: 2px;');
+    const filterList = make('div', 'display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; padding-right: 2px; scrollbar-width: thin; scrollbar-color: #666 transparent;');
+    filterList.id = 'yt-sub-filter-list';
     filterPage.appendChild(filterList);
+
+    // A capped list with an unstyled scrollbar reads as a cut-off list; paint
+    // the thumb so the scroll is visible before the user tries it.
+    const scrollStyle = make('style');
+    scrollStyle.textContent = `#yt-sub-filter-list::-webkit-scrollbar { width: 10px; }
+#yt-sub-filter-list::-webkit-scrollbar-track { background: transparent; }
+#yt-sub-filter-list::-webkit-scrollbar-thumb { background: #666; border-radius: 5px; border: 2px solid transparent; background-clip: padding-box; }`;
+    modal.appendChild(scrollStyle);
 
     const saveList = () => saveFilters(config.filters.map(entry => ({ ...entry })));
 
@@ -625,6 +639,9 @@ export function openSettingsModal() {
 
     const diagCard = card(t('settings.diagnostics'), 'github');
     diagCard.style.gridColumn = '1 / -1';
+    // The version lives with the diagnostics instead of a lone line at the
+    // modal bottom, which only added an empty row.
+    diagCard.firstChild.appendChild(make('span', `margin-left: auto; font-size: 10px; font-weight: 400; letter-spacing: normal; text-transform: none;`, 'v' + GM_info.script.version));
     const devLine = row();
     const devBox = toggle('yt-sub-devmode', config.devMode);
     devLine.appendChild(devBox);
@@ -642,8 +659,9 @@ export function openSettingsModal() {
     diagCard.appendChild(diagnostics);
 
     // Two columns keep the modal squarish as the settings grow; the wide
-    // cards (SponsorBlock, Diagnostics) span both.
-    const grid = make('div', 'display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; align-items: start;');
+    // cards (SponsorBlock, Diagnostics) span both. Cards stretch to the row
+    // height so the pair reads as one aligned block.
+    const grid = make('div', 'display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;');
     grid.append(interfaceCard, textCard, sbCard, diagCard);
     modal.appendChild(grid);
     modal.appendChild(filterPage);
@@ -656,12 +674,14 @@ export function openSettingsModal() {
         // block and stack the cards in one column after coming back.
         grid.style.display = show ? 'none' : 'grid';
         filterPage.style.display = show ? '' : 'none';
+        backBtn.style.display = show ? 'inline-flex' : 'none';
+        closeBtn.style.display = show ? 'none' : '';
+        headerTitle.textContent = show ? t('settings.sectionText') : t('settings.title');
         if (!show) updateFilterSummary();
     };
     openFiltersBtn.onclick = () => showFiltersPage(true);
     backBtn.onclick = () => showFiltersPage(false);
 
-    modal.appendChild(make('div', `margin-top: 10px; text-align: right; font-size: 11px; color: ${c.subtle};`, 'v' + GM_info.script.version));
     overlay.appendChild(modal);
     document.body.appendChild(overlay);
 
