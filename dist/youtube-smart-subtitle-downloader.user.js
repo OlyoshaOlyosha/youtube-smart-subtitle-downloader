@@ -2146,12 +2146,17 @@ ${text}`).join("\n\n");
           };
           head.appendChild(input);
         }
-        head.appendChild(trashButton(() => {
-          config.filters = config.filters.filter((item) => item.id !== entry.id);
-          saveList();
-          renderFilterList();
-        }));
+        if (entry.kind !== "annotations") {
+          head.appendChild(trashButton(() => {
+            config.filters = config.filters.filter((item) => item.id !== entry.id);
+            saveList();
+            renderFilterList();
+          }));
+        }
         box.appendChild(head);
+        if (entry.kind === "annotations") {
+          box.appendChild(make("div", `margin: 4px 0 0 42px; font: 11px/1.5 monospace; color: ${c.subtle};`, "[..]  (..)  {..}  ♪..♪"));
+        }
         if (entry.kind === "regex") {
           const mode = make("select", `width: 100%; margin-top: 6px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 6px; padding: 3px 4px; font: 12px Roboto, sans-serif;`);
           for (const [value, label] of [
@@ -2171,8 +2176,11 @@ ${text}`).join("\n\n");
         }
         filterList.appendChild(box);
       }
+      const hasEmpty = config.filters.some((f) => f.kind === "regex" && !f.pattern);
+      addFilterBtn.disabled = hasEmpty;
+      addFilterBtn.style.opacity = hasEmpty ? ".45" : "1";
+      addFilterBtn.style.cursor = hasEmpty ? "default" : "pointer";
     };
-    renderFilterList();
     const addFilterBtn = make("button", `display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; background: none; border: 1px dashed ${c.controlBorder}; color: ${c.controlText}; border-radius: 8px; padding: 5px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`);
     const plusIcon = createIcon("plus", 13);
     if (plusIcon) addFilterBtn.appendChild(plusIcon);
@@ -2181,8 +2189,11 @@ ${text}`).join("\n\n");
       config.filters.push({ id: nextFilterId(config.filters), kind: "regex", pattern: "", mode: "match", enabled: true });
       saveList();
       renderFilterList();
+      const inputs = [...filterList.querySelectorAll('input:not([type="checkbox"])')];
+      inputs[inputs.length - 1]?.focus();
     };
     textCard.appendChild(addFilterBtn);
+    renderFilterList();
     const sbCard = card("SponsorBlock", "skipForward");
     sbCard.style.gridColumn = "1 / -1";
     const sbLine = row();
@@ -2211,7 +2222,7 @@ ${text}`).join("\n\n");
     devLine.appendChild(make("span", "font-size: 13px; font-weight: 500;", t("settings.devMode")));
     diagCard.appendChild(devLine);
     diagCard.appendChild(make("div", `font-size: 12px; color: ${c.subtle}; margin: 2px 0 0 24px;`, t("settings.devModeHint")));
-    const diagnostics = make("div", "display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;");
+    const diagnostics = make("div", "display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px;");
     diagnostics.appendChild(actionButton("yt-sub-copy", t("settings.copyDiagnostics"), "clipboard"));
     diagnostics.appendChild(actionButton("yt-sub-report", t("settings.reportIssue"), "bug", true));
     diagnostics.appendChild(actionButton("yt-sub-idea", t("settings.suggestIdea"), "lightbulb", true));
