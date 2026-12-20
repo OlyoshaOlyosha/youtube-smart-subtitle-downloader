@@ -71,7 +71,7 @@
     "settings.sectionText": "Text cleanup",
     "settings.copyOnClick": "Copy subtitles instead of downloading",
     "settings.cleanAnnotations": "Remove sound annotations like [music]",
-    "settings.annotationsHint": "Drops sound labels like [music], (applause) or ♪ … ♪",
+    "settings.annotationsHint": "Drops sound labels like [music], (applause) or ♪ … ♪",
     "settings.regexFiltersHint": "Your own patterns, applied in order after the annotations",
     "settings.regexFilters": "Custom regex filters",
     "settings.cleanHint": "Applies to the saved or copied text, line by line",
@@ -156,7 +156,7 @@
     "settings.sectionText": "Очистка текста",
     "settings.copyOnClick": "Копировать субтитры вместо скачивания",
     "settings.cleanAnnotations": "Убирать пометки вроде [музыка]",
-    "settings.annotationsHint": "Убирает пометки звуков: [музыка], (аплодисменты), ♪ … ♪",
+    "settings.annotationsHint": "Убирает пометки звуков: [музыка], (аплодисменты), ♪ … ♪",
     "settings.regexFiltersHint": "Свои шаблоны, применяются по порядку после аннотаций",
     "settings.regexFilters": "Свои regex-фильтры",
     "settings.cleanHint": "Применяется к сохранённому или скопированному тексту, построчно",
@@ -241,7 +241,7 @@
     "settings.sectionText": "Limpieza de texto",
     "settings.copyOnClick": "Copiar subtítulos en lugar de descargar",
     "settings.cleanAnnotations": "Quitar anotaciones de sonido como [música]",
-    "settings.annotationsHint": "Elimina etiquetas de sonido como [música], (aplausos) o ♪ … ♪",
+    "settings.annotationsHint": "Elimina etiquetas de sonido como [música], (aplausos) o ♪ … ♪",
     "settings.regexFiltersHint": "Tus propios patrones, aplicados en orden después de las anotaciones",
     "settings.regexFilters": "Filtros regex propios",
     "settings.cleanHint": "Se aplica al texto guardado o copiado, línea por línea",
@@ -326,7 +326,7 @@
     "settings.sectionText": "Limpeza de texto",
     "settings.copyOnClick": "Copiar legendas em vez de baixar",
     "settings.cleanAnnotations": "Remover anotações de som como [música]",
-    "settings.annotationsHint": "Remove rótulos de som como [música], (aplausos) ou ♪ … ♪",
+    "settings.annotationsHint": "Remove rótulos de som como [música], (aplausos) ou ♪ … ♪",
     "settings.regexFiltersHint": "Seus próprios padrões, aplicados em ordem após as anotações",
     "settings.regexFilters": "Filtros regex próprios",
     "settings.cleanHint": "Aplica-se ao texto salvo ou copiado, linha a linha",
@@ -411,7 +411,7 @@
     "settings.sectionText": "टेक्स्ट सफ़ाई",
     "settings.copyOnClick": "डाउनलोड करने के बजाय सबटाइटल कॉपी करें",
     "settings.cleanAnnotations": "[music] जैसी ध्वनि टिप्पणियाँ हटाएँ",
-    "settings.annotationsHint": "[music], (तालियाँ) या ♪ … ♪ जैसे ध्वनि संकेत हटाता है",
+    "settings.annotationsHint": "[music], (तालियाँ) या ♪ … ♪ जैसे ध्वनि संकेत हटाता है",
     "settings.regexFiltersHint": "आपके अपने पैटर्न, एनोटेशन के बाद क्रम से लागू होते हैं",
     "settings.regexFilters": "कस्टम रेगेक्स फ़िल्टर",
     "settings.cleanHint": "सहेजे या कॉपी किए गए टेक्स्ट पर, पंक्ति दर पंक्ति लागू होता है",
@@ -496,7 +496,7 @@
     "settings.sectionText": "Pembersihan teks",
     "settings.copyOnClick": "Salin subtitle alih-alih mengunduh",
     "settings.cleanAnnotations": "Hapus anotasi suara seperti [musik]",
-    "settings.annotationsHint": "Menghapus label suara seperti [musik], (tepuk tangan) atau ♪ … ♪",
+    "settings.annotationsHint": "Menghapus label suara seperti [musik], (tepuk tangan) atau ♪ … ♪",
     "settings.regexFiltersHint": "Pola Anda sendiri, diterapkan berurutan setelah anotasi",
     "settings.regexFilters": "Filter regex sendiri",
     "settings.cleanHint": "Berlaku untuk teks yang disimpan atau disalin, baris demi baris",
@@ -581,7 +581,7 @@
     "settings.sectionText": "Textbereinigung",
     "settings.copyOnClick": "Untertitel kopieren statt herunterladen",
     "settings.cleanAnnotations": "Geräusch-Anmerkungen wie [Musik] entfernen",
-    "settings.annotationsHint": "Entfernt Geräuschetiketten wie [Musik], (Applaus) oder ♪ … ♪",
+    "settings.annotationsHint": "Entfernt Geräuschetiketten wie [Musik], (Applaus) oder ♪ … ♪",
     "settings.regexFiltersHint": "Eigene Muster, der Reihe nach nach den Annotationen angewendet",
     "settings.regexFilters": "Eigene Regex-Filter",
     "settings.cleanHint": "Gilt für den gespeicherten oder kopierten Text, Zeile für Zeile",
@@ -666,7 +666,7 @@
     "settings.sectionText": "Nettoyage du texte",
     "settings.copyOnClick": "Copier les sous-titres au lieu de les télécharger",
     "settings.cleanAnnotations": "Supprimer les annotations sonores comme [musique]",
-    "settings.annotationsHint": "Retire les mentions de son comme [musique], (applaudissements) ou ♪ … ♪",
+    "settings.annotationsHint": "Retire les mentions de son comme [musique], (applaudissements) ou ♪ … ♪",
     "settings.regexFiltersHint": "Vos propres motifs, appliqués dans l’ordre après les annotations",
     "settings.regexFilters": "Filtres regex personnalisés",
     "settings.cleanHint": "S’applique au texte enregistré ou copié, ligne par ligne",
@@ -2197,6 +2197,10 @@ ${text}`).join("\n\n");
     const filterPage = make("div", "display: none;");
     filterPage.appendChild(make("div", `font-size: 12px; color: ${c.subtle}; margin: 8px 0 10px;`, t("settings.cleanHint")));
     const filterList = make("div", `display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: scroll; border: 1px solid ${c.border}; border-radius: 8px; padding: 8px; background: rgba(128,128,128,.05);`);
+    if (navigator.userAgent.includes("Firefox")) {
+      filterList.style.scrollbarWidth = "thin";
+      filterList.style.scrollbarColor = "#999 rgba(128,128,128,.18)";
+    }
     filterList.id = "yt-sub-filter-list";
     filterPage.appendChild(filterList);
     const scrollStyle = make("style");

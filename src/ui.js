@@ -491,10 +491,15 @@ export function openSettingsModal() {
 
     // overflow-y: scroll keeps the track visible even with few filters - the
     // scrollbar is the only affordance saying the list can get longer.
-    // No scrollbar-width/scrollbar-color here: when they are set, Chrome
+    // No scrollbar-width/scrollbar-color for Chrome: when they are set, Chrome
     // ignores the ::-webkit-scrollbar styling below and draws its own thin
-    // scrollbar, which is what made it invisible.
+    // scrollbar, which is what made it invisible. Firefox ignores the webkit
+    // rules entirely, so there it gets an explicit colored thin scrollbar.
     const filterList = make('div', `display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: scroll; border: 1px solid ${c.border}; border-radius: 8px; padding: 8px; background: rgba(128,128,128,.05);`);
+    if (navigator.userAgent.includes('Firefox')) {
+        filterList.style.scrollbarWidth = 'thin';
+        filterList.style.scrollbarColor = '#999 rgba(128,128,128,.18)';
+    }
     filterList.id = 'yt-sub-filter-list';
     filterPage.appendChild(filterList);
 

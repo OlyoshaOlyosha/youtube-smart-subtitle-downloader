@@ -39,7 +39,7 @@ export default {
     'settings.sectionText': 'Limpeza de texto',
     'settings.copyOnClick': 'Copiar legendas em vez de baixar',
     'settings.cleanAnnotations': 'Remover anotações de som como [música]',
-    'settings.annotationsHint': 'Remove rótulos de som como [música], (aplausos) ou ♪ … ♪',
+    'settings.annotationsHint': 'Remove rótulos de som como [música], (aplausos) ou ♪\u00A0…\u00A0♪',
     'settings.regexFiltersHint': 'Seus próprios padrões, aplicados em ordem após as anotações',
     'settings.regexFilters': 'Filtros regex próprios',
     'settings.cleanHint': 'Aplica-se ao texto salvo ou copiado, linha a linha',

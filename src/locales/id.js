@@ -39,7 +39,7 @@ export default {
     'settings.sectionText': 'Pembersihan teks',
     'settings.copyOnClick': 'Salin subtitle alih-alih mengunduh',
     'settings.cleanAnnotations': 'Hapus anotasi suara seperti [musik]',
-    'settings.annotationsHint': 'Menghapus label suara seperti [musik], (tepuk tangan) atau ♪ … ♪',
+    'settings.annotationsHint': 'Menghapus label suara seperti [musik], (tepuk tangan) atau ♪\u00A0…\u00A0♪',
     'settings.regexFiltersHint': 'Pola Anda sendiri, diterapkan berurutan setelah anotasi',
     'settings.regexFilters': 'Filter regex sendiri',
     'settings.cleanHint': 'Berlaku untuk teks yang disimpan atau disalin, baris demi baris',

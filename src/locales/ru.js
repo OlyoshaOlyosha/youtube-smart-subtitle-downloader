@@ -39,7 +39,7 @@ export default {
     'settings.sectionText': 'Очистка текста',
     'settings.copyOnClick': 'Копировать субтитры вместо скачивания',
     'settings.cleanAnnotations': 'Убирать пометки вроде [музыка]',
-    'settings.annotationsHint': 'Убирает пометки звуков: [музыка], (аплодисменты), ♪ … ♪',
+    'settings.annotationsHint': 'Убирает пометки звуков: [музыка], (аплодисменты), ♪\u00A0…\u00A0♪',
     'settings.regexFiltersHint': 'Свои шаблоны, применяются по порядку после аннотаций',
     'settings.regexFilters': 'Свои regex-фильтры',
     'settings.cleanHint': 'Применяется к сохранённому или скопированному тексту, построчно',

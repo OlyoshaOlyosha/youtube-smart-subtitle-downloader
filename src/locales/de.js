@@ -39,7 +39,7 @@ export default {
     'settings.sectionText': 'Textbereinigung',
     'settings.copyOnClick': 'Untertitel kopieren statt herunterladen',
     'settings.cleanAnnotations': 'Geräusch-Anmerkungen wie [Musik] entfernen',
-    'settings.annotationsHint': 'Entfernt Geräuschetiketten wie [Musik], (Applaus) oder ♪ … ♪',
+    'settings.annotationsHint': 'Entfernt Geräuschetiketten wie [Musik], (Applaus) oder ♪\u00A0…\u00A0♪',
     'settings.regexFiltersHint': 'Eigene Muster, der Reihe nach nach den Annotationen angewendet',
     'settings.regexFilters': 'Eigene Regex-Filter',
     'settings.cleanHint': 'Gilt für den gespeicherten oder kopierten Text, Zeile für Zeile',

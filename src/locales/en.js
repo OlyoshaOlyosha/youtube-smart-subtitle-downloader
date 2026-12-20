@@ -39,7 +39,7 @@ export default {
     'settings.sectionText': 'Text cleanup',
     'settings.copyOnClick': 'Copy subtitles instead of downloading',
     'settings.cleanAnnotations': 'Remove sound annotations like [music]',
-    'settings.annotationsHint': 'Drops sound labels like [music], (applause) or ♪ … ♪',
+    'settings.annotationsHint': 'Drops sound labels like [music], (applause) or ♪\u00A0…\u00A0♪',
     'settings.regexFiltersHint': 'Your own patterns, applied in order after the annotations',
     'settings.regexFilters': 'Custom regex filters',
     'settings.cleanHint': 'Applies to the saved or copied text, line by line',
