@@ -497,7 +497,7 @@ export function openSettingsModal() {
     const listWrap = make('div', 'position: relative;');
     const filterList = make('div', `display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; border: 1px solid ${c.border}; border-radius: 8px; padding: 8px 18px 8px 8px; background: rgba(128,128,128,.05); scrollbar-width: none;`);
     filterList.id = 'yt-sub-filter-list';
-    const filterThumb = make('div', 'position: absolute; right: 5px; width: 5px; border-radius: 3px; background: #999; pointer-events: none; display: none;');
+    const filterThumb = make('div', 'position: absolute; right: 4px; width: 8px; border-radius: 4px; background: #999; cursor: grab; opacity: .8; display: none;');
     listWrap.append(filterList, filterThumb);
     filterPage.appendChild(listWrap);
 
@@ -536,6 +536,29 @@ export function openSettingsModal() {
         filterThumb.style.top = (4 + top) + 'px';
     };
     filterList.addEventListener('scroll', updateScrollHint);
+
+    // The thumb is a real control, not just a cue: dragging it scrolls the list
+    // (the browser's own scrollbar is hidden, so without this there is none to grab).
+    let dragStart = null;
+    filterThumb.addEventListener('pointerdown', (e) => {
+        dragStart = { y: e.clientY, scrollTop: filterList.scrollTop };
+        filterThumb.setPointerCapture(e.pointerId);
+        filterThumb.style.cursor = 'grabbing';
+        e.preventDefault();
+    });
+    filterThumb.addEventListener('pointermove', (e) => {
+        if (!dragStart) return;
+        const maxTop = filterList.clientHeight - 8 - filterThumb.offsetHeight;
+        if (maxTop <= 0) return;
+        const ratio = (filterList.scrollHeight - filterList.clientHeight) / maxTop;
+        filterList.scrollTop = dragStart.scrollTop + (e.clientY - dragStart.y) * ratio;
+    });
+    const endDrag = () => {
+        dragStart = null;
+        filterThumb.style.cursor = 'grab';
+    };
+    filterThumb.addEventListener('pointerup', endDrag);
+    filterThumb.addEventListener('pointercancel', endDrag);
 
     const renderFilterList = () => {
         filterList.textContent = '';
