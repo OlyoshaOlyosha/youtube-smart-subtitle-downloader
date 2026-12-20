@@ -451,6 +451,8 @@ export function openSettingsModal() {
         categoryBox.style.opacity = config.sbEnabled ? '1' : '.45';
         categoryLine.appendChild(categoryBox);
         categoryLine.appendChild(make('span', 'font-size: 13px;', t('sb.cat.' + category)));
+        // Native hover hint with what the category actually means.
+        categoryLine.title = t('sb.desc.' + category);
         categoryGrid.appendChild(categoryLine);
     }
     sbCard.appendChild(categoryGrid);

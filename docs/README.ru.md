@@ -32,10 +32,12 @@ Tampermonkey-юзерскрипт, который добавляет на YouTub
 
 [![Установить](https://img.shields.io/badge/Install-Tampermonkey-green.svg?style=flat-square)](https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/dist/youtube-smart-subtitle-downloader.user.js)
 
-1. Установите [Tampermonkey](https://www.tampermonkey.net/) (или другой менеджер юзерскриптов) в браузер.
+1. Установите [Tampermonkey](https://www.tampermonkey.net/) или [Violentmonkey](https://violentmonkey.github.io/) в браузер - один менеджер, не оба сразу.
 2. Откройте файл скрипта и подтвердите установку:
 
    https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/dist/youtube-smart-subtitle-downloader.user.js
+
+> **После установки или обновления сделайте жёсткую перезагрузку страницы YouTube: Ctrl+Shift+R (на Mac Cmd+Shift+R).** Обычная перезагрузка или кнопка перезагрузки в плеере может оставить старую версию из кэша - новый скрипт гарантированно появится только после жёсткой перезагрузки.
 
 По этому же URL Tampermonkey проверяет обновления.
 

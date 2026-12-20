@@ -32,10 +32,12 @@ Funktioniert bei normalen Videos und Shorts.
 
 [![Install](https://img.shields.io/badge/Install-Tampermonkey-green.svg)](https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/dist/youtube-smart-subtitle-downloader.user.js)
 
-1. Installiere [Tampermonkey](https://www.tampermonkey.net/) (oder einen anderen Userscript-Manager) in deinem Browser.
+1. Installiere [Tampermonkey](https://www.tampermonkey.net/) oder [Violentmonkey](https://violentmonkey.github.io/) in deinem Browser - nur einen Manager, nicht beide.
 2. Öffne die Skriptdatei und bestätige die Installation:
 
    https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/dist/youtube-smart-subtitle-downloader.user.js
+
+> **Nach der Installation oder einem Update die YouTube-Seite hart neu laden: Ctrl+Shift+R (auf dem Mac Cmd+Shift+R).** Ein normales Neuladen oder der Reload-Knopf im Player kann die alte Version aus dem Cache behalten - nur ein hartes Neuladen garantiert das neue Skript.
 
 Tampermonkey prüft dieselbe URL auf Aktualisierungen.
 

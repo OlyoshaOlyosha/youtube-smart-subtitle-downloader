@@ -32,10 +32,12 @@ YouTube पर सबटाइटल पैनल जोड़ने वाल�
 
 [![Install](https://img.shields.io/badge/Install-Tampermonkey-green.svg)](https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/dist/youtube-smart-subtitle-downloader.user.js)
 
-1. अपने ब्राउज़र में [Tampermonkey](https://www.tampermonkey.net/) (या कोई दूसरा userscript मैनेजर) इंस्टॉल करें।
+1. अपने ब्राउज़र में [Tampermonkey](https://www.tampermonkey.net/) या [Violentmonkey](https://violentmonkey.github.io/) इंस्टॉल करें - एक ही मैनेजर, दोनों नहीं।
 2. स्क्रिप्ट फ़ाइल खोलें और इंस्टॉल की पुष्टि करें:
 
    https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/dist/youtube-smart-subtitle-downloader.user.js
+
+> **इंस्टॉल या अपडेट के बाद YouTube पेज को हार्ड-रीलोड करें: Ctrl+Shift+R (Mac पर Cmd+Shift+R)।** सामान्य रीलोड या प्लेयर का रीलोड बटन पुराना वर्ज़न कैश से रख सकता है - नया स्क्रिप्ट सिर्फ़ हार्ड रीलोड से पक्का दिखेगा।
 
 Tampermonkey अपडेट के लिए उसी URL की जाँच करता है।
 

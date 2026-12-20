@@ -81,15 +81,25 @@
     "notify.copySubsFailed": "Could not copy the subtitles",
     "settings.sbHint": "Skip SponsorBlock segments when downloading (native captions only)",
     "sb.cat.sponsor": "Sponsor",
-    "sb.cat.selfpromo": "Self-promotion",
-    "sb.cat.exclusive_access": "Exclusive access",
-    "sb.cat.interaction": "Interaction",
-    "sb.cat.intro": "Intro",
-    "sb.cat.outro": "Outro",
-    "sb.cat.preview": "Preview",
-    "sb.cat.hook": "Hook",
-    "sb.cat.filler": "Filler",
-    "sb.cat.music_offtopic": "Music off-topic"
+    "sb.cat.selfpromo": "Unpaid/Self Promotion",
+    "sb.cat.exclusive_access": "Exclusive Access",
+    "sb.cat.interaction": "Interaction Reminder (Subscribe)",
+    "sb.cat.intro": "Intermission/Intro Animation",
+    "sb.cat.outro": "Endcards/Credits",
+    "sb.cat.preview": "Preview/Recap",
+    "sb.cat.hook": "Hook/Greetings",
+    "sb.cat.filler": "Tangents/Jokes",
+    "sb.cat.music_offtopic": "Music: Non-Music Section",
+    "sb.desc.sponsor": "Paid ads and sponsor deals",
+    "sb.desc.selfpromo": "Promotion of the creator's own stuff",
+    "sb.desc.exclusive_access": "Showcase of free or sponsored access",
+    "sb.desc.interaction": "Asks to like, subscribe or turn on notifications",
+    "sb.desc.intro": "Intro animation without real content",
+    "sb.desc.outro": "Credits and end screen",
+    "sb.desc.preview": "Recap or preview of what comes next",
+    "sb.desc.hook": "Greeting and hook",
+    "sb.desc.filler": "Jokes and tangents not needed for the point",
+    "sb.desc.music_offtopic": "Non-music part of a music video"
   };
 
   // src/locales/ru.js
@@ -141,15 +151,25 @@
     "notify.copySubsFailed": "Не удалось скопировать субтитры",
     "settings.sbHint": "Пропускать сегменты SponsorBlock при скачивании (только родные субтитры)",
     "sb.cat.sponsor": "Спонсор",
-    "sb.cat.selfpromo": "Самореклама",
-    "sb.cat.exclusive_access": "Эксклюзив",
-    "sb.cat.interaction": "Взаимодействие",
-    "sb.cat.intro": "Интро",
-    "sb.cat.outro": "Аутро",
-    "sb.cat.preview": "Превью",
-    "sb.cat.hook": "Хук",
-    "sb.cat.filler": "Фиоллер",
-    "sb.cat.music_offtopic": "Музыка"
+    "sb.cat.selfpromo": "Безвозмездная или самореклама",
+    "sb.cat.exclusive_access": "Эксклюзивный доступ",
+    "sb.cat.interaction": "Напоминание о взаимодействии (подписка)",
+    "sb.cat.intro": "Пауза/интро",
+    "sb.cat.outro": "Конечная заставка/титры",
+    "sb.cat.preview": "Предпросмотр/краткое содержание",
+    "sb.cat.hook": "Завязка/приветствие",
+    "sb.cat.filler": "Отвлечённые темы/шутки",
+    "sb.cat.music_offtopic": "Музыка: Сегмент без музыки",
+    "sb.desc.sponsor": "Платная реклама и спонсорские интеграции",
+    "sb.desc.selfpromo": "Реклама своих товаров, канала, мерча",
+    "sb.desc.exclusive_access": "Демонстрация бесплатного или субсидированного доступа",
+    "sb.desc.interaction": "Просьбы лайкнуть, подписаться, включить уведомления",
+    "sb.desc.intro": "Вступление без полезного содержания",
+    "sb.desc.outro": "Титры и конечная заставка",
+    "sb.desc.preview": "Повтор или предпросмотр будущих моментов",
+    "sb.desc.hook": "Приветствие и завязка",
+    "sb.desc.filler": "Шутки и отвлечения, без которых смысл понятен",
+    "sb.desc.music_offtopic": "Фрагмент клипа без музыки"
   };
 
   // src/locales/es.js
@@ -200,16 +220,26 @@
     "notify.copiedSubs": "Subtítulos copiados al portapapeles",
     "notify.copySubsFailed": "No se pudieron copiar los subtítulos",
     "settings.sbHint": "Omitir segmentos de SponsorBlock al descargar (solo subtítulos nativos)",
-    "sb.cat.sponsor": "Patrocinio",
-    "sb.cat.selfpromo": "Autopromoción",
-    "sb.cat.exclusive_access": "Acceso exclusivo",
-    "sb.cat.interaction": "Interacción",
-    "sb.cat.intro": "Intro",
-    "sb.cat.outro": "Outro",
-    "sb.cat.preview": "Vista previa",
-    "sb.cat.hook": "Gancho",
-    "sb.cat.filler": "Relleno",
-    "sb.cat.music_offtopic": "Música fuera de tema"
+    "sb.cat.sponsor": "Patrocinador",
+    "sb.cat.selfpromo": "Promoción Propia/No Remunerada",
+    "sb.cat.exclusive_access": "Acceso Exclusivo",
+    "sb.cat.interaction": "Recordatorio de Interacción (Suscribir)",
+    "sb.cat.intro": "Intermisión/Animación de Introducción",
+    "sb.cat.outro": "Tarjetas/Créditos",
+    "sb.cat.preview": "Vista previa/Recapitulación",
+    "sb.cat.hook": "Gancho/Saludos",
+    "sb.cat.filler": "Desvíos/Bromas",
+    "sb.cat.music_offtopic": "Música: Sección sin musica",
+    "sb.desc.sponsor": "Anuncios pagados y patrocinios",
+    "sb.desc.selfpromo": "Promoción de lo propio del creador",
+    "sb.desc.exclusive_access": "Muestra de acceso gratuito o patrocinado",
+    "sb.desc.interaction": "Peticiones de like, suscripción o campana",
+    "sb.desc.intro": "Introducción sin contenido real",
+    "sb.desc.outro": "Créditos y pantalla final",
+    "sb.desc.preview": "Resumen o avance de lo que viene",
+    "sb.desc.hook": "Saludo y gancho",
+    "sb.desc.filler": "Chistes y desvíos sin valor para el tema",
+    "sb.desc.music_offtopic": "Parte no musical de un videoclip"
   };
 
   // src/locales/pt.js
@@ -260,16 +290,26 @@
     "notify.copiedSubs": "Legendas copiadas para a área de transferência",
     "notify.copySubsFailed": "Não foi possível copiar as legendas",
     "settings.sbHint": "Pular segmentos do SponsorBlock ao baixar (somente legendas nativas)",
-    "sb.cat.sponsor": "Patrocínio",
-    "sb.cat.selfpromo": "Autopromoção",
+    "sb.cat.sponsor": "Patrocinador",
+    "sb.cat.selfpromo": "Não-pago/Autopromoção",
     "sb.cat.exclusive_access": "Acesso exclusivo",
-    "sb.cat.interaction": "Interação",
-    "sb.cat.intro": "Intro",
-    "sb.cat.outro": "Outro",
-    "sb.cat.preview": "Prévia",
-    "sb.cat.hook": "Gancho",
-    "sb.cat.filler": "Enchimento",
-    "sb.cat.music_offtopic": "Música fora do tema"
+    "sb.cat.interaction": "Lembrete de interação (inscrever-se)",
+    "sb.cat.intro": "Intervalo/Vinheta de abertura",
+    "sb.cat.outro": "Finalização/Créditos",
+    "sb.cat.preview": "Prévia/Recapitulação",
+    "sb.cat.hook": "Gancho/Saudações",
+    "sb.cat.filler": "Enrolação/Piadas",
+    "sb.cat.music_offtopic": "Música: trecho sem música",
+    "sb.desc.sponsor": "Anúncios pagos e patrocínios",
+    "sb.desc.selfpromo": "Promoção do próprio criador",
+    "sb.desc.exclusive_access": "Demonstração de acesso gratuito ou patrocinado",
+    "sb.desc.interaction": "Pedidos de like, inscrição ou sino",
+    "sb.desc.intro": "Introdução sem conteúdo real",
+    "sb.desc.outro": "Créditos e tela final",
+    "sb.desc.preview": "Recapitulação ou prévia do que vem",
+    "sb.desc.hook": "Saudação e gancho",
+    "sb.desc.filler": "Piadas e desvios sem importância para o tema",
+    "sb.desc.music_offtopic": "Parte sem música de um clipe"
   };
 
   // src/locales/hi.js
@@ -320,16 +360,26 @@
     "notify.copiedSubs": "सबटाइटल क्लिपबोर्ड पर कॉपी हो गए",
     "notify.copySubsFailed": "सबटाइटल कॉपी नहीं हो सके",
     "settings.sbHint": "डाउनलोड करते समय SponsorBlock सेगमेंट छोड़ें (केवल मूल सबटाइटल)",
-    "sb.cat.sponsor": "स्पॉन्सर",
-    "sb.cat.selfpromo": "स्व-प्रचार",
-    "sb.cat.exclusive_access": "विशेष एक्सेस",
-    "sb.cat.interaction": "इंटरैक्शन",
-    "sb.cat.intro": "इंट्रो",
-    "sb.cat.outro": "आउट्रो",
-    "sb.cat.preview": "प्रीव्यू",
-    "sb.cat.hook": "हुक",
-    "sb.cat.filler": "भराव",
-    "sb.cat.music_offtopic": "असंबद्ध संगीत"
+    "sb.cat.sponsor": "प्रायोजक",
+    "sb.cat.selfpromo": "अवैतनिक/स्व-प्रचार",
+    "sb.cat.exclusive_access": "विशेष पहुँच",
+    "sb.cat.interaction": "इंटरैक्शन अनुस्मारक (सब्सक्राइब)",
+    "sb.cat.intro": "अंतराल/इंट्रो एनिमेशन",
+    "sb.cat.outro": "एंडकार्ड/क्रेडिट",
+    "sb.cat.preview": "पूर्वावलोकन/पुनर्कथन",
+    "sb.cat.hook": "हुक/अभिवादन",
+    "sb.cat.filler": "अप्रासंगिक विषय/चुटकुले",
+    "sb.cat.music_offtopic": "संगीत: गैर-संगीत अनुभाग",
+    "sb.desc.sponsor": "पेड विज्ञापन और प्रायोजक समझौते",
+    "sb.desc.selfpromo": "क्रिएटर के अपने सामान का प्रचार",
+    "sb.desc.exclusive_access": "मुफ़्त या प्रायोजित पहुँच का प्रदर्शन",
+    "sb.desc.interaction": "लाइक, सब्सक्राइब या बेल के लिए अनुरोध",
+    "sb.desc.intro": "बिना असली सामग्री का इंट्रो",
+    "sb.desc.outro": "क्रेडिट और अंतिम स्क्रीन",
+    "sb.desc.preview": "आगे आने वाले हिस्सों का सार या झलक",
+    "sb.desc.hook": "अभिवादन और हुक",
+    "sb.desc.filler": "मज़ाक और भटकाव जो विषय के लिए ज़रूरी नहीं",
+    "sb.desc.music_offtopic": "म्यूज़िक वीडियो का गैर-म्यूज़िक हिस्सा"
   };
 
   // src/locales/id.js
@@ -381,15 +431,25 @@
     "notify.copySubsFailed": "Gagal menyalin subtitle",
     "settings.sbHint": "Lewati segmen SponsorBlock saat mengunduh (hanya subtitle asli)",
     "sb.cat.sponsor": "Sponsor",
-    "sb.cat.selfpromo": "Promosi diri",
-    "sb.cat.exclusive_access": "Akses eksklusif",
-    "sb.cat.interaction": "Interaksi",
-    "sb.cat.intro": "Intro",
-    "sb.cat.outro": "Outro",
-    "sb.cat.preview": "Pratinjau",
-    "sb.cat.hook": "Hook",
-    "sb.cat.filler": "Pengisi",
-    "sb.cat.music_offtopic": "Musik di luar topik"
+    "sb.cat.selfpromo": "Promosi Diri Sendiri/Tidak Dibayar",
+    "sb.cat.exclusive_access": "Akses Eksklusif",
+    "sb.cat.interaction": "Pengingat Interaksi (Berlangganan)",
+    "sb.cat.intro": "Jeda/Animasi Intro",
+    "sb.cat.outro": "Kartu Akhir/Kredit",
+    "sb.cat.preview": "Preview/Recap",
+    "sb.cat.hook": "Hook/Greetings",
+    "sb.cat.filler": "Candaan atau bagian yang menyimpang dari isi cerita",
+    "sb.cat.music_offtopic": "Musik: Bagian Non-Musik",
+    "sb.desc.sponsor": "Iklan berbayar dan kerja sama sponsor",
+    "sb.desc.selfpromo": "Promosi barang milik kreator sendiri",
+    "sb.desc.exclusive_access": "Demo akses gratis atau bersponsor",
+    "sb.desc.interaction": "Permintaan like, subscribe, atau lonceng",
+    "sb.desc.intro": "Intro tanpa isi sungguhan",
+    "sb.desc.outro": "Kredit dan layar akhir",
+    "sb.desc.preview": "Rangkuman atau cuplikan yang akan datang",
+    "sb.desc.hook": "Sapaan dan pembuka",
+    "sb.desc.filler": "Lelucon dan sisipan yang tak perlu untuk topik",
+    "sb.desc.music_offtopic": "Bagian non-musik dari video musik"
   };
 
   // src/locales/de.js
@@ -441,15 +501,25 @@
     "notify.copySubsFailed": "Untertitel konnten nicht kopiert werden",
     "settings.sbHint": "SponsorBlock-Abschnitte beim Herunterladen überspringen (nur native Untertitel)",
     "sb.cat.sponsor": "Sponsor",
-    "sb.cat.selfpromo": "Eigenwerbung",
-    "sb.cat.exclusive_access": "Exklusiver Zugang",
-    "sb.cat.interaction": "Interaktion",
-    "sb.cat.intro": "Intro",
-    "sb.cat.outro": "Outro",
-    "sb.cat.preview": "Vorschau",
-    "sb.cat.hook": "Hook",
-    "sb.cat.filler": "Füller",
-    "sb.cat.music_offtopic": "Musik off-topic"
+    "sb.cat.selfpromo": "Unbezahlt/Eigenwerbung",
+    "sb.cat.exclusive_access": "Exklusiver Zugriff",
+    "sb.cat.interaction": "Interaktions-Erinnerung (Abonnieren usw.)",
+    "sb.cat.intro": "Unterbrechung/Intro-Animation",
+    "sb.cat.outro": "Endkarten/Quellen/Anerkennungen",
+    "sb.cat.preview": "Vorschau/Rückblick",
+    "sb.cat.hook": "Hook/Begrüßungen",
+    "sb.cat.filler": "Nebensachen/Witze",
+    "sb.cat.music_offtopic": "Musik: Nicht-Musik-Abschnitt",
+    "sb.desc.sponsor": "Bezahlte Werbung und Sponsorings",
+    "sb.desc.selfpromo": "Werbung für eigene Produkte oder den Kanal",
+    "sb.desc.exclusive_access": "Vorstellung von kostenlosem oder gesponsertem Zugang",
+    "sb.desc.interaction": "Bitten um Like, Abo oder Glocke",
+    "sb.desc.intro": "Intro ohne echten Inhalt",
+    "sb.desc.outro": "Abspann und Endkarten",
+    "sb.desc.preview": "Rückblick oder Vorschau auf Kommendes",
+    "sb.desc.hook": "Begrüßung und Einstieg",
+    "sb.desc.filler": "Witze und Abschweifungen ohne Wert fürs Thema",
+    "sb.desc.music_offtopic": "Nicht-musikalischer Teil eines Musikvideos"
   };
 
   // src/locales/fr.js
@@ -500,16 +570,26 @@
     "notify.copiedSubs": "Sous-titres copiés dans le presse-papiers",
     "notify.copySubsFailed": "Impossible de copier les sous-titres",
     "settings.sbHint": "Ignorer les segments SponsorBlock au téléchargement (sous-titres natifs uniquement)",
-    "sb.cat.sponsor": "Sponsor",
-    "sb.cat.selfpromo": "Auto-promotion",
+    "sb.cat.sponsor": "Message sponsorisé",
+    "sb.cat.selfpromo": "Non rémunéré/autopromotion",
     "sb.cat.exclusive_access": "Accès exclusif",
-    "sb.cat.interaction": "Interaction",
-    "sb.cat.intro": "Intro",
-    "sb.cat.outro": "Outro",
-    "sb.cat.preview": "Aperçu",
-    "sb.cat.hook": "Accroche",
-    "sb.cat.filler": "Remplissage",
-    "sb.cat.music_offtopic": "Musique hors sujet"
+    "sb.cat.interaction": "Rappel d'interaction (abonnement)",
+    "sb.cat.intro": "Entracte/Animation d'introduction",
+    "sb.cat.outro": "Écrans de fin/Crédits",
+    "sb.cat.preview": "Aperçu/Résumé",
+    "sb.cat.hook": "Accroche/Salutations",
+    "sb.cat.filler": "Digressions/Blagues",
+    "sb.cat.music_offtopic": "Musique : Segment non musical",
+    "sb.desc.sponsor": "Publicités payantes et partenariats",
+    "sb.desc.selfpromo": "Promotion de ses propres produits ou de sa chaîne",
+    "sb.desc.exclusive_access": "Présentation d'un accès gratuit ou sponsorisé",
+    "sb.desc.interaction": "Demandes de like, d'abonnement ou de cloche",
+    "sb.desc.intro": "Intro sans contenu réel",
+    "sb.desc.outro": "Générique et écran de fin",
+    "sb.desc.preview": "Résumé ou aperçu de la suite",
+    "sb.desc.hook": "Salutation et accroche",
+    "sb.desc.filler": "Blagues et digressions sans intérêt pour le sujet",
+    "sb.desc.music_offtopic": "Partie non musicale d'un clip"
   };
 
   // src/i18n.js
@@ -970,10 +1050,10 @@ ${line.text}`).join("\n\n");
     for (const value of Object.values(node)) collectSegments(value, out);
     return out;
   };
-  var findParams = (root) => {
-    if (!root || typeof root !== "object") return null;
-    if (root.getTranscriptEndpoint?.params) return root.getTranscriptEndpoint.params;
-    for (const value of Object.values(root)) {
+  var findParams = (root2) => {
+    if (!root2 || typeof root2 !== "object") return null;
+    if (root2.getTranscriptEndpoint?.params) return root2.getTranscriptEndpoint.params;
+    for (const value of Object.values(root2)) {
       const found = findParams(value);
       if (found) return found;
     }
@@ -1835,6 +1915,7 @@ ${text}`).join("\n\n");
       categoryBox.style.opacity = config.sbEnabled ? "1" : ".45";
       categoryLine.appendChild(categoryBox);
       categoryLine.appendChild(make("span", "font-size: 13px;", t("sb.cat." + category)));
+      categoryLine.title = t("sb.desc." + category);
       categoryGrid.appendChild(categoryLine);
     }
     sbCard.appendChild(categoryGrid);
@@ -1907,90 +1988,94 @@ ${text}`).join("\n\n");
   }
 
   // src/main.js
-  var safe = (label, fn) => {
-    try {
-      return fn();
-    } catch (e) {
-      logLine(`${label} failed: ${e.message}`);
-      showToast(`${label} failed: ${e.message}`);
-    }
-  };
-  installInterceptors();
-  setVotChangeHandler(() => {
-    if (state.uiContainer) renderUI();
-  });
-  GM_registerMenuCommand(t("settings.menu"), () => safe("settings", openSettingsModal));
-  var shortsObserver = null;
-  var shortsDebounce = null;
-  var lastShortsId = null;
-  function handleShortsMutation() {
-    if (!isShortsPage()) return;
-    const currentId = getCurrentVideoId();
-    if (!currentId) return;
-    const itemsExist = !!document.querySelector("ytd-structured-description-content-renderer #items");
-    if (currentId !== lastShortsId) {
-      lastShortsId = currentId;
-      if (state.uiContainer) {
-        state.uiContainer.remove();
-        state.uiContainer = null;
+  var GUARD_ATTR = "ytSubLoaded";
+  var root = document.documentElement;
+  var alreadyLoaded = root ? root.dataset[GUARD_ATTR] === "1" : false;
+  if (root && !alreadyLoaded) root.dataset[GUARD_ATTR] = "1";
+  if (!alreadyLoaded) {
+    let handleShortsMutation = function() {
+      if (!isShortsPage()) return;
+      const currentId = getCurrentVideoId();
+      if (!currentId) return;
+      const itemsExist = !!document.querySelector("ytd-structured-description-content-renderer #items");
+      if (currentId !== lastShortsId) {
+        lastShortsId = currentId;
+        if (state.uiContainer) {
+          state.uiContainer.remove();
+          state.uiContainer = null;
+        }
+        state.votCaptions = [];
+        config.expanded = false;
+        let attempts = 0;
+        const tryFetch = () => {
+          if (!isShortsPage() || getCurrentVideoId() !== currentId) return;
+          const resp = getPlayerResponse();
+          if (resp && (!resp.videoDetails || resp.videoDetails.videoId === currentId) && resp.captions) {
+            fetchNativeCaptions();
+            if (document.querySelector("ytd-structured-description-content-renderer #items")) {
+              renderUI();
+            }
+          } else if (attempts++ < 15) {
+            setTimeout(tryFetch, 300);
+          }
+        };
+        tryFetch();
+      } else if (itemsExist && !document.getElementById("yt-smart-sub-ui")) {
+        fetchNativeCaptions();
+        renderUI();
       }
+    }, observeShortsNavigation = function() {
+      if (!isShortsPage()) {
+        if (shortsObserver) {
+          shortsObserver.disconnect();
+          shortsObserver = null;
+        }
+        return;
+      }
+      if (shortsObserver) return;
+      shortsObserver = new MutationObserver(() => {
+        clearTimeout(shortsDebounce);
+        shortsDebounce = setTimeout(handleShortsMutation, 200);
+      });
+      shortsObserver.observe(document.body, { childList: true, subtree: true });
+      handleShortsMutation();
+    }, init = function() {
+      clearTimedTextUrls();
+      clearTranscriptRequest();
+      setTimeout(() => {
+        safe("captions", fetchNativeCaptions);
+        safe("ui", renderUI);
+        observeShortsNavigation();
+      }, 1500);
+    };
+    const safe = (label, fn) => {
+      try {
+        return fn();
+      } catch (e) {
+        logLine(`${label} failed: ${e.message}`);
+        showToast(`${label} failed: ${e.message}`);
+      }
+    };
+    installInterceptors();
+    setVotChangeHandler(() => {
+      if (state.uiContainer) renderUI();
+    });
+    GM_registerMenuCommand(t("settings.menu"), () => safe("settings", openSettingsModal));
+    let shortsObserver = null;
+    let shortsDebounce = null;
+    let lastShortsId = null;
+    document.addEventListener("yt-navigate-finish", () => {
+      if (state.uiContainer) state.uiContainer.remove();
+      state.uiContainer = null;
       state.votCaptions = [];
       config.expanded = false;
-      let attempts = 0;
-      const tryFetch = () => {
-        if (!isShortsPage() || getCurrentVideoId() !== currentId) return;
-        const resp = getPlayerResponse();
-        if (resp && (!resp.videoDetails || resp.videoDetails.videoId === currentId) && resp.captions) {
-          fetchNativeCaptions();
-          if (document.querySelector("ytd-structured-description-content-renderer #items")) {
-            renderUI();
-          }
-        } else if (attempts++ < 15) {
-          setTimeout(tryFetch, 300);
-        }
-      };
-      tryFetch();
-    } else if (itemsExist && !document.getElementById("yt-smart-sub-ui")) {
-      fetchNativeCaptions();
-      renderUI();
-    }
-  }
-  function observeShortsNavigation() {
-    if (!isShortsPage()) {
+      lastShortsId = null;
       if (shortsObserver) {
         shortsObserver.disconnect();
         shortsObserver = null;
       }
-      return;
-    }
-    if (shortsObserver) return;
-    shortsObserver = new MutationObserver(() => {
-      clearTimeout(shortsDebounce);
-      shortsDebounce = setTimeout(handleShortsMutation, 200);
+      init();
     });
-    shortsObserver.observe(document.body, { childList: true, subtree: true });
-    handleShortsMutation();
+    window.addEventListener("load", init);
   }
-  function init() {
-    clearTimedTextUrls();
-    clearTranscriptRequest();
-    setTimeout(() => {
-      safe("captions", fetchNativeCaptions);
-      safe("ui", renderUI);
-      observeShortsNavigation();
-    }, 1500);
-  }
-  document.addEventListener("yt-navigate-finish", () => {
-    if (state.uiContainer) state.uiContainer.remove();
-    state.uiContainer = null;
-    state.votCaptions = [];
-    config.expanded = false;
-    lastShortsId = null;
-    if (shortsObserver) {
-      shortsObserver.disconnect();
-      shortsObserver = null;
-    }
-    init();
-  });
-  window.addEventListener("load", init);
 })();

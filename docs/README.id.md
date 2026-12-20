@@ -32,10 +32,12 @@ Berfungsi di video biasa dan Shorts.
 
 [![Install](https://img.shields.io/badge/Install-Tampermonkey-green.svg)](https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/dist/youtube-smart-subtitle-downloader.user.js)
 
-1. Pasang [Tampermonkey](https://www.tampermonkey.net/) (atau manajer userscript lain) di browser Anda.
+1. Pasang [Tampermonkey](https://www.tampermonkey.net/) atau [Violentmonkey](https://violentmonkey.github.io/) di browser Anda - satu manajer saja, jangan keduanya.
 2. Buka berkas skrip dan konfirmasi pemasangan:
 
    https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/dist/youtube-smart-subtitle-downloader.user.js
+
+> **Setelah memasang atau memperbarui, lakukan hard reload halaman YouTube: Ctrl+Shift+R (Cmd+Shift+R di Mac).** Reload biasa atau tombol reload di player bisa menyisakan versi lama di cache - hanya hard reload yang menjamin skrip baru.
 
 Tampermonkey memeriksa URL yang sama untuk pembaruan.
 
