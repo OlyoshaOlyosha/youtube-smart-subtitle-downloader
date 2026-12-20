@@ -472,6 +472,7 @@ export function openSettingsModal() {
                 const input = make('input', `flex: 1 1 auto; min-width: 0; box-sizing: border-box; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 6px; padding: 4px 6px; font: 12px Roboto, sans-serif;`);
                 input.placeholder = t('settings.customFilterPlaceholder');
                 input.value = entry.pattern;
+                input.dataset.id = entry.id;
                 input.oninput = () => {
                     entry.pattern = input.value;
                     let valid = true;
@@ -521,12 +522,6 @@ export function openSettingsModal() {
             }
             filterList.appendChild(box);
         }
-        // One empty regex row at a time: more would only grow the card with
-        // identical unconfigured rows.
-        const hasEmpty = config.filters.some(f => f.kind === 'regex' && !f.pattern);
-        addFilterBtn.disabled = hasEmpty;
-        addFilterBtn.style.opacity = hasEmpty ? '.45' : '1';
-        addFilterBtn.style.cursor = hasEmpty ? 'default' : 'pointer';
     };
 
     const addFilterBtn = make('button', `display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; background: none; border: 1px dashed ${c.controlBorder}; color: ${c.controlText}; border-radius: 8px; padding: 5px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`);
@@ -534,6 +529,14 @@ export function openSettingsModal() {
     if (plusIcon) addFilterBtn.appendChild(plusIcon);
     addFilterBtn.appendChild(make('span', '', t('settings.addFilter')));
     addFilterBtn.onclick = () => {
+        // An empty regex row already waits for input: focus it instead of
+        // piling up identical rows. Checked at click time - a disabled flag
+        // went stale because typing does not re-render the list.
+        const empty = config.filters.find(f => f.kind === 'regex' && !f.pattern);
+        if (empty) {
+            filterList.querySelector(`input[data-id="${empty.id}"]`)?.focus();
+            return;
+        }
         config.filters.push({ id: nextFilterId(config.filters), kind: 'regex', pattern: '', mode: 'match', enabled: true });
         saveList();
         renderFilterList();
