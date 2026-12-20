@@ -62,6 +62,12 @@ const ICONS = {
             ['path', { d: 'M22 3H2l8 9.46V19l4 2v-8.54L22 3z' }]
         ]
     },
+    arrowLeft: {
+        shapes: [
+            ['path', { d: 'm12 19-7-7 7-7' }],
+            ['path', { d: 'M19 12H5' }]
+        ]
+    },
     trash: {
         shapes: [
             ['path', { d: 'M3 6h18' }],

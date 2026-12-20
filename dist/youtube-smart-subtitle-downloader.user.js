@@ -1720,6 +1720,12 @@ ${p.text}`).join("\n\n");
         ["path", { d: "M22 3H2l8 9.46V19l4 2v-8.54L22 3z" }]
       ]
     },
+    arrowLeft: {
+      shapes: [
+        ["path", { d: "m12 19-7-7 7-7" }],
+        ["path", { d: "M19 12H5" }]
+      ]
+    },
     trash: {
       shapes: [
         ["path", { d: "M3 6h18" }],
@@ -2105,7 +2111,9 @@ ${text}`).join("\n\n");
       return node;
     };
     const header = make("div", "display: flex; align-items: center; gap: 10px;");
-    const backBtn = make("button", `display: none; align-items: center; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 7px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`, "←");
+    const backBtn = make("button", `display: none; align-items: center; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 7px 9px; cursor: pointer;`, null);
+    const backIcon = createIcon("arrowLeft", 16);
+    if (backIcon) backBtn.appendChild(backIcon);
     backBtn.id = "yt-sub-filters-back";
     backBtn.title = t("settings.back");
     const headerTitle = make("h2", "margin: 0; flex: 1 1 auto; font-size: 17px; font-weight: 500;");
@@ -2196,17 +2204,14 @@ ${text}`).join("\n\n");
     textCard.appendChild(summaryLine);
     const filterPage = make("div", "display: none;");
     filterPage.appendChild(make("div", `font-size: 12px; color: ${c.subtle}; margin: 8px 0 10px;`, t("settings.cleanHint")));
-    const filterList = make("div", `display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: scroll; border: 1px solid ${c.border}; border-radius: 8px; padding: 8px; background: rgba(128,128,128,.05);`);
-    if (navigator.userAgent.includes("Firefox")) {
-      filterList.style.scrollbarWidth = "thin";
-      filterList.style.scrollbarColor = "#999 rgba(128,128,128,.18)";
-    }
+    const listWrap = make("div", "position: relative;");
+    const filterList = make("div", `display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; border: 1px solid ${c.border}; border-radius: 8px; padding: 8px 18px 8px 8px; background: rgba(128,128,128,.05); scrollbar-width: none;`);
     filterList.id = "yt-sub-filter-list";
-    filterPage.appendChild(filterList);
+    const filterThumb = make("div", "position: absolute; right: 5px; width: 5px; border-radius: 3px; background: #999; pointer-events: none; display: none;");
+    listWrap.append(filterList, filterThumb);
+    filterPage.appendChild(listWrap);
     const scrollStyle = make("style");
-    scrollStyle.textContent = `#yt-sub-filter-list::-webkit-scrollbar { width: 12px; }
-#yt-sub-filter-list::-webkit-scrollbar-track { background: rgba(128,128,128,.18); border-radius: 6px; }
-#yt-sub-filter-list::-webkit-scrollbar-thumb { background: #999; border-radius: 6px; border: 2px solid transparent; background-clip: padding-box; }`;
+    scrollStyle.textContent = `#yt-sub-filter-list::-webkit-scrollbar { display: none; }`;
     modal.appendChild(scrollStyle);
     const saveList = () => saveFilters(config.filters.map((entry) => ({ ...entry })));
     const trashButton = (action) => {
@@ -2220,6 +2225,17 @@ ${text}`).join("\n\n");
       const overflowing = filterList.scrollHeight > filterList.clientHeight + 1;
       const atBottom = filterList.scrollTop + filterList.clientHeight >= filterList.scrollHeight - 1;
       filterList.style.boxShadow = overflowing && !atBottom ? "inset 0 -20px 14px -14px rgba(0,0,0,.35)" : "none";
+      if (!overflowing) {
+        filterThumb.style.display = "none";
+        return;
+      }
+      const track = filterList.clientHeight - 8;
+      const thumbHeight = Math.max(20, Math.round(track * filterList.clientHeight / filterList.scrollHeight));
+      const maxTop = track - thumbHeight;
+      const top = maxTop * (filterList.scrollTop / (filterList.scrollHeight - filterList.clientHeight));
+      filterThumb.style.display = "block";
+      filterThumb.style.height = thumbHeight + "px";
+      filterThumb.style.top = 4 + top + "px";
     };
     filterList.addEventListener("scroll", updateScrollHint);
     const renderFilterList = () => {
@@ -2281,7 +2297,7 @@ ${text}`).join("\n\n");
       updateScrollHint();
     };
     const addFilterBtn = make("button", `display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; background: none; border: 1px dashed ${c.controlBorder}; color: ${c.controlText}; border-radius: 8px; padding: 5px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`);
-    const plusIcon = createIcon("plus", 13);
+    const plusIcon = createIcon("plus", 16);
     if (plusIcon) addFilterBtn.appendChild(plusIcon);
     addFilterBtn.appendChild(make("span", "", t("settings.addFilter")));
     addFilterBtn.onclick = () => {

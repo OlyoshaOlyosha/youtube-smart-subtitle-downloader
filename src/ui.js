@@ -379,7 +379,9 @@ export function openSettingsModal() {
     // The filter page is a sub-page of the same modal: the header keeps the
     // title as a breadcrumb ("Settings > Text cleanup") so nothing vanishes,
     // the back arrow leads to the parent, and the X still closes everything.
-    const backBtn = make('button', `display: none; align-items: center; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 7px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`, '←');
+    const backBtn = make('button', `display: none; align-items: center; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 7px 9px; cursor: pointer;`, null);
+    const backIcon = createIcon('arrowLeft', 16);
+    if (backIcon) backBtn.appendChild(backIcon);
     backBtn.id = 'yt-sub-filters-back';
     backBtn.title = t('settings.back');
     const headerTitle = make('h2', 'margin: 0; flex: 1 1 auto; font-size: 17px; font-weight: 500;');
@@ -489,26 +491,19 @@ export function openSettingsModal() {
     const filterPage = make('div', 'display: none;');
     filterPage.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 8px 0 10px;`, t('settings.cleanHint')));
 
-    // overflow-y: scroll keeps the track visible even with few filters - the
-    // scrollbar is the only affordance saying the list can get longer.
-    // No scrollbar-width/scrollbar-color for Chrome: when they are set, Chrome
-    // ignores the ::-webkit-scrollbar styling below and draws its own thin
-    // scrollbar, which is what made it invisible. Firefox ignores the webkit
-    // rules entirely, so there it gets an explicit colored thin scrollbar.
-    const filterList = make('div', `display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: scroll; border: 1px solid ${c.border}; border-radius: 8px; padding: 8px; background: rgba(128,128,128,.05);`);
-    if (navigator.userAgent.includes('Firefox')) {
-        filterList.style.scrollbarWidth = 'thin';
-        filterList.style.scrollbarColor = '#999 rgba(128,128,128,.18)';
-    }
+    // The scrollbar is drawn by us (a thumb div below) instead of the browser's:
+    // Firefox's native scrollbar was invisible in the dark theme and Chrome's
+    // styling was inconsistent, so the cue now looks the same everywhere.
+    const listWrap = make('div', 'position: relative;');
+    const filterList = make('div', `display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; border: 1px solid ${c.border}; border-radius: 8px; padding: 8px 18px 8px 8px; background: rgba(128,128,128,.05); scrollbar-width: none;`);
     filterList.id = 'yt-sub-filter-list';
-    filterPage.appendChild(filterList);
+    const filterThumb = make('div', 'position: absolute; right: 5px; width: 5px; border-radius: 3px; background: #999; pointer-events: none; display: none;');
+    listWrap.append(filterList, filterThumb);
+    filterPage.appendChild(listWrap);
 
-    // A capped list with an unstyled scrollbar reads as a cut-off list; paint
-    // the thumb and track so the scroll is visible before the user tries it.
+    // Hide the native webkit scrollbar too - the thumb above replaces it.
     const scrollStyle = make('style');
-    scrollStyle.textContent = `#yt-sub-filter-list::-webkit-scrollbar { width: 12px; }
-#yt-sub-filter-list::-webkit-scrollbar-track { background: rgba(128,128,128,.18); border-radius: 6px; }
-#yt-sub-filter-list::-webkit-scrollbar-thumb { background: #999; border-radius: 6px; border: 2px solid transparent; background-clip: padding-box; }`;
+    scrollStyle.textContent = `#yt-sub-filter-list::-webkit-scrollbar { display: none; }`;
     modal.appendChild(scrollStyle);
 
     const saveList = () => saveFilters(config.filters.map(entry => ({ ...entry })));
@@ -521,12 +516,24 @@ export function openSettingsModal() {
         return node;
     };
 
-    // Shadow at the bottom edge while more rows are hidden below: a second
-    // cue next to the scrollbar for anyone who does not notice the thumb.
+    // Shadow at the bottom edge while more rows are hidden below, and the
+    // thumb of our own scrollbar.
     const updateScrollHint = () => {
         const overflowing = filterList.scrollHeight > filterList.clientHeight + 1;
         const atBottom = filterList.scrollTop + filterList.clientHeight >= filterList.scrollHeight - 1;
         filterList.style.boxShadow = overflowing && !atBottom ? 'inset 0 -20px 14px -14px rgba(0,0,0,.35)' : 'none';
+
+        if (!overflowing) {
+            filterThumb.style.display = 'none';
+            return;
+        }
+        const track = filterList.clientHeight - 8;
+        const thumbHeight = Math.max(20, Math.round(track * filterList.clientHeight / filterList.scrollHeight));
+        const maxTop = track - thumbHeight;
+        const top = maxTop * (filterList.scrollTop / (filterList.scrollHeight - filterList.clientHeight));
+        filterThumb.style.display = 'block';
+        filterThumb.style.height = thumbHeight + 'px';
+        filterThumb.style.top = (4 + top) + 'px';
     };
     filterList.addEventListener('scroll', updateScrollHint);
 
@@ -595,7 +602,7 @@ export function openSettingsModal() {
     };
 
     const addFilterBtn = make('button', `display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; background: none; border: 1px dashed ${c.controlBorder}; color: ${c.controlText}; border-radius: 8px; padding: 5px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`);
-    const plusIcon = createIcon('plus', 13);
+    const plusIcon = createIcon('plus', 16);
     if (plusIcon) addFilterBtn.appendChild(plusIcon);
     addFilterBtn.appendChild(make('span', '', t('settings.addFilter')));
     addFilterBtn.onclick = () => {
