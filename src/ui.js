@@ -491,7 +491,10 @@ export function openSettingsModal() {
 
     // overflow-y: scroll keeps the track visible even with few filters - the
     // scrollbar is the only affordance saying the list can get longer.
-    const filterList = make('div', `display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: scroll; border: 1px solid ${c.border}; border-radius: 8px; padding: 8px; background: rgba(128,128,128,.05); scrollbar-width: thin; scrollbar-color: #999 rgba(128,128,128,.18);`);
+    // No scrollbar-width/scrollbar-color here: when they are set, Chrome
+    // ignores the ::-webkit-scrollbar styling below and draws its own thin
+    // scrollbar, which is what made it invisible.
+    const filterList = make('div', `display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: scroll; border: 1px solid ${c.border}; border-radius: 8px; padding: 8px; background: rgba(128,128,128,.05);`);
     filterList.id = 'yt-sub-filter-list';
     filterPage.appendChild(filterList);
 
@@ -513,11 +516,22 @@ export function openSettingsModal() {
         return node;
     };
 
+    // Shadow at the bottom edge while more rows are hidden below: a second
+    // cue next to the scrollbar for anyone who does not notice the thumb.
+    const updateScrollHint = () => {
+        const overflowing = filterList.scrollHeight > filterList.clientHeight + 1;
+        const atBottom = filterList.scrollTop + filterList.clientHeight >= filterList.scrollHeight - 1;
+        filterList.style.boxShadow = overflowing && !atBottom ? 'inset 0 -20px 14px -14px rgba(0,0,0,.35)' : 'none';
+    };
+    filterList.addEventListener('scroll', updateScrollHint);
+
     const renderFilterList = () => {
         filterList.textContent = '';
-        for (const entry of config.filters) {
+        // The annotations cleanup has its own switch on the main card; this
+        // page lists only the user's own filters.
+        for (const entry of config.filters.filter(f => f.kind === 'regex')) {
             const box = make('div', `border: 1px solid ${c.border}; border-radius: 8px; padding: 6px 8px;`);
-            const gated = entry.kind === 'regex' && !config.regexFilters;
+            const gated = !config.regexFilters;
             if (gated) box.style.opacity = '.45';
             const head = row();
             head.style.gap = '6px';
@@ -526,48 +540,36 @@ export function openSettingsModal() {
             entryToggle.onchange = (e) => {
                 entry.enabled = e.target.checked;
                 saveList();
+                updateFilterSummary();
             };
             head.appendChild(entryToggle);
 
-            if (entry.kind === 'annotations') {
-                head.appendChild(make('span', 'flex: 1 1 auto; font-size: 13px;', t('settings.cleanAnnotations')));
-            } else {
-                const input = make('input', `flex: 1 1 auto; min-width: 0; box-sizing: border-box; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 6px; padding: 4px 6px; font: 12px Roboto, sans-serif;`);
-                input.placeholder = t('settings.customFilterPlaceholder');
-                input.value = entry.pattern;
-                input.dataset.id = entry.id;
-                input.oninput = () => {
-                    entry.pattern = input.value;
-                    let valid = true;
-                    try {
-                        new RegExp(input.value);
-                    } catch {
-                        valid = false;
-                    }
-                    input.style.borderColor = input.value && !valid ? '#f44336' : c.controlBorder;
-                    saveList();
-                };
-                head.appendChild(input);
-            }
+            const input = make('input', `flex: 1 1 auto; min-width: 0; box-sizing: border-box; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 6px; padding: 4px 6px; font: 12px Roboto, sans-serif;`);
+            input.placeholder = t('settings.customFilterPlaceholder');
+            input.value = entry.pattern;
+            input.dataset.id = entry.id;
+            input.oninput = () => {
+                entry.pattern = input.value;
+                let valid = true;
+                try {
+                    new RegExp(input.value);
+                } catch {
+                    valid = false;
+                }
+                input.style.borderColor = input.value && !valid ? '#f44336' : c.controlBorder;
+                saveList();
+            };
+            head.appendChild(input);
 
-            // The built-in row cannot be deleted: it holds the only description
-            // of what the annotations parser does, so losing it would hide the
-            // behavior. It can still be disabled.
-            if (entry.kind !== 'annotations') {
-                head.appendChild(trashButton(() => {
-                    config.filters = config.filters.filter(item => item.id !== entry.id);
-                    saveList();
-                    renderFilterList();
-                }));
-            }
+            head.appendChild(trashButton(() => {
+                config.filters = config.filters.filter(item => item.id !== entry.id);
+                saveList();
+                renderFilterList();
+                updateFilterSummary();
+            }));
             box.appendChild(head);
 
-            if (entry.kind === 'annotations') {
-                box.appendChild(make('div', `margin: 4px 0 0 42px; font: 11px/1.5 monospace; color: ${c.subtle};`, '[..]  (..)  {..}  ♪..♪'));
-            }
-
-            if (entry.kind === 'regex') {
-                const mode = make('select', `width: 100%; margin-top: 6px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 6px; padding: 3px 4px; font: 12px Roboto, sans-serif;`);
+            const mode = make('select', `width: 100%; margin-top: 6px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 6px; padding: 3px 4px; font: 12px Roboto, sans-serif;`);
                 for (const [value, label] of [
                     ['match', t('settings.customFilterMatch')],
                     ['line', t('settings.customFilterLine')]
@@ -582,9 +584,9 @@ export function openSettingsModal() {
                     saveList();
                 };
                 box.appendChild(mode);
-            }
             filterList.appendChild(box);
         }
+        updateScrollHint();
     };
 
     const addFilterBtn = make('button', `display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; background: none; border: 1px dashed ${c.controlBorder}; color: ${c.controlText}; border-radius: 8px; padding: 5px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`);
@@ -612,8 +614,9 @@ export function openSettingsModal() {
 
     const updateFilterSummary = () => {
         const ann = config.filters.find(f => f.kind === 'annotations');
+        // The summary describes the page it opens: the user's own filters.
         summaryText.textContent = t('settings.filtersSummary', {
-            count: config.filters.filter(f => f.enabled && (f.kind === 'annotations' || config.regexFilters)).length
+            count: config.regexFilters ? config.filters.filter(f => f.enabled && f.kind === 'regex').length : 0
         });
         // The card toggles mirror the same flags edited on the filter page.
         annToggle.checked = ann ? ann.enabled : false;
@@ -696,7 +699,9 @@ export function openSettingsModal() {
         filterPage.style.display = show ? '' : 'none';
         backBtn.style.display = show ? 'inline-flex' : 'none';
         renderHeaderTitle(show);
-        if (!show) updateFilterSummary();
+        // The hint needs real geometry: while hidden the list measures 0.
+        if (show) updateScrollHint();
+        else updateFilterSummary();
     };
     openFiltersBtn.onclick = () => showFiltersPage(true);
     backBtn.onclick = () => showFiltersPage(false);
