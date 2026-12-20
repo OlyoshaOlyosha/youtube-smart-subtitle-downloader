@@ -2207,7 +2207,7 @@ ${text}`).join("\n\n");
     const listWrap = make("div", "position: relative;");
     const filterList = make("div", `display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; border: 1px solid ${c.border}; border-radius: 8px; padding: 8px 18px 8px 8px; background: rgba(128,128,128,.05); scrollbar-width: none;`);
     filterList.id = "yt-sub-filter-list";
-    const filterThumb = make("div", "position: absolute; right: 4px; width: 8px; border-radius: 4px; background: #999; cursor: grab; opacity: .8; display: none;");
+    const filterThumb = make("div", "position: absolute; right: 4px; width: 12px; border-radius: 6px; background: #999; cursor: grab; opacity: .8; display: none;");
     listWrap.append(filterList, filterThumb);
     filterPage.appendChild(listWrap);
     const scrollStyle = make("style");
