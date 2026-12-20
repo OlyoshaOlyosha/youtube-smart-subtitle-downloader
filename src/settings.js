@@ -25,6 +25,8 @@ export const config = {
     copyOnClick: GM_getValue('copyOnClick', false),
     multiSelect: GM_getValue('multiSelect', false),
     cleanAnnotations: GM_getValue('cleanAnnotations', false),
+    customFilter: GM_getValue('customFilter', ''),
+    customFilterMode: GM_getValue('customFilterMode', 'match'),
     expanded: false
 };
 
@@ -61,6 +63,16 @@ export function saveCopyOnClick(value) {
 export function saveCleanAnnotations(value) {
     config.cleanAnnotations = value;
     GM_setValue('cleanAnnotations', value);
+}
+
+export function saveCustomFilter(value) {
+    config.customFilter = value;
+    GM_setValue('customFilter', value);
+}
+
+export function saveCustomFilterMode(value) {
+    config.customFilterMode = value;
+    GM_setValue('customFilterMode', value);
 }
 
 export function saveMultiSelect(value) {

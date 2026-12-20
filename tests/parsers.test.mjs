@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseJSON3, parseVTT, cleanToTXT, formatTimeSRT, linesToTXT, linesToSRT, stripAnnotations } from '../src/parsers.js';
+import { parseJSON3, parseVTT, cleanToTXT, formatTimeSRT, linesToTXT, linesToSRT, stripAnnotations, applyRegexFilter } from '../src/parsers.js';
 
 test('parseJSON3 keeps segments with timing and strips line breaks', () => {
     const json3 = JSON.stringify({
@@ -82,4 +82,17 @@ test('stripAnnotations handles nesting and leaves unbalanced brackets alone', ()
     assert.equal(stripAnnotations('Hello) world'), 'Hello) world');
     // A bracket never reaches into the next line: lines are cleaned one by one.
     assert.equal(stripAnnotations('(open at the end'), '(open at the end');
+});
+
+test('applyRegexFilter removes matches or whole lines', () => {
+    assert.equal(applyRegexFilter('Hello um world', '\\bum\\s*', 'match'), 'Hello world');
+    assert.equal(applyRegexFilter('Hello world', 'world', 'match'), 'Hello ');
+    assert.equal(applyRegexFilter('Subscribe now!', '^Subscribe', 'line'), '');
+    assert.equal(applyRegexFilter('Hello world', '^Subscribe', 'line'), 'Hello world');
+    // An invalid pattern is ignored instead of throwing mid-download.
+    assert.equal(applyRegexFilter('Hello', '([', 'match'), 'Hello');
+    // An empty pattern changes nothing.
+    assert.equal(applyRegexFilter('Hello', '', 'match'), 'Hello');
+    // Every match is replaced, not just the first one.
+    assert.equal(applyRegexFilter('a a a', 'a', 'match'), '  ');
 });

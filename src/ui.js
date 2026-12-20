@@ -1,5 +1,5 @@
 import { state } from './state.js';
-import { config, saveFormat, savePlacement, saveDevMode, saveSbEnabled, saveSbCategories, saveCopyOnClick, saveMultiSelect, SB_CATEGORIES } from './settings.js';
+import { config, saveFormat, savePlacement, saveDevMode, saveSbEnabled, saveSbCategories, saveCopyOnClick, saveCleanAnnotations, saveCustomFilter, saveCustomFilterMode, saveMultiSelect, SB_CATEGORIES } from './settings.js';
 import { t, locales, languageNames, getLanguage, setLanguage } from './i18n.js';
 import { isShortsPage } from './youtube.js';
 import { processAndDownload, copyToClipboard } from './download.js';
@@ -422,6 +422,26 @@ export function openSettingsModal() {
     cleanLine.appendChild(make('span', 'font-size: 13px;', t('settings.cleanAnnotations')));
     interfaceCard.appendChild(cleanLine);
 
+    interfaceCard.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 2px 0 0 24px;`, t('settings.cleanHint')));
+
+    const filterInput = make('input', `box-sizing: border-box; width: 100%; margin-top: 8px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 6px 8px; font: 13px Roboto, sans-serif;`);
+    filterInput.id = 'yt-sub-customfilter';
+    filterInput.placeholder = t('settings.customFilterPlaceholder');
+    filterInput.value = config.customFilter;
+    interfaceCard.appendChild(filterInput);
+
+    const filterMode = make('select', `width: 100%; margin-top: 6px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 6px 8px; font: 13px Roboto, sans-serif;`);
+    for (const [value, label] of [
+        ['match', t('settings.customFilterMatch')],
+        ['line', t('settings.customFilterLine')]
+    ]) {
+        const option = make('option', '', label);
+        option.value = value;
+        option.selected = config.customFilterMode === value;
+        filterMode.appendChild(option);
+    }
+    interfaceCard.appendChild(filterMode);
+
     const multiLine = row();
     multiLine.style.marginTop = '6px';
     const multiBox = toggle('yt-sub-multiselect', config.multiSelect);
@@ -509,6 +529,14 @@ export function openSettingsModal() {
     copyBox.onchange = (e) => saveCopyOnClick(e.target.checked);
 
     cleanBox.onchange = (e) => saveCleanAnnotations(e.target.checked);
+
+    filterInput.oninput = (e) => {
+        let valid = true;
+        try { new RegExp(e.target.value); } catch { valid = false; }
+        filterInput.style.borderColor = valid ? c.controlBorder : '#f44336';
+    };
+    filterInput.onchange = (e) => saveCustomFilter(e.target.value);
+    filterMode.onchange = (e) => saveCustomFilterMode(e.target.value);
 
     multiBox.onchange = (e) => {
         saveMultiSelect(e.target.checked);

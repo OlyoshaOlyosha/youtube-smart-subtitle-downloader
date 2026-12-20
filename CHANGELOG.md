@@ -7,6 +7,7 @@ All notable changes to this project are documented here.
 ### Added
 
 - Optional cleanup of sound annotations like `[music]`, `(applause)` or `♪ … ♪` in the downloaded subtitles (a switch in the settings).
+- A custom regex filter for the output text - remove the match or whole matching lines - with a hint under the cleanup switch.
 
 ## [1.6.0] - 2026-12-20
 

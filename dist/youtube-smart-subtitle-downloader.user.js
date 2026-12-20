@@ -69,6 +69,10 @@
     "settings.sectionInterface": "Interface",
     "settings.copyOnClick": "Copy subtitles instead of downloading",
     "settings.cleanAnnotations": "Remove sound annotations like [music]",
+    "settings.cleanHint": "Applies to the saved or copied text, line by line",
+    "settings.customFilterPlaceholder": "Custom filter (regex), e.g. \\[.*?\\]",
+    "settings.customFilterMatch": "Remove the match",
+    "settings.customFilterLine": "Remove whole lines",
     "settings.multiSelect": "Multi-select subtitles",
     "settings.suggestIdea": "Suggest an idea",
     "settings.devMode": "Developer mode",
@@ -140,6 +144,10 @@
     "settings.sectionInterface": "Интерфейс",
     "settings.copyOnClick": "Копировать субтитры вместо скачивания",
     "settings.cleanAnnotations": "Убирать пометки вроде [музыка]",
+    "settings.cleanHint": "Применяется к сохранённому или скопированному тексту, построчно",
+    "settings.customFilterPlaceholder": "Свой фильтр (regex), напр. \\[.*?\\]",
+    "settings.customFilterMatch": "Удалять совпадение",
+    "settings.customFilterLine": "Удалять строки целиком",
     "settings.multiSelect": "Выбор нескольких субтитров",
     "settings.suggestIdea": "Предложить идею",
     "settings.devMode": "Режим разработчика",
@@ -211,6 +219,10 @@
     "settings.sectionInterface": "Interfaz",
     "settings.copyOnClick": "Copiar subtítulos en lugar de descargar",
     "settings.cleanAnnotations": "Quitar anotaciones de sonido como [música]",
+    "settings.cleanHint": "Se aplica al texto guardado o copiado, línea por línea",
+    "settings.customFilterPlaceholder": "Filtro propio (regex), p. ej. \\[.*?\\]",
+    "settings.customFilterMatch": "Quitar la coincidencia",
+    "settings.customFilterLine": "Quitar líneas enteras",
     "settings.multiSelect": "Selección múltiple de subtítulos",
     "settings.suggestIdea": "Sugerir una idea",
     "settings.devMode": "Modo desarrollador",
@@ -282,6 +294,10 @@
     "settings.sectionInterface": "Interface",
     "settings.copyOnClick": "Copiar legendas em vez de baixar",
     "settings.cleanAnnotations": "Remover anotações de som como [música]",
+    "settings.cleanHint": "Aplica-se ao texto salvo ou copiado, linha a linha",
+    "settings.customFilterPlaceholder": "Filtro personalizado (regex), ex. \\[.*?\\]",
+    "settings.customFilterMatch": "Remover a correspondência",
+    "settings.customFilterLine": "Remover linhas inteiras",
     "settings.multiSelect": "Seleção múltipla de legendas",
     "settings.suggestIdea": "Sugerir uma ideia",
     "settings.devMode": "Modo desenvolvedor",
@@ -353,6 +369,10 @@
     "settings.sectionInterface": "इंटरफ़ेस",
     "settings.copyOnClick": "डाउनलोड करने के बजाय सबटाइटल कॉपी करें",
     "settings.cleanAnnotations": "[music] जैसी ध्वनि टिप्पणियाँ हटाएँ",
+    "settings.cleanHint": "सहेजे या कॉपी किए गए टेक्स्ट पर, पंक्ति दर पंक्ति लागू होता है",
+    "settings.customFilterPlaceholder": "कस्टम फ़िल्टर (regex), जैसे \\[.*?\\]",
+    "settings.customFilterMatch": "मैच हटाएँ",
+    "settings.customFilterLine": "पूरी पंक्तियाँ हटाएँ",
     "settings.multiSelect": "एक से अधिक सबटाइटल चुनें",
     "settings.suggestIdea": "आइडिया सुझाएँ",
     "settings.devMode": "डेवलपर मोड",
@@ -424,6 +444,10 @@
     "settings.sectionInterface": "Antarmuka",
     "settings.copyOnClick": "Salin subtitle alih-alih mengunduh",
     "settings.cleanAnnotations": "Hapus anotasi suara seperti [musik]",
+    "settings.cleanHint": "Berlaku untuk teks yang disimpan atau disalin, baris demi baris",
+    "settings.customFilterPlaceholder": "Filter khusus (regex), mis. \\[.*?\\]",
+    "settings.customFilterMatch": "Hapus yang cocok",
+    "settings.customFilterLine": "Hapus seluruh baris",
     "settings.multiSelect": "Pilih beberapa subtitle",
     "settings.suggestIdea": "Usulkan ide",
     "settings.devMode": "Mode pengembang",
@@ -495,6 +519,10 @@
     "settings.sectionInterface": "Oberfläche",
     "settings.copyOnClick": "Untertitel kopieren statt herunterladen",
     "settings.cleanAnnotations": "Geräusch-Anmerkungen wie [Musik] entfernen",
+    "settings.cleanHint": "Gilt für den gespeicherten oder kopierten Text, Zeile für Zeile",
+    "settings.customFilterPlaceholder": "Eigener Filter (Regex), z. B. \\[.*?\\]",
+    "settings.customFilterMatch": "Treffer entfernen",
+    "settings.customFilterLine": "Ganze Zeilen entfernen",
     "settings.multiSelect": "Mehrere Untertitel auswählen",
     "settings.suggestIdea": "Idee vorschlagen",
     "settings.devMode": "Entwicklermodus",
@@ -566,6 +594,10 @@
     "settings.sectionInterface": "Interface",
     "settings.copyOnClick": "Copier les sous-titres au lieu de les télécharger",
     "settings.cleanAnnotations": "Supprimer les annotations sonores comme [musique]",
+    "settings.cleanHint": "S’applique au texte enregistré ou copié, ligne par ligne",
+    "settings.customFilterPlaceholder": "Filtre personnalisé (regex), p. ex. \\[.*?\\]",
+    "settings.customFilterMatch": "Supprimer la correspondance",
+    "settings.customFilterLine": "Supprimer des lignes entières",
     "settings.multiSelect": "Sélection multiple de sous-titres",
     "settings.suggestIdea": "Proposer une idée",
     "settings.devMode": "Mode développeur",
@@ -665,6 +697,8 @@
     copyOnClick: GM_getValue("copyOnClick", false),
     multiSelect: GM_getValue("multiSelect", false),
     cleanAnnotations: GM_getValue("cleanAnnotations", false),
+    customFilter: GM_getValue("customFilter", ""),
+    customFilterMode: GM_getValue("customFilterMode", "match"),
     expanded: false
   };
   function saveFormat(value) {
@@ -690,6 +724,18 @@
   function saveCopyOnClick(value) {
     config.copyOnClick = value;
     GM_setValue("copyOnClick", value);
+  }
+  function saveCleanAnnotations(value) {
+    config.cleanAnnotations = value;
+    GM_setValue("cleanAnnotations", value);
+  }
+  function saveCustomFilter(value) {
+    config.customFilter = value;
+    GM_setValue("customFilter", value);
+  }
+  function saveCustomFilterMode(value) {
+    config.customFilterMode = value;
+    GM_setValue("customFilterMode", value);
   }
   function saveMultiSelect(value) {
     config.multiSelect = value;
@@ -984,10 +1030,19 @@ ${line.text}`).join("\n\n");
     let previous;
     do {
       previous = result;
-      result = result.replace(/\([^()]*\)|\[[^\[\]]*\]|\{[^{}]*\}/g, "");
+      result = result.replace(/\([^()]*\)|\[[^[\]]*\]|\{[^{}]*\}/g, "");
       result = result.replace(/♪[^♪]*♪/g, "");
     } while (result !== previous);
     return result.replace(/\s+/g, " ").trim();
+  }
+  function applyRegexFilter(text, pattern, mode = "match") {
+    if (!pattern) return text;
+    try {
+      if (mode === "line") return new RegExp(pattern).test(text) ? "" : text;
+      return text.replace(new RegExp(pattern, "g"), "");
+    } catch {
+      return text;
+    }
   }
   function cleanToTXT(text, type) {
     let rawLines = [];
@@ -1208,8 +1263,14 @@ ${line.text}`).join("\n\n");
       return false;
     }
   };
-  var cleanLines = (lines) => config.cleanAnnotations ? lines.map((line) => ({ ...line, text: stripAnnotations(line.text) })).filter((line) => line.text) : lines;
-  var cleanText = (text) => config.cleanAnnotations ? text.split("\n").map(stripAnnotations).filter(Boolean).join("\n") : text;
+  var cleaningActive = () => config.cleanAnnotations || config.customFilter;
+  var cleanLine = (text) => {
+    let result = config.cleanAnnotations ? stripAnnotations(text) : text;
+    if (config.customFilter) result = applyRegexFilter(result, config.customFilter, config.customFilterMode);
+    return result.trim();
+  };
+  var cleanLines = (lines) => cleaningActive() ? lines.map((line) => ({ ...line, text: cleanLine(line.text) })).filter((line) => line.text) : lines;
+  var cleanText = (text) => cleaningActive() ? text.split("\n").map(cleanLine).filter(Boolean).join("\n") : text;
   function buildCaptionText(captionObj, text, type, segments = []) {
     if (type === "xml") {
       const kept = cleanLines(filterLines(parseXML(text), segments));
@@ -1227,7 +1288,7 @@ ${line.text}`).join("\n\n");
     }
     if (type === "json") {
       if (typeof captionObj.data === "object" && captionObj.data.subtitles) {
-        const parsed2 = captionObj.data.subtitles.map((p) => ({ text: config.cleanAnnotations ? stripAnnotations(p.text) : p.text })).filter((p) => p.text);
+        const parsed2 = captionObj.data.subtitles.map((p) => ({ text: cleaningActive() ? cleanLine(p.text) : p.text })).filter((p) => p.text);
         if (config.format === "txt") return parsed2.map((p) => p.text).join("\n");
         return parsed2.map((p, i) => `${i + 1}
 00:00:00,000 --> 00:00:05,000
@@ -1904,12 +1965,29 @@ ${text}`).join("\n\n");
     copyLine.appendChild(copyBox);
     copyLine.appendChild(make("span", "font-size: 13px;", t("settings.copyOnClick")));
     interfaceCard.appendChild(copyLine);
-    const cleanLine = row();
-    cleanLine.style.marginTop = "6px";
+    const cleanLine2 = row();
+    cleanLine2.style.marginTop = "6px";
     const cleanBox = toggle("yt-sub-cleanann", config.cleanAnnotations);
-    cleanLine.appendChild(cleanBox);
-    cleanLine.appendChild(make("span", "font-size: 13px;", t("settings.cleanAnnotations")));
-    interfaceCard.appendChild(cleanLine);
+    cleanLine2.appendChild(cleanBox);
+    cleanLine2.appendChild(make("span", "font-size: 13px;", t("settings.cleanAnnotations")));
+    interfaceCard.appendChild(cleanLine2);
+    interfaceCard.appendChild(make("div", `font-size: 12px; color: ${c.subtle}; margin: 2px 0 0 24px;`, t("settings.cleanHint")));
+    const filterInput = make("input", `box-sizing: border-box; width: 100%; margin-top: 8px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 6px 8px; font: 13px Roboto, sans-serif;`);
+    filterInput.id = "yt-sub-customfilter";
+    filterInput.placeholder = t("settings.customFilterPlaceholder");
+    filterInput.value = config.customFilter;
+    interfaceCard.appendChild(filterInput);
+    const filterMode = make("select", `width: 100%; margin-top: 6px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 6px 8px; font: 13px Roboto, sans-serif;`);
+    for (const [value, label] of [
+      ["match", t("settings.customFilterMatch")],
+      ["line", t("settings.customFilterLine")]
+    ]) {
+      const option = make("option", "", label);
+      option.value = value;
+      option.selected = config.customFilterMode === value;
+      filterMode.appendChild(option);
+    }
+    interfaceCard.appendChild(filterMode);
     const multiLine = row();
     multiLine.style.marginTop = "6px";
     const multiBox = toggle("yt-sub-multiselect", config.multiSelect);
@@ -1985,6 +2063,17 @@ ${text}`).join("\n\n");
     document.getElementById("yt-sub-devmode").onchange = (e) => saveDevMode(e.target.checked);
     copyBox.onchange = (e) => saveCopyOnClick(e.target.checked);
     cleanBox.onchange = (e) => saveCleanAnnotations(e.target.checked);
+    filterInput.oninput = (e) => {
+      let valid = true;
+      try {
+        new RegExp(e.target.value);
+      } catch {
+        valid = false;
+      }
+      filterInput.style.borderColor = valid ? c.controlBorder : "#f44336";
+    };
+    filterInput.onchange = (e) => saveCustomFilter(e.target.value);
+    filterMode.onchange = (e) => saveCustomFilterMode(e.target.value);
     multiBox.onchange = (e) => {
       saveMultiSelect(e.target.checked);
       renderUI();
