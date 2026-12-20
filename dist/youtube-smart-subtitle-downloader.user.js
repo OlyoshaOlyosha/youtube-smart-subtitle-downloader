@@ -5,7 +5,7 @@
 // @description  Download YouTube subtitles and captions as TXT or SRT (videos and Shorts), with PoToken capture, SponsorBlock filtering and VOT voice-translation support.
 // @description:ru Скачивание субтитров YouTube в TXT или SRT (видео и Shorts), с перехватом PoToken, фильтром SponsorBlock и поддержкой голосового перевода VOT.
 // @author       OlyoshaOlyosha
-// @version      1.6.0
+// @version      1.7.0
 // @license      MIT
 // @icon         https://raw.githubusercontent.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader/main/img/icon.svg
 // @homepageURL  https://github.com/OlyoshaOlyosha/youtube-smart-subtitle-downloader
@@ -68,6 +68,7 @@
     "settings.language": "Language",
     "settings.sectionInterface": "Interface",
     "settings.copyOnClick": "Copy subtitles instead of downloading",
+    "settings.cleanAnnotations": "Remove sound annotations like [music]",
     "settings.multiSelect": "Multi-select subtitles",
     "settings.suggestIdea": "Suggest an idea",
     "settings.devMode": "Developer mode",
@@ -138,6 +139,7 @@
     "settings.language": "Язык",
     "settings.sectionInterface": "Интерфейс",
     "settings.copyOnClick": "Копировать субтитры вместо скачивания",
+    "settings.cleanAnnotations": "Убирать пометки вроде [музыка]",
     "settings.multiSelect": "Выбор нескольких субтитров",
     "settings.suggestIdea": "Предложить идею",
     "settings.devMode": "Режим разработчика",
@@ -208,6 +210,7 @@
     "settings.language": "Idioma",
     "settings.sectionInterface": "Interfaz",
     "settings.copyOnClick": "Copiar subtítulos en lugar de descargar",
+    "settings.cleanAnnotations": "Quitar anotaciones de sonido como [música]",
     "settings.multiSelect": "Selección múltiple de subtítulos",
     "settings.suggestIdea": "Sugerir una idea",
     "settings.devMode": "Modo desarrollador",
@@ -278,6 +281,7 @@
     "settings.language": "Idioma",
     "settings.sectionInterface": "Interface",
     "settings.copyOnClick": "Copiar legendas em vez de baixar",
+    "settings.cleanAnnotations": "Remover anotações de som como [música]",
     "settings.multiSelect": "Seleção múltipla de legendas",
     "settings.suggestIdea": "Sugerir uma ideia",
     "settings.devMode": "Modo desenvolvedor",
@@ -348,6 +352,7 @@
     "settings.language": "भाषा",
     "settings.sectionInterface": "इंटरफ़ेस",
     "settings.copyOnClick": "डाउनलोड करने के बजाय सबटाइटल कॉपी करें",
+    "settings.cleanAnnotations": "[music] जैसी ध्वनि टिप्पणियाँ हटाएँ",
     "settings.multiSelect": "एक से अधिक सबटाइटल चुनें",
     "settings.suggestIdea": "आइडिया सुझाएँ",
     "settings.devMode": "डेवलपर मोड",
@@ -418,6 +423,7 @@
     "settings.language": "Bahasa",
     "settings.sectionInterface": "Antarmuka",
     "settings.copyOnClick": "Salin subtitle alih-alih mengunduh",
+    "settings.cleanAnnotations": "Hapus anotasi suara seperti [musik]",
     "settings.multiSelect": "Pilih beberapa subtitle",
     "settings.suggestIdea": "Usulkan ide",
     "settings.devMode": "Mode pengembang",
@@ -488,6 +494,7 @@
     "settings.language": "Sprache",
     "settings.sectionInterface": "Oberfläche",
     "settings.copyOnClick": "Untertitel kopieren statt herunterladen",
+    "settings.cleanAnnotations": "Geräusch-Anmerkungen wie [Musik] entfernen",
     "settings.multiSelect": "Mehrere Untertitel auswählen",
     "settings.suggestIdea": "Idee vorschlagen",
     "settings.devMode": "Entwicklermodus",
@@ -558,6 +565,7 @@
     "settings.language": "Langue",
     "settings.sectionInterface": "Interface",
     "settings.copyOnClick": "Copier les sous-titres au lieu de les télécharger",
+    "settings.cleanAnnotations": "Supprimer les annotations sonores comme [musique]",
     "settings.multiSelect": "Sélection multiple de sous-titres",
     "settings.suggestIdea": "Proposer une idée",
     "settings.devMode": "Mode développeur",
@@ -656,6 +664,7 @@
     sbCategories: readSbCategories(),
     copyOnClick: GM_getValue("copyOnClick", false),
     multiSelect: GM_getValue("multiSelect", false),
+    cleanAnnotations: GM_getValue("cleanAnnotations", false),
     expanded: false
   };
   function saveFormat(value) {
@@ -970,6 +979,16 @@
   var linesToSRT = (lines) => lines.map((line, i) => `${i + 1}
 ${formatTimeSRT(line.start)} --> ${formatTimeSRT(line.start + line.dur)}
 ${line.text}`).join("\n\n");
+  function stripAnnotations(text) {
+    let result = text;
+    let previous;
+    do {
+      previous = result;
+      result = result.replace(/\([^()]*\)|\[[^\[\]]*\]|\{[^{}]*\}/g, "");
+      result = result.replace(/♪[^♪]*♪/g, "");
+    } while (result !== previous);
+    return result.replace(/\s+/g, " ").trim();
+  }
   function cleanToTXT(text, type) {
     let rawLines = [];
     if (type === "vtt" || type === "srt") {
@@ -982,10 +1001,10 @@ ${line.text}`).join("\n\n");
         return true;
       });
     }
-    const cleanLines = rawLines.map((line) => line.replace(/<[^>]+>/g, "").trim()).filter(Boolean);
+    const cleanLines2 = rawLines.map((line) => line.replace(/<[^>]+>/g, "").trim()).filter(Boolean);
     const result = [];
-    for (let i = 0; i < cleanLines.length; i++) {
-      if (i === 0 || cleanLines[i] !== cleanLines[i - 1]) result.push(cleanLines[i]);
+    for (let i = 0; i < cleanLines2.length; i++) {
+      if (i === 0 || cleanLines2[i] !== cleanLines2[i - 1]) result.push(cleanLines2[i]);
     }
     return result.join("\n");
   }
@@ -1189,23 +1208,26 @@ ${line.text}`).join("\n\n");
       return false;
     }
   };
+  var cleanLines = (lines) => config.cleanAnnotations ? lines.map((line) => ({ ...line, text: stripAnnotations(line.text) })).filter((line) => line.text) : lines;
+  var cleanText = (text) => config.cleanAnnotations ? text.split("\n").map(stripAnnotations).filter(Boolean).join("\n") : text;
   function buildCaptionText(captionObj, text, type, segments = []) {
     if (type === "xml") {
-      const kept = filterLines(parseXML(text), segments);
+      const kept = cleanLines(filterLines(parseXML(text), segments));
       if (kept.length === 0) throw new Error("Empty subtitles");
       return config.format === "txt" ? linesToTXT(kept) : linesToSRT(kept);
     }
     if (type === "vtt") {
       if (segments.length) {
-        const kept = filterLines(parseVTT(text), segments);
+        const kept = cleanLines(filterLines(parseVTT(text), segments));
         if (kept.length === 0) throw new Error("Empty subtitles");
         return config.format === "txt" ? linesToTXT(kept) : linesToSRT(kept);
       }
-      return config.format === "txt" ? cleanToTXT(text, "vtt") : text;
+      const plain = config.format === "txt" ? cleanToTXT(text, "vtt") : text;
+      return cleanText(plain);
     }
     if (type === "json") {
       if (typeof captionObj.data === "object" && captionObj.data.subtitles) {
-        const parsed2 = captionObj.data.subtitles;
+        const parsed2 = captionObj.data.subtitles.map((p) => ({ text: config.cleanAnnotations ? stripAnnotations(p.text) : p.text })).filter((p) => p.text);
         if (config.format === "txt") return parsed2.map((p) => p.text).join("\n");
         return parsed2.map((p, i) => `${i + 1}
 00:00:00,000 --> 00:00:05,000
@@ -1213,11 +1235,11 @@ ${p.text}`).join("\n\n");
       }
       const parsed = parseJSON3(text);
       if (parsed.length === 0) throw new Error("Empty subtitles");
-      const kept = filterLines(parsed, segments);
+      const kept = cleanLines(filterLines(parsed, segments));
       if (kept.length === 0) throw new Error("Empty subtitles");
       return config.format === "txt" ? linesToTXT(kept) : linesToSRT(kept);
     }
-    return text;
+    return cleanText(text);
   }
   async function processAndDownload(captionObj, btnElement, collect = null) {
     const originalText = btnElement.textContent;
@@ -1882,6 +1904,12 @@ ${text}`).join("\n\n");
     copyLine.appendChild(copyBox);
     copyLine.appendChild(make("span", "font-size: 13px;", t("settings.copyOnClick")));
     interfaceCard.appendChild(copyLine);
+    const cleanLine = row();
+    cleanLine.style.marginTop = "6px";
+    const cleanBox = toggle("yt-sub-cleanann", config.cleanAnnotations);
+    cleanLine.appendChild(cleanBox);
+    cleanLine.appendChild(make("span", "font-size: 13px;", t("settings.cleanAnnotations")));
+    interfaceCard.appendChild(cleanLine);
     const multiLine = row();
     multiLine.style.marginTop = "6px";
     const multiBox = toggle("yt-sub-multiselect", config.multiSelect);
@@ -1956,6 +1984,7 @@ ${text}`).join("\n\n");
     };
     document.getElementById("yt-sub-devmode").onchange = (e) => saveDevMode(e.target.checked);
     copyBox.onchange = (e) => saveCopyOnClick(e.target.checked);
+    cleanBox.onchange = (e) => saveCleanAnnotations(e.target.checked);
     multiBox.onchange = (e) => {
       saveMultiSelect(e.target.checked);
       renderUI();

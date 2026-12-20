@@ -37,6 +37,7 @@ export default {
     'settings.language': 'भाषा',
     'settings.sectionInterface': 'इंटरफ़ेस',
     'settings.copyOnClick': 'डाउनलोड करने के बजाय सबटाइटल कॉपी करें',
+    'settings.cleanAnnotations': '[music] जैसी ध्वनि टिप्पणियाँ हटाएँ',
     'settings.multiSelect': 'एक से अधिक सबटाइटल चुनें',
     'settings.suggestIdea': 'आइडिया सुझाएँ',
     'settings.devMode': 'डेवलपर मोड',

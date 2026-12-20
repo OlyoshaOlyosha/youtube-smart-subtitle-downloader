@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [1.7.0] - 2026-12-20
+
+### Added
+
+- Optional cleanup of sound annotations like `[music]`, `(applause)` or `♪ … ♪` in the downloaded subtitles (a switch in the settings).
+
 ## [1.6.0] - 2026-12-20
 
 ### Added

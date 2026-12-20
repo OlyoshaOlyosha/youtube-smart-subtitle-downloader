@@ -37,6 +37,7 @@ export default {
     'settings.language': 'Sprache',
     'settings.sectionInterface': 'Oberfläche',
     'settings.copyOnClick': 'Untertitel kopieren statt herunterladen',
+    'settings.cleanAnnotations': 'Geräusch-Anmerkungen wie [Musik] entfernen',
     'settings.multiSelect': 'Mehrere Untertitel auswählen',
     'settings.suggestIdea': 'Idee vorschlagen',
     'settings.devMode': 'Entwicklermodus',

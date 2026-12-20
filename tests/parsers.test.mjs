@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseJSON3, parseVTT, cleanToTXT, formatTimeSRT, linesToTXT, linesToSRT } from '../src/parsers.js';
+import { parseJSON3, parseVTT, cleanToTXT, formatTimeSRT, linesToTXT, linesToSRT, stripAnnotations } from '../src/parsers.js';
 
 test('parseJSON3 keeps segments with timing and strips line breaks', () => {
     const json3 = JSON.stringify({
@@ -64,4 +64,22 @@ test('line composers produce TXT and SRT', () => {
     ];
     assert.equal(linesToTXT(lines), 'Hello\nworld');
     assert.equal(linesToSRT(lines), '1\n00:00:00,000 --> 00:00:02,000\nHello\n\n2\n00:00:02,000 --> 00:00:03,500\nworld');
+});
+
+test('stripAnnotations removes bracketed sounds and music notes', () => {
+    assert.equal(stripAnnotations('[музыка]'), '');
+    assert.equal(stripAnnotations('(аплодисменты) Hello'), 'Hello');
+    assert.equal(stripAnnotations('Hello [door creaks] world'), 'Hello world');
+    assert.equal(stripAnnotations('{static} Hello (laughs)'), 'Hello');
+    assert.equal(stripAnnotations('♪ music ♪'), '');
+    assert.equal(stripAnnotations('♪ la la ♪ Hello'), 'Hello');
+});
+
+test('stripAnnotations handles nesting and leaves unbalanced brackets alone', () => {
+    assert.equal(stripAnnotations('((a) b)'), '');
+    assert.equal(stripAnnotations('[music (soft)]'), '');
+    assert.equal(stripAnnotations('[unclosed Hello'), '[unclosed Hello');
+    assert.equal(stripAnnotations('Hello) world'), 'Hello) world');
+    // A bracket never reaches into the next line: lines are cleaned one by one.
+    assert.equal(stripAnnotations('(open at the end'), '(open at the end');
 });

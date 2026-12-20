@@ -37,6 +37,7 @@ export default {
     'settings.language': 'Язык',
     'settings.sectionInterface': 'Интерфейс',
     'settings.copyOnClick': 'Копировать субтитры вместо скачивания',
+    'settings.cleanAnnotations': 'Убирать пометки вроде [музыка]',
     'settings.multiSelect': 'Выбор нескольких субтитров',
     'settings.suggestIdea': 'Предложить идею',
     'settings.devMode': 'Режим разработчика',

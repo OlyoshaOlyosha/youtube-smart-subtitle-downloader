@@ -37,6 +37,7 @@ export default {
     'settings.language': 'Langue',
     'settings.sectionInterface': 'Interface',
     'settings.copyOnClick': 'Copier les sous-titres au lieu de les télécharger',
+    'settings.cleanAnnotations': 'Supprimer les annotations sonores comme [musique]',
     'settings.multiSelect': 'Sélection multiple de sous-titres',
     'settings.suggestIdea': 'Proposer une idée',
     'settings.devMode': 'Mode développeur',

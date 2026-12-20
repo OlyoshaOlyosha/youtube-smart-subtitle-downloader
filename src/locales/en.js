@@ -37,6 +37,7 @@ export default {
     'settings.language': 'Language',
     'settings.sectionInterface': 'Interface',
     'settings.copyOnClick': 'Copy subtitles instead of downloading',
+    'settings.cleanAnnotations': 'Remove sound annotations like [music]',
     'settings.multiSelect': 'Multi-select subtitles',
     'settings.suggestIdea': 'Suggest an idea',
     'settings.devMode': 'Developer mode',

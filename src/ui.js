@@ -415,6 +415,13 @@ export function openSettingsModal() {
     copyLine.appendChild(make('span', 'font-size: 13px;', t('settings.copyOnClick')));
     interfaceCard.appendChild(copyLine);
 
+    const cleanLine = row();
+    cleanLine.style.marginTop = '6px';
+    const cleanBox = toggle('yt-sub-cleanann', config.cleanAnnotations);
+    cleanLine.appendChild(cleanBox);
+    cleanLine.appendChild(make('span', 'font-size: 13px;', t('settings.cleanAnnotations')));
+    interfaceCard.appendChild(cleanLine);
+
     const multiLine = row();
     multiLine.style.marginTop = '6px';
     const multiBox = toggle('yt-sub-multiselect', config.multiSelect);
@@ -500,6 +507,8 @@ export function openSettingsModal() {
     document.getElementById('yt-sub-devmode').onchange = (e) => saveDevMode(e.target.checked);
 
     copyBox.onchange = (e) => saveCopyOnClick(e.target.checked);
+
+    cleanBox.onchange = (e) => saveCleanAnnotations(e.target.checked);
 
     multiBox.onchange = (e) => {
         saveMultiSelect(e.target.checked);

@@ -37,6 +37,7 @@ export default {
     'settings.language': 'Idioma',
     'settings.sectionInterface': 'Interface',
     'settings.copyOnClick': 'Copiar legendas em vez de baixar',
+    'settings.cleanAnnotations': 'Remover anotações de som como [música]',
     'settings.multiSelect': 'Seleção múltipla de legendas',
     'settings.suggestIdea': 'Sugerir uma ideia',
     'settings.devMode': 'Modo desenvolvedor',

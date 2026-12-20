@@ -24,6 +24,7 @@ export const config = {
     sbCategories: readSbCategories(),
     copyOnClick: GM_getValue('copyOnClick', false),
     multiSelect: GM_getValue('multiSelect', false),
+    cleanAnnotations: GM_getValue('cleanAnnotations', false),
     expanded: false
 };
 
@@ -55,6 +56,11 @@ export function saveSbCategories(list) {
 export function saveCopyOnClick(value) {
     config.copyOnClick = value;
     GM_setValue('copyOnClick', value);
+}
+
+export function saveCleanAnnotations(value) {
+    config.cleanAnnotations = value;
+    GM_setValue('cleanAnnotations', value);
 }
 
 export function saveMultiSelect(value) {

@@ -27,6 +27,7 @@ Funktioniert bei normalen Videos und Shorts.
 - Optionaler Kopiermodus: ein Klick auf eine Sprache kopiert die Untertitel in die Zwischenablage statt eine Datei herunterzuladen
 - Optionaler [SponsorBlock](https://sponsor.ajay.app/)-Filter: Sponsor-, Intro-, Outro- und andere Abschnitte beim Download nativer Untertitel überspringen (standardmäßig aus, Kategorien wählbar)
 - Optionale Mehrfachauswahl: mehrere Spuren markieren und auf einmal herunterladen oder kopieren
+- Optionales Entfernen von Geräusch-Anmerkungen wie [Musik] oder (Applaus) aus den heruntergeladenen Untertiteln
 
 ## Installation
 

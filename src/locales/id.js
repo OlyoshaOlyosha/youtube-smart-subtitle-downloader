@@ -37,6 +37,7 @@ export default {
     'settings.language': 'Bahasa',
     'settings.sectionInterface': 'Antarmuka',
     'settings.copyOnClick': 'Salin subtitle alih-alih mengunduh',
+    'settings.cleanAnnotations': 'Hapus anotasi suara seperti [musik]',
     'settings.multiSelect': 'Pilih beberapa subtitle',
     'settings.suggestIdea': 'Usulkan ide',
     'settings.devMode': 'Mode pengembang',
