@@ -71,6 +71,8 @@
     "settings.sectionText": "Text cleanup",
     "settings.copyOnClick": "Copy subtitles instead of downloading",
     "settings.cleanAnnotations": "Remove sound annotations like [music]",
+    "settings.annotationsHint": "Drops sound labels like [music], (applause) or ♪ … ♪",
+    "settings.regexFiltersHint": "Your own patterns, applied in order after the annotations",
     "settings.regexFilters": "Custom regex filters",
     "settings.cleanHint": "Applies to the saved or copied text, line by line",
     "settings.filtersSummary": "Active filters: {count}",
@@ -154,6 +156,8 @@
     "settings.sectionText": "Очистка текста",
     "settings.copyOnClick": "Копировать субтитры вместо скачивания",
     "settings.cleanAnnotations": "Убирать пометки вроде [музыка]",
+    "settings.annotationsHint": "Убирает пометки звуков: [музыка], (аплодисменты), ♪ … ♪",
+    "settings.regexFiltersHint": "Свои шаблоны, применяются по порядку после аннотаций",
     "settings.regexFilters": "Свои regex-фильтры",
     "settings.cleanHint": "Применяется к сохранённому или скопированному тексту, построчно",
     "settings.filtersSummary": "Активных фильтров: {count}",
@@ -237,6 +241,8 @@
     "settings.sectionText": "Limpieza de texto",
     "settings.copyOnClick": "Copiar subtítulos en lugar de descargar",
     "settings.cleanAnnotations": "Quitar anotaciones de sonido como [música]",
+    "settings.annotationsHint": "Elimina etiquetas de sonido como [música], (aplausos) o ♪ … ♪",
+    "settings.regexFiltersHint": "Tus propios patrones, aplicados en orden después de las anotaciones",
     "settings.regexFilters": "Filtros regex propios",
     "settings.cleanHint": "Se aplica al texto guardado o copiado, línea por línea",
     "settings.filtersSummary": "Filtros activos: {count}",
@@ -320,6 +326,8 @@
     "settings.sectionText": "Limpeza de texto",
     "settings.copyOnClick": "Copiar legendas em vez de baixar",
     "settings.cleanAnnotations": "Remover anotações de som como [música]",
+    "settings.annotationsHint": "Remove rótulos de som como [música], (aplausos) ou ♪ … ♪",
+    "settings.regexFiltersHint": "Seus próprios padrões, aplicados em ordem após as anotações",
     "settings.regexFilters": "Filtros regex próprios",
     "settings.cleanHint": "Aplica-se ao texto salvo ou copiado, linha a linha",
     "settings.filtersSummary": "Filtros ativos: {count}",
@@ -403,6 +411,8 @@
     "settings.sectionText": "टेक्स्ट सफ़ाई",
     "settings.copyOnClick": "डाउनलोड करने के बजाय सबटाइटल कॉपी करें",
     "settings.cleanAnnotations": "[music] जैसी ध्वनि टिप्पणियाँ हटाएँ",
+    "settings.annotationsHint": "[music], (तालियाँ) या ♪ … ♪ जैसे ध्वनि संकेत हटाता है",
+    "settings.regexFiltersHint": "आपके अपने पैटर्न, एनोटेशन के बाद क्रम से लागू होते हैं",
     "settings.regexFilters": "कस्टम रेगेक्स फ़िल्टर",
     "settings.cleanHint": "सहेजे या कॉपी किए गए टेक्स्ट पर, पंक्ति दर पंक्ति लागू होता है",
     "settings.filtersSummary": "सक्रिय फ़िल्टर: {count}",
@@ -486,6 +496,8 @@
     "settings.sectionText": "Pembersihan teks",
     "settings.copyOnClick": "Salin subtitle alih-alih mengunduh",
     "settings.cleanAnnotations": "Hapus anotasi suara seperti [musik]",
+    "settings.annotationsHint": "Menghapus label suara seperti [musik], (tepuk tangan) atau ♪ … ♪",
+    "settings.regexFiltersHint": "Pola Anda sendiri, diterapkan berurutan setelah anotasi",
     "settings.regexFilters": "Filter regex sendiri",
     "settings.cleanHint": "Berlaku untuk teks yang disimpan atau disalin, baris demi baris",
     "settings.filtersSummary": "Filter aktif: {count}",
@@ -569,6 +581,8 @@
     "settings.sectionText": "Textbereinigung",
     "settings.copyOnClick": "Untertitel kopieren statt herunterladen",
     "settings.cleanAnnotations": "Geräusch-Anmerkungen wie [Musik] entfernen",
+    "settings.annotationsHint": "Entfernt Geräuschetiketten wie [Musik], (Applaus) oder ♪ … ♪",
+    "settings.regexFiltersHint": "Eigene Muster, der Reihe nach nach den Annotationen angewendet",
     "settings.regexFilters": "Eigene Regex-Filter",
     "settings.cleanHint": "Gilt für den gespeicherten oder kopierten Text, Zeile für Zeile",
     "settings.filtersSummary": "Aktive Filter: {count}",
@@ -652,6 +666,8 @@
     "settings.sectionText": "Nettoyage du texte",
     "settings.copyOnClick": "Copier les sous-titres au lieu de les télécharger",
     "settings.cleanAnnotations": "Supprimer les annotations sonores comme [musique]",
+    "settings.annotationsHint": "Retire les mentions de son comme [musique], (applaudissements) ou ♪ … ♪",
+    "settings.regexFiltersHint": "Vos propres motifs, appliqués dans l’ordre après les annotations",
     "settings.regexFilters": "Filtres regex personnalisés",
     "settings.cleanHint": "S’applique au texte enregistré ou copié, ligne par ligne",
     "settings.filtersSummary": "Filtres actifs : {count}",
@@ -2160,15 +2176,17 @@ ${text}`).join("\n\n");
     textCard.style.display = "flex";
     textCard.style.flexDirection = "column";
     textCard.appendChild(make("div", `font-size: 12px; color: ${c.subtle}; margin: 0 0 6px;`, t("settings.cleanHint")));
-    const gates = make("div", "flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-evenly;");
+    const gates = make("div", "display: flex; flex-direction: column;");
     const annLine = row();
     const annToggle = toggle("yt-sub-annotations", config.filters.find((f) => f.kind === "annotations")?.enabled ?? false);
     annLine.append(annToggle, make("span", "font-size: 13px;", t("settings.cleanAnnotations")));
     gates.appendChild(annLine);
+    gates.appendChild(make("div", `font-size: 12px; color: ${c.subtle}; margin: 0 0 10px 44px;`, t("settings.annotationsHint")));
     const regexLine = row();
     const regexToggle = toggle("yt-sub-regexfilters", config.regexFilters);
     regexLine.append(regexToggle, make("span", "font-size: 13px;", t("settings.regexFilters")));
     gates.appendChild(regexLine);
+    gates.appendChild(make("div", `font-size: 12px; color: ${c.subtle}; margin: 0 0 0 44px;`, t("settings.regexFiltersHint")));
     textCard.appendChild(gates);
     const summaryLine = make("div", "display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 6px;");
     const summaryText = make("span", "font-size: 13px;");
@@ -2177,8 +2195,8 @@ ${text}`).join("\n\n");
     summaryLine.append(summaryText, openFiltersBtn);
     textCard.appendChild(summaryLine);
     const filterPage = make("div", "display: none;");
-    filterPage.appendChild(make("div", `font-size: 12px; color: ${c.subtle}; margin: 0 0 10px;`, t("settings.cleanHint")));
-    const filterList = make("div", "display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; scrollbar-color: #999 rgba(128,128,128,.18);");
+    filterPage.appendChild(make("div", `font-size: 12px; color: ${c.subtle}; margin: 8px 0 10px;`, t("settings.cleanHint")));
+    const filterList = make("div", `display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: scroll; border: 1px solid ${c.border}; border-radius: 8px; padding: 8px; background: rgba(128,128,128,.05); scrollbar-width: thin; scrollbar-color: #999 rgba(128,128,128,.18);`);
     filterList.id = "yt-sub-filter-list";
     filterPage.appendChild(filterList);
     const scrollStyle = make("style");

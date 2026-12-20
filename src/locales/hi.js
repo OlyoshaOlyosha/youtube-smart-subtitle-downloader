@@ -39,6 +39,8 @@ export default {
     'settings.sectionText': 'टेक्स्ट सफ़ाई',
     'settings.copyOnClick': 'डाउनलोड करने के बजाय सबटाइटल कॉपी करें',
     'settings.cleanAnnotations': '[music] जैसी ध्वनि टिप्पणियाँ हटाएँ',
+    'settings.annotationsHint': '[music], (तालियाँ) या ♪ … ♪ जैसे ध्वनि संकेत हटाता है',
+    'settings.regexFiltersHint': 'आपके अपने पैटर्न, एनोटेशन के बाद क्रम से लागू होते हैं',
     'settings.regexFilters': 'कस्टम रेगेक्स फ़िल्टर',
     'settings.cleanHint': 'सहेजे या कॉपी किए गए टेक्स्ट पर, पंक्ति दर पंक्ति लागू होता है',
     'settings.filtersSummary': 'सक्रिय फ़िल्टर: {count}',

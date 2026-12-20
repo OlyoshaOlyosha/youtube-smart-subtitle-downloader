@@ -39,6 +39,8 @@ export default {
     'settings.sectionText': 'Limpieza de texto',
     'settings.copyOnClick': 'Copiar subtítulos en lugar de descargar',
     'settings.cleanAnnotations': 'Quitar anotaciones de sonido como [música]',
+    'settings.annotationsHint': 'Elimina etiquetas de sonido como [música], (aplausos) o ♪ … ♪',
+    'settings.regexFiltersHint': 'Tus propios patrones, aplicados en orden después de las anotaciones',
     'settings.regexFilters': 'Filtros regex propios',
     'settings.cleanHint': 'Se aplica al texto guardado o copiado, línea por línea',
     'settings.filtersSummary': 'Filtros activos: {count}',

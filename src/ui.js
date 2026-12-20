@@ -465,17 +465,19 @@ export function openSettingsModal() {
     textCard.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 0 0 6px;`, t('settings.cleanHint')));
     // Quick gates in the card: annotations have their own flag, user regex
     // filters share a master switch (like SponsorBlock and its categories).
-    // The switches spread over the spare height so the stretched card does
-    // not end in one big empty gap.
-    const gates = make('div', 'flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-evenly;');
+    // Switches stay at the top; the spare height of the stretched card is
+    // filled with what each gate actually does instead of spread gaps.
+    const gates = make('div', 'display: flex; flex-direction: column;');
     const annLine = row();
     const annToggle = toggle('yt-sub-annotations', config.filters.find(f => f.kind === 'annotations')?.enabled ?? false);
     annLine.append(annToggle, make('span', 'font-size: 13px;', t('settings.cleanAnnotations')));
     gates.appendChild(annLine);
+    gates.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 0 0 10px 44px;`, t('settings.annotationsHint')));
     const regexLine = row();
     const regexToggle = toggle('yt-sub-regexfilters', config.regexFilters);
     regexLine.append(regexToggle, make('span', 'font-size: 13px;', t('settings.regexFilters')));
     gates.appendChild(regexLine);
+    gates.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 0 0 0 44px;`, t('settings.regexFiltersHint')));
     textCard.appendChild(gates);
     const summaryLine = make('div', 'display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 6px;');
     const summaryText = make('span', 'font-size: 13px;');
@@ -485,9 +487,11 @@ export function openSettingsModal() {
     textCard.appendChild(summaryLine);
 
     const filterPage = make('div', 'display: none;');
-    filterPage.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 0 0 10px;`, t('settings.cleanHint')));
+    filterPage.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 8px 0 10px;`, t('settings.cleanHint')));
 
-    const filterList = make('div', 'display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; scrollbar-color: #999 rgba(128,128,128,.18);');
+    // overflow-y: scroll keeps the track visible even with few filters - the
+    // scrollbar is the only affordance saying the list can get longer.
+    const filterList = make('div', `display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: scroll; border: 1px solid ${c.border}; border-radius: 8px; padding: 8px; background: rgba(128,128,128,.05); scrollbar-width: thin; scrollbar-color: #999 rgba(128,128,128,.18);`);
     filterList.id = 'yt-sub-filter-list';
     filterPage.appendChild(filterList);
 
