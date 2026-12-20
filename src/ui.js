@@ -453,14 +453,18 @@ export function openSettingsModal() {
     textCard.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 0 0 6px;`, t('settings.cleanHint')));
     // Quick gates in the card: annotations have their own flag, user regex
     // filters share a master switch (like SponsorBlock and its categories).
+    // The switches spread over the spare height so the stretched card does
+    // not end in one big empty gap.
+    const gates = make('div', 'flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-evenly;');
     const annLine = row();
     const annToggle = toggle('yt-sub-annotations', config.filters.find(f => f.kind === 'annotations')?.enabled ?? false);
     annLine.append(annToggle, make('span', 'font-size: 13px;', t('settings.cleanAnnotations')));
-    textCard.appendChild(annLine);
+    gates.appendChild(annLine);
     const regexLine = row();
     const regexToggle = toggle('yt-sub-regexfilters', config.regexFilters);
     regexLine.append(regexToggle, make('span', 'font-size: 13px;', t('settings.regexFilters')));
-    textCard.appendChild(regexLine);
+    gates.appendChild(regexLine);
+    textCard.appendChild(gates);
     const summaryLine = make('div', 'display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 6px;');
     const summaryText = make('span', 'font-size: 13px;');
     const openFiltersBtn = make('button', `flex: 0 0 auto; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 8px 12px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`, t('settings.configureFilters'));
@@ -471,16 +475,16 @@ export function openSettingsModal() {
     const filterPage = make('div', 'display: none;');
     filterPage.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 0 0 10px;`, t('settings.cleanHint')));
 
-    const filterList = make('div', 'display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; padding-right: 2px; scrollbar-width: thin; scrollbar-color: #666 transparent;');
+    const filterList = make('div', 'display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; scrollbar-color: #999 rgba(128,128,128,.18);');
     filterList.id = 'yt-sub-filter-list';
     filterPage.appendChild(filterList);
 
     // A capped list with an unstyled scrollbar reads as a cut-off list; paint
-    // the thumb so the scroll is visible before the user tries it.
+    // the thumb and track so the scroll is visible before the user tries it.
     const scrollStyle = make('style');
-    scrollStyle.textContent = `#yt-sub-filter-list::-webkit-scrollbar { width: 10px; }
-#yt-sub-filter-list::-webkit-scrollbar-track { background: transparent; }
-#yt-sub-filter-list::-webkit-scrollbar-thumb { background: #666; border-radius: 5px; border: 2px solid transparent; background-clip: padding-box; }`;
+    scrollStyle.textContent = `#yt-sub-filter-list::-webkit-scrollbar { width: 12px; }
+#yt-sub-filter-list::-webkit-scrollbar-track { background: rgba(128,128,128,.18); border-radius: 6px; }
+#yt-sub-filter-list::-webkit-scrollbar-thumb { background: #999; border-radius: 6px; border: 2px solid transparent; background-clip: padding-box; }`;
     modal.appendChild(scrollStyle);
 
     const saveList = () => saveFilters(config.filters.map(entry => ({ ...entry })));
