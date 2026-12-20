@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here.
 
+## [1.6.0] - 2026-12-20
+
+### Added
+
+- SponsorBlock categories use SponsorBlock's own translated names and show a short explanation on hover.
+
+### Fixed
+
+- The panel no longer renders twice when the script is installed in two userscript managers at once.
+
+### Changed
+
+- The install instructions offer Tampermonkey or Violentmonkey (one manager only) and tell you to hard-reload YouTube (Ctrl+Shift+R) after installing or updating.
+
 ## [1.5.0] - 2026-12-19
 
 ### Added
