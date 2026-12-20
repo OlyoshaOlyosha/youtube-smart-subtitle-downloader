@@ -39,6 +39,7 @@ export default {
     'settings.sectionText': 'Textbereinigung',
     'settings.copyOnClick': 'Untertitel kopieren statt herunterladen',
     'settings.cleanAnnotations': 'Geräusch-Anmerkungen wie [Musik] entfernen',
+    'settings.regexFilters': 'Eigene Regex-Filter',
     'settings.cleanHint': 'Gilt für den gespeicherten oder kopierten Text, Zeile für Zeile',
     'settings.filtersSummary': 'Aktive Filter: {count}',
     'settings.configureFilters': 'Konfigurieren…',

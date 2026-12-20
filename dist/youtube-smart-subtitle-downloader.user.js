@@ -71,6 +71,7 @@
     "settings.sectionText": "Text cleanup",
     "settings.copyOnClick": "Copy subtitles instead of downloading",
     "settings.cleanAnnotations": "Remove sound annotations like [music]",
+    "settings.regexFilters": "Custom regex filters",
     "settings.cleanHint": "Applies to the saved or copied text, line by line",
     "settings.filtersSummary": "Active filters: {count}",
     "settings.configureFilters": "Configure…",
@@ -153,6 +154,7 @@
     "settings.sectionText": "Очистка текста",
     "settings.copyOnClick": "Копировать субтитры вместо скачивания",
     "settings.cleanAnnotations": "Убирать пометки вроде [музыка]",
+    "settings.regexFilters": "Свои regex-фильтры",
     "settings.cleanHint": "Применяется к сохранённому или скопированному тексту, построчно",
     "settings.filtersSummary": "Активных фильтров: {count}",
     "settings.configureFilters": "Настроить…",
@@ -235,6 +237,7 @@
     "settings.sectionText": "Limpieza de texto",
     "settings.copyOnClick": "Copiar subtítulos en lugar de descargar",
     "settings.cleanAnnotations": "Quitar anotaciones de sonido como [música]",
+    "settings.regexFilters": "Filtros regex propios",
     "settings.cleanHint": "Se aplica al texto guardado o copiado, línea por línea",
     "settings.filtersSummary": "Filtros activos: {count}",
     "settings.configureFilters": "Configurar…",
@@ -317,6 +320,7 @@
     "settings.sectionText": "Limpeza de texto",
     "settings.copyOnClick": "Copiar legendas em vez de baixar",
     "settings.cleanAnnotations": "Remover anotações de som como [música]",
+    "settings.regexFilters": "Filtros regex próprios",
     "settings.cleanHint": "Aplica-se ao texto salvo ou copiado, linha a linha",
     "settings.filtersSummary": "Filtros ativos: {count}",
     "settings.configureFilters": "Configurar…",
@@ -399,6 +403,7 @@
     "settings.sectionText": "टेक्स्ट सफ़ाई",
     "settings.copyOnClick": "डाउनलोड करने के बजाय सबटाइटल कॉपी करें",
     "settings.cleanAnnotations": "[music] जैसी ध्वनि टिप्पणियाँ हटाएँ",
+    "settings.regexFilters": "कस्टम रेगेक्स फ़िल्टर",
     "settings.cleanHint": "सहेजे या कॉपी किए गए टेक्स्ट पर, पंक्ति दर पंक्ति लागू होता है",
     "settings.filtersSummary": "सक्रिय फ़िल्टर: {count}",
     "settings.configureFilters": "कॉन्फ़िगर करें…",
@@ -481,6 +486,7 @@
     "settings.sectionText": "Pembersihan teks",
     "settings.copyOnClick": "Salin subtitle alih-alih mengunduh",
     "settings.cleanAnnotations": "Hapus anotasi suara seperti [musik]",
+    "settings.regexFilters": "Filter regex sendiri",
     "settings.cleanHint": "Berlaku untuk teks yang disimpan atau disalin, baris demi baris",
     "settings.filtersSummary": "Filter aktif: {count}",
     "settings.configureFilters": "Konfigurasi…",
@@ -563,6 +569,7 @@
     "settings.sectionText": "Textbereinigung",
     "settings.copyOnClick": "Untertitel kopieren statt herunterladen",
     "settings.cleanAnnotations": "Geräusch-Anmerkungen wie [Musik] entfernen",
+    "settings.regexFilters": "Eigene Regex-Filter",
     "settings.cleanHint": "Gilt für den gespeicherten oder kopierten Text, Zeile für Zeile",
     "settings.filtersSummary": "Aktive Filter: {count}",
     "settings.configureFilters": "Konfigurieren…",
@@ -645,6 +652,7 @@
     "settings.sectionText": "Nettoyage du texte",
     "settings.copyOnClick": "Copier les sous-titres au lieu de les télécharger",
     "settings.cleanAnnotations": "Supprimer les annotations sonores comme [musique]",
+    "settings.regexFilters": "Filtres regex personnalisés",
     "settings.cleanHint": "S’applique au texte enregistré ou copié, ligne par ligne",
     "settings.filtersSummary": "Filtres actifs : {count}",
     "settings.configureFilters": "Configurer…",
@@ -880,11 +888,12 @@ ${line.text}`).join("\n\n");
     }, 0);
     return "f" + (max + 1);
   };
-  var filtersActive = (filters) => filters.some((entry) => entry.enabled);
-  function applyFilters(text, filters) {
+  var filtersActive = (filters, regexEnabled = true) => filters.some((entry) => entry.enabled && (entry.kind === "annotations" || regexEnabled));
+  function applyFilters(text, filters, regexEnabled = true) {
     let result = text;
     for (const entry of filters) {
       if (!entry.enabled) continue;
+      if (entry.kind === "regex" && !regexEnabled) continue;
       result = entry.kind === "annotations" ? stripAnnotations(result) : applyRegexFilter(result, entry.pattern, entry.mode);
     }
     return result;
@@ -924,7 +933,8 @@ ${line.text}`).join("\n\n");
     "cleanAnnotations",
     "customFilter",
     "customFilterMode",
-    "filters"
+    "filters",
+    "regexFilters"
   ];
   var readFilters = () => normalizeFilters(GM_getValue("filters", null), {
     cleanAnnotations: GM_getValue("cleanAnnotations", false),
@@ -938,6 +948,7 @@ ${line.text}`).join("\n\n");
     sbEnabled: GM_getValue("sbEnabled", false),
     sbCategories: readSbCategories(),
     copyOnClick: GM_getValue("copyOnClick", false),
+    regexFilters: GM_getValue("regexFilters", true),
     multiSelect: GM_getValue("multiSelect", false),
     filters: readFilters(),
     expanded: false
@@ -969,6 +980,10 @@ ${line.text}`).join("\n\n");
   function saveFilters(list) {
     config.filters = list;
     GM_setValue("filters", JSON.stringify(list));
+  }
+  function saveRegexFilters(value) {
+    config.regexFilters = value;
+    GM_setValue("regexFilters", value);
   }
   function resetSettings() {
     for (const key of STORAGE_KEYS) GM_deleteValue(key);
@@ -1393,9 +1408,9 @@ ${line.text}`).join("\n\n");
       return false;
     }
   };
-  var cleanLine = (text) => applyFilters(text, config.filters).trim();
-  var cleanLines = (lines) => filtersActive(config.filters) ? lines.map((line) => ({ ...line, text: cleanLine(line.text) })).filter((line) => line.text) : lines;
-  var cleanText = (text) => filtersActive(config.filters) ? text.split("\n").map(cleanLine).filter(Boolean).join("\n") : text;
+  var cleanLine = (text) => applyFilters(text, config.filters, config.regexFilters).trim();
+  var cleanLines = (lines) => filtersActive(config.filters, config.regexFilters) ? lines.map((line) => ({ ...line, text: cleanLine(line.text) })).filter((line) => line.text) : lines;
+  var cleanText = (text) => filtersActive(config.filters, config.regexFilters) ? text.split("\n").map(cleanLine).filter(Boolean).join("\n") : text;
   function buildCaptionText(captionObj, text, type, segments = []) {
     if (type === "xml") {
       const kept = cleanLines(filterLines(parseXML(text), segments));
@@ -2129,21 +2144,28 @@ ${text}`).join("\n\n");
     interfaceCard.appendChild(legend);
     const textCard = card(t("settings.sectionText"), "filter");
     textCard.appendChild(make("div", `font-size: 12px; color: ${c.subtle}; margin: 0 0 6px;`, t("settings.cleanHint")));
-    const summaryLine = make("div", "display: flex; align-items: center; justify-content: space-between; gap: 8px;");
+    const annLine = row();
+    const annToggle = toggle("yt-sub-annotations", config.filters.find((f) => f.kind === "annotations")?.enabled ?? false);
+    annLine.append(annToggle, make("span", "font-size: 13px;", t("settings.cleanAnnotations")));
+    textCard.appendChild(annLine);
+    const regexLine = row();
+    const regexToggle = toggle("yt-sub-regexfilters", config.regexFilters);
+    regexLine.append(regexToggle, make("span", "font-size: 13px;", t("settings.regexFilters")));
+    textCard.appendChild(regexLine);
+    const summaryLine = make("div", "display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px;");
     const summaryText = make("span", "font-size: 13px;");
     const openFiltersBtn = make("button", `flex: 0 0 auto; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 4px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`, t("settings.configureFilters"));
     openFiltersBtn.id = "yt-sub-open-filters";
     summaryLine.append(summaryText, openFiltersBtn);
     textCard.appendChild(summaryLine);
     const filterPage = make("div", "display: none;");
-    const filterHead = make("div", "display: flex; align-items: center; gap: 4px;");
-    const backBtn = make("button", `background: none; border: none; color: ${c.muted}; font-size: 18px; cursor: pointer; padding: 0 4px;`, "←");
+    const filterHead = make("div", "display: flex; align-items: center; gap: 10px;");
+    const backBtn = make("button", `display: inline-flex; align-items: center; gap: 5px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 4px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`, "← " + t("settings.back"));
     backBtn.id = "yt-sub-filters-back";
-    backBtn.title = t("settings.back");
     filterHead.append(backBtn, make("h2", "margin: 0; font-size: 15px; font-weight: 500;", t("settings.sectionText")));
     filterPage.appendChild(filterHead);
     filterPage.appendChild(make("div", `font-size: 12px; color: ${c.subtle}; margin: 4px 0 10px;`, t("settings.cleanHint")));
-    const filterList = make("div", "display: flex; flex-direction: column; gap: 8px;");
+    const filterList = make("div", "display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; padding-right: 2px;");
     filterPage.appendChild(filterList);
     const saveList = () => saveFilters(config.filters.map((entry) => ({ ...entry })));
     const trashButton = (action) => {
@@ -2157,9 +2179,12 @@ ${text}`).join("\n\n");
       filterList.textContent = "";
       for (const entry of config.filters) {
         const box = make("div", `border: 1px solid ${c.border}; border-radius: 8px; padding: 6px 8px;`);
+        const gated = entry.kind === "regex" && !config.regexFilters;
+        if (gated) box.style.opacity = ".45";
         const head = row();
         head.style.gap = "6px";
         const entryToggle = toggle(null, entry.enabled);
+        entryToggle.disabled = gated;
         entryToggle.onchange = (e) => {
           entry.enabled = e.target.checked;
           saveList();
@@ -2235,9 +2260,27 @@ ${text}`).join("\n\n");
     filterPage.appendChild(addFilterBtn);
     renderFilterList();
     const updateFilterSummary = () => {
-      summaryText.textContent = t("settings.filtersSummary", { count: config.filters.filter((f) => f.enabled).length });
+      const ann = config.filters.find((f) => f.kind === "annotations");
+      summaryText.textContent = t("settings.filtersSummary", {
+        count: config.filters.filter((f) => f.enabled && (f.kind === "annotations" || config.regexFilters)).length
+      });
+      annToggle.checked = ann ? ann.enabled : false;
+      regexToggle.checked = config.regexFilters;
     };
     updateFilterSummary();
+    annToggle.onchange = (e) => {
+      const ann = config.filters.find((f) => f.kind === "annotations");
+      if (!ann) return;
+      ann.enabled = e.target.checked;
+      saveList();
+      renderFilterList();
+      updateFilterSummary();
+    };
+    regexToggle.onchange = (e) => {
+      saveRegexFilters(e.target.checked);
+      renderFilterList();
+      updateFilterSummary();
+    };
     const sbCard = card("SponsorBlock", "skipForward");
     sbCard.style.gridColumn = "1 / -1";
     const sbLine = row();
@@ -2279,7 +2322,7 @@ ${text}`).join("\n\n");
     modal.appendChild(grid);
     modal.appendChild(filterPage);
     const showFiltersPage = (show) => {
-      grid.style.display = show ? "none" : "";
+      grid.style.display = show ? "none" : "grid";
       filterPage.style.display = show ? "" : "none";
       if (!show) updateFilterSummary();
     };

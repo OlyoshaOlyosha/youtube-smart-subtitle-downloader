@@ -61,13 +61,17 @@ export const nextFilterId = (list) => {
     return 'f' + (max + 1);
 };
 
-export const filtersActive = (filters) => filters.some(entry => entry.enabled);
+export const filtersActive = (filters, regexEnabled = true) =>
+    filters.some(entry => entry.enabled && (entry.kind === 'annotations' || regexEnabled));
 
 // Enabled filters run in list order: annotations first if they are on top.
-export function applyFilters(text, filters) {
+// regexEnabled is the card's master switch for user filters; annotations
+// have their own toggle.
+export function applyFilters(text, filters, regexEnabled = true) {
     let result = text;
     for (const entry of filters) {
         if (!entry.enabled) continue;
+        if (entry.kind === 'regex' && !regexEnabled) continue;
         result = entry.kind === 'annotations'
             ? stripAnnotations(result)
             : applyRegexFilter(result, entry.pattern, entry.mode);

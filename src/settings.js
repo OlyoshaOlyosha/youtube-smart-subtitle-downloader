@@ -21,7 +21,7 @@ import { normalizeFilters } from './filters.js';
 // Every persistent key this script writes. Reset-all in the settings wipes them.
 export const STORAGE_KEYS = [
     'subFormat', 'subPlacement', 'language', 'devMode', 'sbEnabled', 'sbCategories',
-    'copyOnClick', 'multiSelect', 'cleanAnnotations', 'customFilter', 'customFilterMode', 'filters'
+    'copyOnClick', 'multiSelect', 'cleanAnnotations', 'customFilter', 'customFilterMode', 'filters', 'regexFilters'
 ];
 
 const readFilters = () => normalizeFilters(GM_getValue('filters', null), {
@@ -37,6 +37,7 @@ export const config = {
     sbEnabled: GM_getValue('sbEnabled', false),
     sbCategories: readSbCategories(),
     copyOnClick: GM_getValue('copyOnClick', false),
+    regexFilters: GM_getValue('regexFilters', true),
     multiSelect: GM_getValue('multiSelect', false),
     filters: readFilters(),
     expanded: false
@@ -75,6 +76,11 @@ export function saveCopyOnClick(value) {
 export function saveFilters(list) {
     config.filters = list;
     GM_setValue('filters', JSON.stringify(list));
+}
+
+export function saveRegexFilters(value) {
+    config.regexFilters = value;
+    GM_setValue('regexFilters', value);
 }
 
 export function resetSettings() {

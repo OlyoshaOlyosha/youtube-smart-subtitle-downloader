@@ -1,5 +1,5 @@
 import { state } from './state.js';
-import { config, saveFormat, savePlacement, saveDevMode, saveSbEnabled, saveSbCategories, saveCopyOnClick, saveFilters, resetSettings, saveMultiSelect, SB_CATEGORIES } from './settings.js';
+import { config, saveFormat, savePlacement, saveDevMode, saveSbEnabled, saveSbCategories, saveCopyOnClick, saveFilters, saveRegexFilters, resetSettings, saveMultiSelect, SB_CATEGORIES } from './settings.js';
 import { nextFilterId } from './filters.js';
 import { t, locales, languageNames, getLanguage, setLanguage } from './i18n.js';
 import { isShortsPage } from './youtube.js';
@@ -441,7 +441,17 @@ export function openSettingsModal() {
     // only shows a summary - otherwise it pushes every other card down.
     const textCard = card(t('settings.sectionText'), 'filter');
     textCard.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 0 0 6px;`, t('settings.cleanHint')));
-    const summaryLine = make('div', 'display: flex; align-items: center; justify-content: space-between; gap: 8px;');
+    // Quick gates in the card: annotations have their own flag, user regex
+    // filters share a master switch (like SponsorBlock and its categories).
+    const annLine = row();
+    const annToggle = toggle('yt-sub-annotations', config.filters.find(f => f.kind === 'annotations')?.enabled ?? false);
+    annLine.append(annToggle, make('span', 'font-size: 13px;', t('settings.cleanAnnotations')));
+    textCard.appendChild(annLine);
+    const regexLine = row();
+    const regexToggle = toggle('yt-sub-regexfilters', config.regexFilters);
+    regexLine.append(regexToggle, make('span', 'font-size: 13px;', t('settings.regexFilters')));
+    textCard.appendChild(regexLine);
+    const summaryLine = make('div', 'display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px;');
     const summaryText = make('span', 'font-size: 13px;');
     const openFiltersBtn = make('button', `flex: 0 0 auto; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 4px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`, t('settings.configureFilters'));
     openFiltersBtn.id = 'yt-sub-open-filters';
@@ -449,15 +459,14 @@ export function openSettingsModal() {
     textCard.appendChild(summaryLine);
 
     const filterPage = make('div', 'display: none;');
-    const filterHead = make('div', 'display: flex; align-items: center; gap: 4px;');
-    const backBtn = make('button', `background: none; border: none; color: ${c.muted}; font-size: 18px; cursor: pointer; padding: 0 4px;`, '←');
+    const filterHead = make('div', 'display: flex; align-items: center; gap: 10px;');
+    const backBtn = make('button', `display: inline-flex; align-items: center; gap: 5px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 4px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`, '← ' + t('settings.back'));
     backBtn.id = 'yt-sub-filters-back';
-    backBtn.title = t('settings.back');
     filterHead.append(backBtn, make('h2', 'margin: 0; font-size: 15px; font-weight: 500;', t('settings.sectionText')));
     filterPage.appendChild(filterHead);
     filterPage.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 4px 0 10px;`, t('settings.cleanHint')));
 
-    const filterList = make('div', 'display: flex; flex-direction: column; gap: 8px;');
+    const filterList = make('div', 'display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; padding-right: 2px;');
     filterPage.appendChild(filterList);
 
     const saveList = () => saveFilters(config.filters.map(entry => ({ ...entry })));
@@ -474,9 +483,12 @@ export function openSettingsModal() {
         filterList.textContent = '';
         for (const entry of config.filters) {
             const box = make('div', `border: 1px solid ${c.border}; border-radius: 8px; padding: 6px 8px;`);
+            const gated = entry.kind === 'regex' && !config.regexFilters;
+            if (gated) box.style.opacity = '.45';
             const head = row();
             head.style.gap = '6px';
             const entryToggle = toggle(null, entry.enabled);
+            entryToggle.disabled = gated;
             entryToggle.onchange = (e) => {
                 entry.enabled = e.target.checked;
                 saveList();
@@ -565,9 +577,28 @@ export function openSettingsModal() {
     renderFilterList();
 
     const updateFilterSummary = () => {
-        summaryText.textContent = t('settings.filtersSummary', { count: config.filters.filter(f => f.enabled).length });
+        const ann = config.filters.find(f => f.kind === 'annotations');
+        summaryText.textContent = t('settings.filtersSummary', {
+            count: config.filters.filter(f => f.enabled && (f.kind === 'annotations' || config.regexFilters)).length
+        });
+        // The card toggles mirror the same flags edited on the filter page.
+        annToggle.checked = ann ? ann.enabled : false;
+        regexToggle.checked = config.regexFilters;
     };
     updateFilterSummary();
+    annToggle.onchange = (e) => {
+        const ann = config.filters.find(f => f.kind === 'annotations');
+        if (!ann) return;
+        ann.enabled = e.target.checked;
+        saveList();
+        renderFilterList();
+        updateFilterSummary();
+    };
+    regexToggle.onchange = (e) => {
+        saveRegexFilters(e.target.checked);
+        renderFilterList();
+        updateFilterSummary();
+    };
 
     const sbCard = card('SponsorBlock', 'skipForward');
     sbCard.style.gridColumn = '1 / -1';
@@ -621,7 +652,9 @@ export function openSettingsModal() {
     // overlay: one overlay means no stacking problems, and it reads like a
     // settings sub-screen.
     const showFiltersPage = (show) => {
-        grid.style.display = show ? 'none' : '';
+        // 'grid' explicitly: clearing the inline display would fall back to
+        // block and stack the cards in one column after coming back.
+        grid.style.display = show ? 'none' : 'grid';
         filterPage.style.display = show ? '' : 'none';
         if (!show) updateFilterSummary();
     };

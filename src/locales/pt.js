@@ -39,6 +39,7 @@ export default {
     'settings.sectionText': 'Limpeza de texto',
     'settings.copyOnClick': 'Copiar legendas em vez de baixar',
     'settings.cleanAnnotations': 'Remover anotações de som como [música]',
+    'settings.regexFilters': 'Filtros regex próprios',
     'settings.cleanHint': 'Aplica-se ao texto salvo ou copiado, linha a linha',
     'settings.filtersSummary': 'Filtros ativos: {count}',
     'settings.configureFilters': 'Configurar…',

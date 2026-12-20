@@ -39,6 +39,7 @@ export default {
     'settings.sectionText': 'Text cleanup',
     'settings.copyOnClick': 'Copy subtitles instead of downloading',
     'settings.cleanAnnotations': 'Remove sound annotations like [music]',
+    'settings.regexFilters': 'Custom regex filters',
     'settings.cleanHint': 'Applies to the saved or copied text, line by line',
     'settings.filtersSummary': 'Active filters: {count}',
     'settings.configureFilters': 'Configure…',

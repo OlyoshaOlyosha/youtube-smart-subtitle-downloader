@@ -71,3 +71,14 @@ test('applyFilters ignores an invalid pattern', () => {
     const filters = [{ id: 'f1', kind: 'regex', pattern: '([', mode: 'match', enabled: true }];
     assert.equal(applyFilters('unchanged', filters), 'unchanged');
 });
+
+test('the regex master switch gates user filters but not annotations', () => {
+    const filters = [
+        { id: 'annotations', kind: 'annotations', enabled: true },
+        { id: 'f1', kind: 'regex', pattern: 'um', mode: 'match', enabled: true }
+    ];
+    assert.equal(applyFilters('Hello um [music]', filters, false), 'Hello um');
+    assert.equal(applyFilters('Hello um [music]', filters, true), 'Hello ');
+    assert.equal(filtersActive(filters, false), true, 'annotations still active');
+    assert.equal(filtersActive([filters[1]], false), false, 'only regex, master off');
+});

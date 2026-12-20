@@ -39,6 +39,7 @@ export default {
     'settings.sectionText': 'Pembersihan teks',
     'settings.copyOnClick': 'Salin subtitle alih-alih mengunduh',
     'settings.cleanAnnotations': 'Hapus anotasi suara seperti [musik]',
+    'settings.regexFilters': 'Filter regex sendiri',
     'settings.cleanHint': 'Berlaku untuk teks yang disimpan atau disalin, baris demi baris',
     'settings.filtersSummary': 'Filter aktif: {count}',
     'settings.configureFilters': 'Konfigurasi…',

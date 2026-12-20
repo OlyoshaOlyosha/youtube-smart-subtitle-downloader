@@ -39,6 +39,7 @@ export default {
     'settings.sectionText': 'Очистка текста',
     'settings.copyOnClick': 'Копировать субтитры вместо скачивания',
     'settings.cleanAnnotations': 'Убирать пометки вроде [музыка]',
+    'settings.regexFilters': 'Свои regex-фильтры',
     'settings.cleanHint': 'Применяется к сохранённому или скопированному тексту, построчно',
     'settings.filtersSummary': 'Активных фильтров: {count}',
     'settings.configureFilters': 'Настроить…',

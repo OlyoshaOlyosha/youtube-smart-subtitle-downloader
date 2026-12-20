@@ -66,11 +66,11 @@ export const copyToClipboard = async (text) => {
 
 // Text cleanup runs per line through the configured filter list and drops
 // lines that become empty (an SRT block with no text is invalid).
-const cleanLine = (text) => applyFilters(text, config.filters).trim();
-const cleanLines = (lines) => filtersActive(config.filters)
+const cleanLine = (text) => applyFilters(text, config.filters, config.regexFilters).trim();
+const cleanLines = (lines) => filtersActive(config.filters, config.regexFilters)
     ? lines.map(line => ({ ...line, text: cleanLine(line.text) })).filter(line => line.text)
     : lines;
-const cleanText = (text) => filtersActive(config.filters)
+const cleanText = (text) => filtersActive(config.filters, config.regexFilters)
     ? text.split('\n').map(cleanLine).filter(Boolean).join('\n')
     : text;
 
