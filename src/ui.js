@@ -637,12 +637,16 @@ export function openSettingsModal() {
             filterList.querySelector(`input[data-id="${empty.id}"]`)?.focus();
             return;
         }
+        // A fresh filter should work right away: enable the master gate if
+        // it is off (it defaults to off because there are no filters then).
+        if (!config.regexFilters) saveRegexFilters(true);
         config.filters.push({ id: nextFilterId(config.filters), kind: 'regex', pattern: '', mode: 'match', enabled: true });
         saveList();
         renderFilterList();
         // Jump into the new row so it is clear where to type.
         const inputs = [...filterList.querySelectorAll('input:not([type="checkbox"])')];
         inputs[inputs.length - 1]?.focus();
+        updateFilterSummary();
     };
     filterPage.appendChild(addFilterBtn);
     renderFilterList();

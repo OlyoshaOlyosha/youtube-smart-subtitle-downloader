@@ -964,7 +964,7 @@ ${line.text}`).join("\n\n");
     sbEnabled: GM_getValue("sbEnabled", false),
     sbCategories: readSbCategories(),
     copyOnClick: GM_getValue("copyOnClick", false),
-    regexFilters: GM_getValue("regexFilters", true),
+    regexFilters: GM_getValue("regexFilters", false),
     multiSelect: GM_getValue("multiSelect", false),
     filters: readFilters(),
     expanded: false
@@ -2326,11 +2326,13 @@ ${text}`).join("\n\n");
         filterList.querySelector(`input[data-id="${empty.id}"]`)?.focus();
         return;
       }
+      if (!config.regexFilters) saveRegexFilters(true);
       config.filters.push({ id: nextFilterId(config.filters), kind: "regex", pattern: "", mode: "match", enabled: true });
       saveList();
       renderFilterList();
       const inputs = [...filterList.querySelectorAll('input:not([type="checkbox"])')];
       inputs[inputs.length - 1]?.focus();
+      updateFilterSummary();
     };
     filterPage.appendChild(addFilterBtn);
     renderFilterList();

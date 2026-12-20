@@ -37,7 +37,7 @@ export const config = {
     sbEnabled: GM_getValue('sbEnabled', false),
     sbCategories: readSbCategories(),
     copyOnClick: GM_getValue('copyOnClick', false),
-    regexFilters: GM_getValue('regexFilters', true),
+    regexFilters: GM_getValue('regexFilters', false),
     multiSelect: GM_getValue('multiSelect', false),
     filters: readFilters(),
     expanded: false
