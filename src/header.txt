@@ -19,6 +19,7 @@
 // @grant        GM_notification
 // @grant        GM_registerMenuCommand
 // @grant        GM_setClipboard
+// @grant        GM_deleteValue
 // @run-at       document-start
 // @connect      youtube.com
 // @connect      googlevideo.com

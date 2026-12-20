@@ -19,6 +19,7 @@
 // @grant        GM_notification
 // @grant        GM_registerMenuCommand
 // @grant        GM_setClipboard
+// @grant        GM_deleteValue
 // @run-at       document-start
 // @connect      youtube.com
 // @connect      googlevideo.com
@@ -71,6 +72,9 @@
     "settings.copyOnClick": "Copy subtitles instead of downloading",
     "settings.cleanAnnotations": "Remove sound annotations like [music]",
     "settings.cleanHint": "Applies to the saved or copied text, line by line",
+    "settings.addFilter": "Add filter",
+    "settings.resetAll": "Reset all settings",
+    "settings.resetAllConfirm": "Reset every setting to its default? This cannot be undone.",
     "settings.customFilterPlaceholder": "Custom filter (regex), e.g. \\[.*?\\]",
     "settings.customFilterMatch": "Remove matched text only",
     "settings.customFilterLine": "Remove entire matching lines",
@@ -85,7 +89,7 @@
     "notify.copyFailed": "Could not copy the diagnostics",
     "notify.copiedSubs": "Subtitles copied to the clipboard",
     "notify.copySubsFailed": "Could not copy the subtitles",
-    "settings.sbHint": "Skip SponsorBlock segments when downloading (native captions only)",
+    "settings.sbHint": "Skip SponsorBlock segments when downloading (only tracks with timings, i.e. native YouTube captions)",
     "sb.cat.sponsor": "Sponsor",
     "sb.cat.selfpromo": "Unpaid/Self Promotion",
     "sb.cat.exclusive_access": "Exclusive Access",
@@ -147,6 +151,9 @@
     "settings.copyOnClick": "Копировать субтитры вместо скачивания",
     "settings.cleanAnnotations": "Убирать пометки вроде [музыка]",
     "settings.cleanHint": "Применяется к сохранённому или скопированному тексту, построчно",
+    "settings.addFilter": "Добавить фильтр",
+    "settings.resetAll": "Сбросить все настройки",
+    "settings.resetAllConfirm": "Сбросить все настройки по умолчанию? Это нельзя отменить.",
     "settings.customFilterPlaceholder": "Свой фильтр (regex), напр. \\[.*?\\]",
     "settings.customFilterMatch": "Удалить только совпавший текст",
     "settings.customFilterLine": "Удалить строки целиком",
@@ -161,7 +168,7 @@
     "notify.copyFailed": "Не удалось скопировать диагностику",
     "notify.copiedSubs": "Субтитры скопированы в буфер обмена",
     "notify.copySubsFailed": "Не удалось скопировать субтитры",
-    "settings.sbHint": "Пропускать сегменты SponsorBlock при скачивании (только родные субтитры)",
+    "settings.sbHint": "Пропускать сегменты SponsorBlock при скачивании (только дорожки с таймингами, то есть родные субтитры YouTube)",
     "sb.cat.sponsor": "Спонсор",
     "sb.cat.selfpromo": "Безвозмездная или самореклама",
     "sb.cat.exclusive_access": "Эксклюзивный доступ",
@@ -223,6 +230,9 @@
     "settings.copyOnClick": "Copiar subtítulos en lugar de descargar",
     "settings.cleanAnnotations": "Quitar anotaciones de sonido como [música]",
     "settings.cleanHint": "Se aplica al texto guardado o copiado, línea por línea",
+    "settings.addFilter": "Añadir filtro",
+    "settings.resetAll": "Restablecer todos los ajustes",
+    "settings.resetAllConfirm": "¿Restablecer todos los ajustes a sus valores por defecto? No se puede deshacer.",
     "settings.customFilterPlaceholder": "Filtro propio (regex), p. ej. \\[.*?\\]",
     "settings.customFilterMatch": "Eliminar solo el texto coincidente",
     "settings.customFilterLine": "Eliminar las líneas coincidentes enteras",
@@ -237,7 +247,7 @@
     "notify.copyFailed": "No se pudo copiar el diagnóstico",
     "notify.copiedSubs": "Subtítulos copiados al portapapeles",
     "notify.copySubsFailed": "No se pudieron copiar los subtítulos",
-    "settings.sbHint": "Omitir segmentos de SponsorBlock al descargar (solo subtítulos nativos)",
+    "settings.sbHint": "Omitir segmentos de SponsorBlock al descargar (solo pistas con marcas de tiempo, es decir, subtítulos nativos de YouTube)",
     "sb.cat.sponsor": "Patrocinador",
     "sb.cat.selfpromo": "Promoción Propia/No Remunerada",
     "sb.cat.exclusive_access": "Acceso Exclusivo",
@@ -299,6 +309,9 @@
     "settings.copyOnClick": "Copiar legendas em vez de baixar",
     "settings.cleanAnnotations": "Remover anotações de som como [música]",
     "settings.cleanHint": "Aplica-se ao texto salvo ou copiado, linha a linha",
+    "settings.addFilter": "Adicionar filtro",
+    "settings.resetAll": "Redefinir todas as configurações",
+    "settings.resetAllConfirm": "Redefinir todas as configurações para o padrão? Isso não pode ser desfeito.",
     "settings.customFilterPlaceholder": "Filtro personalizado (regex), ex. \\[.*?\\]",
     "settings.customFilterMatch": "Remover somente o texto correspondente",
     "settings.customFilterLine": "Remover as linhas correspondentes inteiras",
@@ -313,7 +326,7 @@
     "notify.copyFailed": "Não foi possível copiar o diagnóstico",
     "notify.copiedSubs": "Legendas copiadas para a área de transferência",
     "notify.copySubsFailed": "Não foi possível copiar as legendas",
-    "settings.sbHint": "Pular segmentos do SponsorBlock ao baixar (somente legendas nativas)",
+    "settings.sbHint": "Pular segmentos do SponsorBlock ao baixar (somente faixas com marcação de tempo, ou seja, legendas nativas do YouTube)",
     "sb.cat.sponsor": "Patrocinador",
     "sb.cat.selfpromo": "Não-pago/Autopromoção",
     "sb.cat.exclusive_access": "Acesso exclusivo",
@@ -375,6 +388,9 @@
     "settings.copyOnClick": "डाउनलोड करने के बजाय सबटाइटल कॉपी करें",
     "settings.cleanAnnotations": "[music] जैसी ध्वनि टिप्पणियाँ हटाएँ",
     "settings.cleanHint": "सहेजे या कॉपी किए गए टेक्स्ट पर, पंक्ति दर पंक्ति लागू होता है",
+    "settings.addFilter": "फ़िल्टर जोड़ें",
+    "settings.resetAll": "सभी सेटिंग्स रीसेट करें",
+    "settings.resetAllConfirm": "सभी सेटिंग्स को डिफ़ॉल्ट पर रीसेट करें? इसे पूर्ववत नहीं किया जा सकता।",
     "settings.customFilterPlaceholder": "कस्टम फ़िल्टर (regex), जैसे \\[.*?\\]",
     "settings.customFilterMatch": "केवल मेल खाता टेक्स्ट हटाएँ",
     "settings.customFilterLine": "मेल खाती पूरी पंक्तियाँ हटाएँ",
@@ -389,7 +405,7 @@
     "notify.copyFailed": "डायग्नोस्टिक्स कॉपी नहीं हो सका",
     "notify.copiedSubs": "सबटाइटल क्लिपबोर्ड पर कॉपी हो गए",
     "notify.copySubsFailed": "सबटाइटल कॉपी नहीं हो सके",
-    "settings.sbHint": "डाउनलोड करते समय SponsorBlock सेगमेंट छोड़ें (केवल मूल सबटाइटल)",
+    "settings.sbHint": "डाउनलोड करते समय SponsorBlock सेगमेंट छोड़ें (केवल टाइमस्टैम्प वाली ट्रैक, यानी YouTube के मूल सबटाइटल)",
     "sb.cat.sponsor": "प्रायोजक",
     "sb.cat.selfpromo": "अवैतनिक/स्व-प्रचार",
     "sb.cat.exclusive_access": "विशेष पहुँच",
@@ -451,6 +467,9 @@
     "settings.copyOnClick": "Salin subtitle alih-alih mengunduh",
     "settings.cleanAnnotations": "Hapus anotasi suara seperti [musik]",
     "settings.cleanHint": "Berlaku untuk teks yang disimpan atau disalin, baris demi baris",
+    "settings.addFilter": "Tambah filter",
+    "settings.resetAll": "Setel ulang semua pengaturan",
+    "settings.resetAllConfirm": "Setel ulang semua pengaturan ke bawaan? Ini tidak bisa dibatalkan.",
     "settings.customFilterPlaceholder": "Filter khusus (regex), mis. \\[.*?\\]",
     "settings.customFilterMatch": "Hapus hanya teks yang cocok",
     "settings.customFilterLine": "Hapus seluruh baris yang cocok",
@@ -465,7 +484,7 @@
     "notify.copyFailed": "Gagal menyalin diagnostik",
     "notify.copiedSubs": "Subtitle disalin ke papan klip",
     "notify.copySubsFailed": "Gagal menyalin subtitle",
-    "settings.sbHint": "Lewati segmen SponsorBlock saat mengunduh (hanya subtitle asli)",
+    "settings.sbHint": "Lewati segmen SponsorBlock saat mengunduh (hanya jalur dengan penanda waktu, yaitu subtitle asli YouTube)",
     "sb.cat.sponsor": "Sponsor",
     "sb.cat.selfpromo": "Promosi Diri Sendiri/Tidak Dibayar",
     "sb.cat.exclusive_access": "Akses Eksklusif",
@@ -527,6 +546,9 @@
     "settings.copyOnClick": "Untertitel kopieren statt herunterladen",
     "settings.cleanAnnotations": "Geräusch-Anmerkungen wie [Musik] entfernen",
     "settings.cleanHint": "Gilt für den gespeicherten oder kopierten Text, Zeile für Zeile",
+    "settings.addFilter": "Filter hinzufügen",
+    "settings.resetAll": "Alle Einstellungen zurücksetzen",
+    "settings.resetAllConfirm": "Alle Einstellungen auf die Standardwerte zurücksetzen? Das lässt sich nicht rückgängig machen.",
     "settings.customFilterPlaceholder": "Eigener Filter (Regex), z. B. \\[.*?\\]",
     "settings.customFilterMatch": "Nur den Treffer entfernen",
     "settings.customFilterLine": "Ganze passende Zeilen entfernen",
@@ -541,7 +563,7 @@
     "notify.copyFailed": "Diagnose konnte nicht kopiert werden",
     "notify.copiedSubs": "Untertitel in die Zwischenablage kopiert",
     "notify.copySubsFailed": "Untertitel konnten nicht kopiert werden",
-    "settings.sbHint": "SponsorBlock-Abschnitte beim Herunterladen überspringen (nur native Untertitel)",
+    "settings.sbHint": "SponsorBlock-Abschnitte beim Herunterladen überspringen (nur Spuren mit Zeitangaben, also native YouTube-Untertitel)",
     "sb.cat.sponsor": "Sponsor",
     "sb.cat.selfpromo": "Unbezahlt/Eigenwerbung",
     "sb.cat.exclusive_access": "Exklusiver Zugriff",
@@ -603,6 +625,9 @@
     "settings.copyOnClick": "Copier les sous-titres au lieu de les télécharger",
     "settings.cleanAnnotations": "Supprimer les annotations sonores comme [musique]",
     "settings.cleanHint": "S’applique au texte enregistré ou copié, ligne par ligne",
+    "settings.addFilter": "Ajouter un filtre",
+    "settings.resetAll": "Réinitialiser tous les réglages",
+    "settings.resetAllConfirm": "Réinitialiser tous les réglages aux valeurs par défaut ? Irréversible.",
     "settings.customFilterPlaceholder": "Filtre personnalisé (regex), p. ex. \\[.*?\\]",
     "settings.customFilterMatch": "Supprimer uniquement le texte trouvé",
     "settings.customFilterLine": "Supprimer les lignes entières trouvées",
@@ -617,7 +642,7 @@
     "notify.copyFailed": "Impossible de copier le diagnostic",
     "notify.copiedSubs": "Sous-titres copiés dans le presse-papiers",
     "notify.copySubsFailed": "Impossible de copier les sous-titres",
-    "settings.sbHint": "Ignorer les segments SponsorBlock au téléchargement (sous-titres natifs uniquement)",
+    "settings.sbHint": "Ignorer les segments SponsorBlock au téléchargement (seulement les pistes horodatées, c’est-à-dire les sous-titres natifs de YouTube)",
     "sb.cat.sponsor": "Message sponsorisé",
     "sb.cat.selfpromo": "Non rémunéré/autopromotion",
     "sb.cat.exclusive_access": "Accès exclusif",
@@ -674,6 +699,173 @@
     return text;
   }
 
+  // src/parsers.js
+  function parseJSON3(text) {
+    try {
+      const data = JSON.parse(text);
+      const events = data.events || [];
+      const lines = [];
+      events.forEach((e) => {
+        if (e.segs) {
+          const str = e.segs.map((s) => s.utf8).join("").replace(/\n/g, " ").trim();
+          if (str) {
+            lines.push({ start: (e.tStartMs || 0) / 1e3, dur: (e.dDurationMs || 0) / 1e3, text: str });
+          }
+        }
+      });
+      return lines;
+    } catch (err) {
+      console.error("JSON3 parse error", err);
+      return [];
+    }
+  }
+  function formatTimeSRT(seconds) {
+    const date = new Date(seconds * 1e3);
+    const h = String(Math.floor(seconds / 3600)).padStart(2, "0");
+    const m = String(date.getUTCMinutes()).padStart(2, "0");
+    const s = String(date.getUTCSeconds()).padStart(2, "0");
+    const ms = String(date.getUTCMilliseconds()).padStart(3, "0");
+    return `${h}:${m}:${s},${ms}`;
+  }
+  var parseTimestamp = (value) => {
+    const parts = value.split(":").map(parseFloat);
+    while (parts.length < 3) parts.unshift(0);
+    const [h, m, s] = parts;
+    return h * 3600 + m * 60 + s;
+  };
+  function parseXML(xmlText) {
+    const parser = new DOMParser();
+    const xmlDoc = parser.parseFromString(xmlText, "text/xml");
+    const texts = xmlDoc.getElementsByTagName("text");
+    const lines = [];
+    for (let i = 0; i < texts.length; i++) {
+      const start = parseFloat(texts[i].getAttribute("start"));
+      const dur = parseFloat(texts[i].getAttribute("dur")) || 0;
+      const content = texts[i].textContent.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+      if (!content.trim()) continue;
+      lines.push({ start, dur, text: content });
+    }
+    return lines;
+  }
+  function parseVTT(text) {
+    const lines = [];
+    const blocks = text.replace(/\r/g, "").split(/\n{2,}/);
+    for (const block of blocks) {
+      const rows = block.split("\n").filter((row) => row.trim());
+      const timeIndex = rows.findIndex((row) => row.includes("-->"));
+      if (timeIndex === -1) continue;
+      const [from, to] = rows[timeIndex].split("-->").map((part) => part.trim().split(/\s+/)[0]);
+      const start = parseTimestamp(from);
+      const end = parseTimestamp(to);
+      const content = rows.slice(timeIndex + 1).join(" ").replace(/<[^>]+>/g, "").trim();
+      if (content) lines.push({ start, dur: Math.max(0, end - start), text: content });
+    }
+    return lines;
+  }
+  var linesToTXT = (lines) => lines.map((line) => line.text).join("\n");
+  var linesToSRT = (lines) => lines.map((line, i) => `${i + 1}
+${formatTimeSRT(line.start)} --> ${formatTimeSRT(line.start + line.dur)}
+${line.text}`).join("\n\n");
+  function stripAnnotations(text) {
+    let result = text;
+    let previous;
+    do {
+      previous = result;
+      result = result.replace(/\([^()]*\)|\[[^[\]]*\]|\{[^{}]*\}/g, "");
+      result = result.replace(/♪[^♪]*♪/g, "");
+    } while (result !== previous);
+    return result.replace(/\s+/g, " ").trim();
+  }
+  function applyRegexFilter(text, pattern, mode = "match") {
+    if (!pattern) return text;
+    try {
+      if (mode === "line") return new RegExp(pattern).test(text) ? "" : text;
+      return text.replace(new RegExp(pattern, "g"), "");
+    } catch {
+      return text;
+    }
+  }
+  function cleanToTXT(text, type) {
+    let rawLines = [];
+    if (type === "vtt" || type === "srt") {
+      rawLines = text.split("\n").filter((line) => {
+        const t2 = line.trim();
+        if (t2 === "") return false;
+        if (/^\d+$/.test(t2)) return false;
+        if (/^\d{2}:\d{2}:\d{2}[,.]\d{3}\s*-->/.test(t2)) return false;
+        if (t2.startsWith("WEBVTT")) return false;
+        return true;
+      });
+    }
+    const cleanLines2 = rawLines.map((line) => line.replace(/<[^>]+>/g, "").trim()).filter(Boolean);
+    const result = [];
+    for (let i = 0; i < cleanLines2.length; i++) {
+      if (i === 0 || cleanLines2[i] !== cleanLines2[i - 1]) result.push(cleanLines2[i]);
+    }
+    return result.join("\n");
+  }
+
+  // src/filters.js
+  var ANNOTATIONS_ID = "annotations";
+  var defaultFilters = () => [{ id: ANNOTATIONS_ID, kind: "annotations", enabled: false }];
+  function normalizeFilters(raw, legacy = {}) {
+    let list = raw;
+    if (typeof list === "string") {
+      try {
+        list = JSON.parse(list);
+      } catch {
+        list = null;
+      }
+    }
+    if (!Array.isArray(list)) {
+      const migrated = defaultFilters();
+      migrated[0].enabled = !!legacy.cleanAnnotations;
+      if (legacy.customFilter) {
+        migrated.push({
+          id: "f1",
+          kind: "regex",
+          pattern: String(legacy.customFilter),
+          mode: legacy.customFilterMode === "line" ? "line" : "match",
+          enabled: true
+        });
+      }
+      return migrated;
+    }
+    const ids = /* @__PURE__ */ new Set();
+    let hasAnnotations = false;
+    return list.filter((entry) => entry && typeof entry === "object").map((entry) => ({
+      id: String(entry.id || ""),
+      kind: entry.kind === "annotations" ? "annotations" : "regex",
+      pattern: entry.kind === "annotations" ? void 0 : String(entry.pattern || ""),
+      mode: entry.mode === "line" ? "line" : "match",
+      enabled: !!entry.enabled
+    })).filter((entry) => {
+      if (!entry.id || ids.has(entry.id)) return false;
+      if (entry.kind === "annotations") {
+        if (hasAnnotations) return false;
+        hasAnnotations = true;
+      }
+      ids.add(entry.id);
+      return true;
+    });
+  }
+  var nextFilterId = (list) => {
+    const max = list.reduce((acc, entry) => {
+      const match = /^f(\d+)$/.exec(entry.id);
+      return match ? Math.max(acc, Number(match[1])) : acc;
+    }, 0);
+    return "f" + (max + 1);
+  };
+  var filtersActive = (filters) => filters.some((entry) => entry.enabled);
+  function applyFilters(text, filters) {
+    let result = text;
+    for (const entry of filters) {
+      if (!entry.enabled) continue;
+      result = entry.kind === "annotations" ? stripAnnotations(result) : applyRegexFilter(result, entry.pattern, entry.mode);
+    }
+    return result;
+  }
+
   // src/settings.js
   var SB_CATEGORIES = [
     "sponsor",
@@ -696,6 +888,25 @@
       return DEFAULT_SB_CATEGORIES;
     }
   };
+  var STORAGE_KEYS = [
+    "subFormat",
+    "subPlacement",
+    "language",
+    "devMode",
+    "sbEnabled",
+    "sbCategories",
+    "copyOnClick",
+    "multiSelect",
+    "cleanAnnotations",
+    "customFilter",
+    "customFilterMode",
+    "filters"
+  ];
+  var readFilters = () => normalizeFilters(GM_getValue("filters", null), {
+    cleanAnnotations: GM_getValue("cleanAnnotations", false),
+    customFilter: GM_getValue("customFilter", ""),
+    customFilterMode: GM_getValue("customFilterMode", "match")
+  });
   var config = {
     format: GM_getValue("subFormat", "txt"),
     placement: GM_getValue("subPlacement", "likes"),
@@ -704,9 +915,7 @@
     sbCategories: readSbCategories(),
     copyOnClick: GM_getValue("copyOnClick", false),
     multiSelect: GM_getValue("multiSelect", false),
-    cleanAnnotations: GM_getValue("cleanAnnotations", false),
-    customFilter: GM_getValue("customFilter", ""),
-    customFilterMode: GM_getValue("customFilterMode", "match"),
+    filters: readFilters(),
     expanded: false
   };
   function saveFormat(value) {
@@ -733,17 +942,12 @@
     config.copyOnClick = value;
     GM_setValue("copyOnClick", value);
   }
-  function saveCleanAnnotations(value) {
-    config.cleanAnnotations = value;
-    GM_setValue("cleanAnnotations", value);
+  function saveFilters(list) {
+    config.filters = list;
+    GM_setValue("filters", JSON.stringify(list));
   }
-  function saveCustomFilter(value) {
-    config.customFilter = value;
-    GM_setValue("customFilter", value);
-  }
-  function saveCustomFilterMode(value) {
-    config.customFilterMode = value;
-    GM_setValue("customFilterMode", value);
+  function resetSettings() {
+    for (const key of STORAGE_KEYS) GM_deleteValue(key);
   }
   function saveMultiSelect(value) {
     config.multiSelect = value;
@@ -966,112 +1170,6 @@
     });
   }
 
-  // src/parsers.js
-  function parseJSON3(text) {
-    try {
-      const data = JSON.parse(text);
-      const events = data.events || [];
-      const lines = [];
-      events.forEach((e) => {
-        if (e.segs) {
-          const str = e.segs.map((s) => s.utf8).join("").replace(/\n/g, " ").trim();
-          if (str) {
-            lines.push({ start: (e.tStartMs || 0) / 1e3, dur: (e.dDurationMs || 0) / 1e3, text: str });
-          }
-        }
-      });
-      return lines;
-    } catch (err) {
-      console.error("JSON3 parse error", err);
-      return [];
-    }
-  }
-  function formatTimeSRT(seconds) {
-    const date = new Date(seconds * 1e3);
-    const h = String(Math.floor(seconds / 3600)).padStart(2, "0");
-    const m = String(date.getUTCMinutes()).padStart(2, "0");
-    const s = String(date.getUTCSeconds()).padStart(2, "0");
-    const ms = String(date.getUTCMilliseconds()).padStart(3, "0");
-    return `${h}:${m}:${s},${ms}`;
-  }
-  var parseTimestamp = (value) => {
-    const parts = value.split(":").map(parseFloat);
-    while (parts.length < 3) parts.unshift(0);
-    const [h, m, s] = parts;
-    return h * 3600 + m * 60 + s;
-  };
-  function parseXML(xmlText) {
-    const parser = new DOMParser();
-    const xmlDoc = parser.parseFromString(xmlText, "text/xml");
-    const texts = xmlDoc.getElementsByTagName("text");
-    const lines = [];
-    for (let i = 0; i < texts.length; i++) {
-      const start = parseFloat(texts[i].getAttribute("start"));
-      const dur = parseFloat(texts[i].getAttribute("dur")) || 0;
-      const content = texts[i].textContent.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
-      if (!content.trim()) continue;
-      lines.push({ start, dur, text: content });
-    }
-    return lines;
-  }
-  function parseVTT(text) {
-    const lines = [];
-    const blocks = text.replace(/\r/g, "").split(/\n{2,}/);
-    for (const block of blocks) {
-      const rows = block.split("\n").filter((row) => row.trim());
-      const timeIndex = rows.findIndex((row) => row.includes("-->"));
-      if (timeIndex === -1) continue;
-      const [from, to] = rows[timeIndex].split("-->").map((part) => part.trim().split(/\s+/)[0]);
-      const start = parseTimestamp(from);
-      const end = parseTimestamp(to);
-      const content = rows.slice(timeIndex + 1).join(" ").replace(/<[^>]+>/g, "").trim();
-      if (content) lines.push({ start, dur: Math.max(0, end - start), text: content });
-    }
-    return lines;
-  }
-  var linesToTXT = (lines) => lines.map((line) => line.text).join("\n");
-  var linesToSRT = (lines) => lines.map((line, i) => `${i + 1}
-${formatTimeSRT(line.start)} --> ${formatTimeSRT(line.start + line.dur)}
-${line.text}`).join("\n\n");
-  function stripAnnotations(text) {
-    let result = text;
-    let previous;
-    do {
-      previous = result;
-      result = result.replace(/\([^()]*\)|\[[^[\]]*\]|\{[^{}]*\}/g, "");
-      result = result.replace(/♪[^♪]*♪/g, "");
-    } while (result !== previous);
-    return result.replace(/\s+/g, " ").trim();
-  }
-  function applyRegexFilter(text, pattern, mode = "match") {
-    if (!pattern) return text;
-    try {
-      if (mode === "line") return new RegExp(pattern).test(text) ? "" : text;
-      return text.replace(new RegExp(pattern, "g"), "");
-    } catch {
-      return text;
-    }
-  }
-  function cleanToTXT(text, type) {
-    let rawLines = [];
-    if (type === "vtt" || type === "srt") {
-      rawLines = text.split("\n").filter((line) => {
-        const t2 = line.trim();
-        if (t2 === "") return false;
-        if (/^\d+$/.test(t2)) return false;
-        if (/^\d{2}:\d{2}:\d{2}[,.]\d{3}\s*-->/.test(t2)) return false;
-        if (t2.startsWith("WEBVTT")) return false;
-        return true;
-      });
-    }
-    const cleanLines2 = rawLines.map((line) => line.replace(/<[^>]+>/g, "").trim()).filter(Boolean);
-    const result = [];
-    for (let i = 0; i < cleanLines2.length; i++) {
-      if (i === 0 || cleanLines2[i] !== cleanLines2[i - 1]) result.push(cleanLines2[i]);
-    }
-    return result.join("\n");
-  }
-
   // src/toast.js
   function showToast(message) {
     const toast = document.createElement("div");
@@ -1271,14 +1369,9 @@ ${line.text}`).join("\n\n");
       return false;
     }
   };
-  var cleaningActive = () => config.cleanAnnotations || config.customFilter;
-  var cleanLine = (text) => {
-    let result = config.cleanAnnotations ? stripAnnotations(text) : text;
-    if (config.customFilter) result = applyRegexFilter(result, config.customFilter, config.customFilterMode);
-    return result.trim();
-  };
-  var cleanLines = (lines) => cleaningActive() ? lines.map((line) => ({ ...line, text: cleanLine(line.text) })).filter((line) => line.text) : lines;
-  var cleanText = (text) => cleaningActive() ? text.split("\n").map(cleanLine).filter(Boolean).join("\n") : text;
+  var cleanLine = (text) => applyFilters(text, config.filters).trim();
+  var cleanLines = (lines) => filtersActive(config.filters) ? lines.map((line) => ({ ...line, text: cleanLine(line.text) })).filter((line) => line.text) : lines;
+  var cleanText = (text) => filtersActive(config.filters) ? text.split("\n").map(cleanLine).filter(Boolean).join("\n") : text;
   function buildCaptionText(captionObj, text, type, segments = []) {
     if (type === "xml") {
       const kept = cleanLines(filterLines(parseXML(text), segments));
@@ -1296,7 +1389,7 @@ ${line.text}`).join("\n\n");
     }
     if (type === "json") {
       if (typeof captionObj.data === "object" && captionObj.data.subtitles) {
-        const parsed2 = captionObj.data.subtitles.map((p) => ({ text: cleaningActive() ? cleanLine(p.text) : p.text })).filter((p) => p.text);
+        const parsed2 = captionObj.data.subtitles.map((p) => ({ text: cleanLine(p.text) })).filter((p) => p.text);
         if (config.format === "txt") return parsed2.map((p) => p.text).join("\n");
         return parsed2.map((p, i) => `${i + 1}
 00:00:00,000 --> 00:00:05,000
@@ -1570,6 +1663,21 @@ ${p.text}`).join("\n\n");
     filter: {
       shapes: [
         ["path", { d: "M22 3H2l8 9.46V19l4 2v-8.54L22 3z" }]
+      ]
+    },
+    trash: {
+      shapes: [
+        ["path", { d: "M3 6h18" }],
+        ["path", { d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" }],
+        ["path", { d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" }],
+        ["path", { d: "M10 11v6" }],
+        ["path", { d: "M14 11v6" }]
+      ]
+    },
+    plus: {
+      shapes: [
+        ["path", { d: "M5 12h14" }],
+        ["path", { d: "M12 5v14" }]
       ]
     }
   };
@@ -1996,28 +2104,85 @@ ${text}`).join("\n\n");
     legend.appendChild(legendItem("#ff9800", t("settings.colorVotDesc")));
     interfaceCard.appendChild(legend);
     const textCard = card(t("settings.sectionText"), "filter");
-    const cleanLine2 = row();
-    const cleanBox = toggle("yt-sub-cleanann", config.cleanAnnotations);
-    cleanLine2.appendChild(cleanBox);
-    cleanLine2.appendChild(make("span", "font-size: 13px;", t("settings.cleanAnnotations")));
-    textCard.appendChild(cleanLine2);
-    textCard.appendChild(make("div", `font-size: 12px; color: ${c.subtle}; margin: 2px 0 0 24px;`, t("settings.cleanHint")));
-    const filterInput = make("input", `box-sizing: border-box; width: 100%; margin-top: 8px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 6px 8px; font: 13px Roboto, sans-serif;`);
-    filterInput.id = "yt-sub-customfilter";
-    filterInput.placeholder = t("settings.customFilterPlaceholder");
-    filterInput.value = config.customFilter;
-    textCard.appendChild(filterInput);
-    const filterMode = make("select", `width: 100%; margin-top: 6px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 6px 8px; font: 13px Roboto, sans-serif;`);
-    for (const [value, label] of [
-      ["match", t("settings.customFilterMatch")],
-      ["line", t("settings.customFilterLine")]
-    ]) {
-      const option = make("option", "", label);
-      option.value = value;
-      option.selected = config.customFilterMode === value;
-      filterMode.appendChild(option);
-    }
-    textCard.appendChild(filterMode);
+    textCard.appendChild(make("div", `font-size: 12px; color: ${c.subtle}; margin: 0 0 6px;`, t("settings.cleanHint")));
+    const filterList = make("div", "display: flex; flex-direction: column; gap: 8px;");
+    textCard.appendChild(filterList);
+    const saveList = () => saveFilters(config.filters.map((entry) => ({ ...entry })));
+    const trashButton = (action) => {
+      const node = make("button", `display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 24px; height: 24px; padding: 0; background: none; border: none; border-radius: 6px; cursor: pointer; color: ${c.muted};`);
+      const icon = createIcon("trash", 14);
+      if (icon) node.appendChild(icon);
+      node.onclick = action;
+      return node;
+    };
+    const renderFilterList = () => {
+      filterList.textContent = "";
+      for (const entry of config.filters) {
+        const box = make("div", `border: 1px solid ${c.border}; border-radius: 8px; padding: 6px 8px;`);
+        const head = row();
+        head.style.gap = "6px";
+        const entryToggle = toggle(null, entry.enabled);
+        entryToggle.onchange = (e) => {
+          entry.enabled = e.target.checked;
+          saveList();
+        };
+        head.appendChild(entryToggle);
+        if (entry.kind === "annotations") {
+          head.appendChild(make("span", "flex: 1 1 auto; font-size: 13px;", t("settings.cleanAnnotations")));
+        } else {
+          const input = make("input", `flex: 1 1 auto; min-width: 0; box-sizing: border-box; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 6px; padding: 4px 6px; font: 12px Roboto, sans-serif;`);
+          input.placeholder = t("settings.customFilterPlaceholder");
+          input.value = entry.pattern;
+          input.oninput = () => {
+            entry.pattern = input.value;
+            let valid = true;
+            try {
+              new RegExp(input.value);
+            } catch {
+              valid = false;
+            }
+            input.style.borderColor = input.value && !valid ? "#f44336" : c.controlBorder;
+            saveList();
+          };
+          head.appendChild(input);
+        }
+        head.appendChild(trashButton(() => {
+          config.filters = config.filters.filter((item) => item.id !== entry.id);
+          saveList();
+          renderFilterList();
+        }));
+        box.appendChild(head);
+        if (entry.kind === "regex") {
+          const mode = make("select", `width: 100%; margin-top: 6px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 6px; padding: 3px 4px; font: 12px Roboto, sans-serif;`);
+          for (const [value, label] of [
+            ["match", t("settings.customFilterMatch")],
+            ["line", t("settings.customFilterLine")]
+          ]) {
+            const option = make("option", "", label);
+            option.value = value;
+            option.selected = entry.mode === value;
+            mode.appendChild(option);
+          }
+          mode.onchange = (e) => {
+            entry.mode = e.target.value;
+            saveList();
+          };
+          box.appendChild(mode);
+        }
+        filterList.appendChild(box);
+      }
+    };
+    renderFilterList();
+    const addFilterBtn = make("button", `display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; background: none; border: 1px dashed ${c.controlBorder}; color: ${c.controlText}; border-radius: 8px; padding: 5px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`);
+    const plusIcon = createIcon("plus", 13);
+    if (plusIcon) addFilterBtn.appendChild(plusIcon);
+    addFilterBtn.appendChild(make("span", "", t("settings.addFilter")));
+    addFilterBtn.onclick = () => {
+      config.filters.push({ id: nextFilterId(config.filters), kind: "regex", pattern: "", mode: "match", enabled: true });
+      saveList();
+      renderFilterList();
+    };
+    textCard.appendChild(addFilterBtn);
     const sbCard = card("SponsorBlock", "skipForward");
     sbCard.style.gridColumn = "1 / -1";
     const sbLine = row();
@@ -2050,6 +2215,9 @@ ${text}`).join("\n\n");
     diagnostics.appendChild(actionButton("yt-sub-copy", t("settings.copyDiagnostics"), "clipboard"));
     diagnostics.appendChild(actionButton("yt-sub-report", t("settings.reportIssue"), "bug", true));
     diagnostics.appendChild(actionButton("yt-sub-idea", t("settings.suggestIdea"), "lightbulb", true));
+    const resetBtn = actionButton("yt-sub-reset", t("settings.resetAll"), "trash");
+    resetBtn.style.color = "#f44336";
+    diagnostics.appendChild(resetBtn);
     diagCard.appendChild(diagnostics);
     const grid = make("div", "display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; align-items: start;");
     grid.append(interfaceCard, textCard, sbCard, diagCard);
@@ -2077,18 +2245,6 @@ ${text}`).join("\n\n");
     };
     document.getElementById("yt-sub-devmode").onchange = (e) => saveDevMode(e.target.checked);
     copyBox.onchange = (e) => saveCopyOnClick(e.target.checked);
-    cleanBox.onchange = (e) => saveCleanAnnotations(e.target.checked);
-    filterInput.oninput = (e) => {
-      let valid = true;
-      try {
-        new RegExp(e.target.value);
-      } catch {
-        valid = false;
-      }
-      filterInput.style.borderColor = valid ? c.controlBorder : "#f44336";
-    };
-    filterInput.onchange = (e) => saveCustomFilter(e.target.value);
-    filterMode.onchange = (e) => saveCustomFilterMode(e.target.value);
     multiBox.onchange = (e) => {
       saveMultiSelect(e.target.checked);
       renderUI();
@@ -2117,6 +2273,11 @@ ${text}`).join("\n\n");
     };
     document.getElementById("yt-sub-idea").onclick = () => {
       window.open(IDEA_URL, "_blank", "noopener");
+    };
+    document.getElementById("yt-sub-reset").onclick = () => {
+      if (!confirm(t("settings.resetAllConfirm"))) return;
+      resetSettings();
+      location.reload();
     };
   }
 

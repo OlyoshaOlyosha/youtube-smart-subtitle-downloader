@@ -16,6 +16,20 @@ const readSbCategories = () => {
     }
 };
 
+import { normalizeFilters } from './filters.js';
+
+// Every persistent key this script writes. Reset-all in the settings wipes them.
+export const STORAGE_KEYS = [
+    'subFormat', 'subPlacement', 'language', 'devMode', 'sbEnabled', 'sbCategories',
+    'copyOnClick', 'multiSelect', 'cleanAnnotations', 'customFilter', 'customFilterMode', 'filters'
+];
+
+const readFilters = () => normalizeFilters(GM_getValue('filters', null), {
+    cleanAnnotations: GM_getValue('cleanAnnotations', false),
+    customFilter: GM_getValue('customFilter', ''),
+    customFilterMode: GM_getValue('customFilterMode', 'match')
+});
+
 export const config = {
     format: GM_getValue('subFormat', 'txt'),
     placement: GM_getValue('subPlacement', 'likes'),
@@ -24,9 +38,7 @@ export const config = {
     sbCategories: readSbCategories(),
     copyOnClick: GM_getValue('copyOnClick', false),
     multiSelect: GM_getValue('multiSelect', false),
-    cleanAnnotations: GM_getValue('cleanAnnotations', false),
-    customFilter: GM_getValue('customFilter', ''),
-    customFilterMode: GM_getValue('customFilterMode', 'match'),
+    filters: readFilters(),
     expanded: false
 };
 
@@ -60,19 +72,13 @@ export function saveCopyOnClick(value) {
     GM_setValue('copyOnClick', value);
 }
 
-export function saveCleanAnnotations(value) {
-    config.cleanAnnotations = value;
-    GM_setValue('cleanAnnotations', value);
+export function saveFilters(list) {
+    config.filters = list;
+    GM_setValue('filters', JSON.stringify(list));
 }
 
-export function saveCustomFilter(value) {
-    config.customFilter = value;
-    GM_setValue('customFilter', value);
-}
-
-export function saveCustomFilterMode(value) {
-    config.customFilterMode = value;
-    GM_setValue('customFilterMode', value);
+export function resetSettings() {
+    for (const key of STORAGE_KEYS) GM_deleteValue(key);
 }
 
 export function saveMultiSelect(value) {

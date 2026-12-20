@@ -1,5 +1,6 @@
 import { state } from './state.js';
-import { config, saveFormat, savePlacement, saveDevMode, saveSbEnabled, saveSbCategories, saveCopyOnClick, saveCleanAnnotations, saveCustomFilter, saveCustomFilterMode, saveMultiSelect, SB_CATEGORIES } from './settings.js';
+import { config, saveFormat, savePlacement, saveDevMode, saveSbEnabled, saveSbCategories, saveCopyOnClick, saveFilters, resetSettings, saveMultiSelect, SB_CATEGORIES } from './settings.js';
+import { nextFilterId } from './filters.js';
 import { t, locales, languageNames, getLanguage, setLanguage } from './i18n.js';
 import { isShortsPage } from './youtube.js';
 import { processAndDownload, copyToClipboard } from './download.js';
@@ -437,32 +438,93 @@ export function openSettingsModal() {
     // Text cleanup lives next to SponsorBlock: both decide what content ends
     // up in the output, but this one edits the text, not the timeline.
     const textCard = card(t('settings.sectionText'), 'filter');
+    textCard.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 0 0 6px;`, t('settings.cleanHint')));
 
-    const cleanLine = row();
-    const cleanBox = toggle('yt-sub-cleanann', config.cleanAnnotations);
-    cleanLine.appendChild(cleanBox);
-    cleanLine.appendChild(make('span', 'font-size: 13px;', t('settings.cleanAnnotations')));
-    textCard.appendChild(cleanLine);
+    const filterList = make('div', 'display: flex; flex-direction: column; gap: 8px;');
+    textCard.appendChild(filterList);
 
-    textCard.appendChild(make('div', `font-size: 12px; color: ${c.subtle}; margin: 2px 0 0 24px;`, t('settings.cleanHint')));
+    const saveList = () => saveFilters(config.filters.map(entry => ({ ...entry })));
 
-    const filterInput = make('input', `box-sizing: border-box; width: 100%; margin-top: 8px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 6px 8px; font: 13px Roboto, sans-serif;`);
-    filterInput.id = 'yt-sub-customfilter';
-    filterInput.placeholder = t('settings.customFilterPlaceholder');
-    filterInput.value = config.customFilter;
-    textCard.appendChild(filterInput);
+    const trashButton = (action) => {
+        const node = make('button', `display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 24px; height: 24px; padding: 0; background: none; border: none; border-radius: 6px; cursor: pointer; color: ${c.muted};`);
+        const icon = createIcon('trash', 14);
+        if (icon) node.appendChild(icon);
+        node.onclick = action;
+        return node;
+    };
 
-    const filterMode = make('select', `width: 100%; margin-top: 6px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 8px; padding: 6px 8px; font: 13px Roboto, sans-serif;`);
-    for (const [value, label] of [
-        ['match', t('settings.customFilterMatch')],
-        ['line', t('settings.customFilterLine')]
-    ]) {
-        const option = make('option', '', label);
-        option.value = value;
-        option.selected = config.customFilterMode === value;
-        filterMode.appendChild(option);
-    }
-    textCard.appendChild(filterMode);
+    const renderFilterList = () => {
+        filterList.textContent = '';
+        for (const entry of config.filters) {
+            const box = make('div', `border: 1px solid ${c.border}; border-radius: 8px; padding: 6px 8px;`);
+            const head = row();
+            head.style.gap = '6px';
+            const entryToggle = toggle(null, entry.enabled);
+            entryToggle.onchange = (e) => {
+                entry.enabled = e.target.checked;
+                saveList();
+            };
+            head.appendChild(entryToggle);
+
+            if (entry.kind === 'annotations') {
+                head.appendChild(make('span', 'flex: 1 1 auto; font-size: 13px;', t('settings.cleanAnnotations')));
+            } else {
+                const input = make('input', `flex: 1 1 auto; min-width: 0; box-sizing: border-box; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 6px; padding: 4px 6px; font: 12px Roboto, sans-serif;`);
+                input.placeholder = t('settings.customFilterPlaceholder');
+                input.value = entry.pattern;
+                input.oninput = () => {
+                    entry.pattern = input.value;
+                    let valid = true;
+                    try {
+                        new RegExp(input.value);
+                    } catch {
+                        valid = false;
+                    }
+                    input.style.borderColor = input.value && !valid ? '#f44336' : c.controlBorder;
+                    saveList();
+                };
+                head.appendChild(input);
+            }
+
+            head.appendChild(trashButton(() => {
+                config.filters = config.filters.filter(item => item.id !== entry.id);
+                saveList();
+                renderFilterList();
+            }));
+            box.appendChild(head);
+
+            if (entry.kind === 'regex') {
+                const mode = make('select', `width: 100%; margin-top: 6px; background: ${c.control}; color: ${c.controlText}; border: 1px solid ${c.controlBorder}; border-radius: 6px; padding: 3px 4px; font: 12px Roboto, sans-serif;`);
+                for (const [value, label] of [
+                    ['match', t('settings.customFilterMatch')],
+                    ['line', t('settings.customFilterLine')]
+                ]) {
+                    const option = make('option', '', label);
+                    option.value = value;
+                    option.selected = entry.mode === value;
+                    mode.appendChild(option);
+                }
+                mode.onchange = (e) => {
+                    entry.mode = e.target.value;
+                    saveList();
+                };
+                box.appendChild(mode);
+            }
+            filterList.appendChild(box);
+        }
+    };
+    renderFilterList();
+
+    const addFilterBtn = make('button', `display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; background: none; border: 1px dashed ${c.controlBorder}; color: ${c.controlText}; border-radius: 8px; padding: 5px 10px; font: 500 12.5px Roboto, sans-serif; cursor: pointer;`);
+    const plusIcon = createIcon('plus', 13);
+    if (plusIcon) addFilterBtn.appendChild(plusIcon);
+    addFilterBtn.appendChild(make('span', '', t('settings.addFilter')));
+    addFilterBtn.onclick = () => {
+        config.filters.push({ id: nextFilterId(config.filters), kind: 'regex', pattern: '', mode: 'match', enabled: true });
+        saveList();
+        renderFilterList();
+    };
+    textCard.appendChild(addFilterBtn);
 
     const sbCard = card('SponsorBlock', 'skipForward');
     sbCard.style.gridColumn = '1 / -1';
@@ -500,6 +562,9 @@ export function openSettingsModal() {
     diagnostics.appendChild(actionButton('yt-sub-copy', t('settings.copyDiagnostics'), 'clipboard'));
     diagnostics.appendChild(actionButton('yt-sub-report', t('settings.reportIssue'), 'bug', true));
     diagnostics.appendChild(actionButton('yt-sub-idea', t('settings.suggestIdea'), 'lightbulb', true));
+    const resetBtn = actionButton('yt-sub-reset', t('settings.resetAll'), 'trash');
+    resetBtn.style.color = '#f44336';
+    diagnostics.appendChild(resetBtn);
     diagCard.appendChild(diagnostics);
 
     // Two columns keep the modal squarish as the settings grow; the wide
@@ -536,16 +601,6 @@ export function openSettingsModal() {
 
     copyBox.onchange = (e) => saveCopyOnClick(e.target.checked);
 
-    cleanBox.onchange = (e) => saveCleanAnnotations(e.target.checked);
-
-    filterInput.oninput = (e) => {
-        let valid = true;
-        try { new RegExp(e.target.value); } catch { valid = false; }
-        filterInput.style.borderColor = valid ? c.controlBorder : '#f44336';
-    };
-    filterInput.onchange = (e) => saveCustomFilter(e.target.value);
-    filterMode.onchange = (e) => saveCustomFilterMode(e.target.value);
-
     multiBox.onchange = (e) => {
         saveMultiSelect(e.target.checked);
         // The panel shows the selection UI only in this mode.
@@ -580,5 +635,11 @@ export function openSettingsModal() {
 
     document.getElementById('yt-sub-idea').onclick = () => {
         window.open(IDEA_URL, '_blank', 'noopener');
+    };
+
+    document.getElementById('yt-sub-reset').onclick = () => {
+        if (!confirm(t('settings.resetAllConfirm'))) return;
+        resetSettings();
+        location.reload();
     };
 }

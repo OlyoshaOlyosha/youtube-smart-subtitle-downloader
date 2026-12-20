@@ -27,7 +27,7 @@ Funciona em vídeos normais e em Shorts.
 - Modo copiar opcional: o clique em um idioma copia as legendas para a área de transferência em vez de baixar um arquivo
 - Filtro opcional do [SponsorBlock](https://sponsor.ajay.app/): pula patrocínios, intro, outro e outros trechos ao baixar legendas nativas (desativado por padrão, categorias selecionáveis)
 - Seleção múltipla opcional: marque várias faixas e baixe ou copie todas de uma vez
-- Limpeza opcional de anotações de som como [música] ou (aplausos) nas legendas baixadas
+- Limpeza opcional do texto nas configurações: uma lista de filtros para anotações como [música] ou (aplausos) e seus próprios filtros regex
 
 ## Instalação
 

@@ -27,7 +27,7 @@ Fonctionne sur les vidéos classiques et sur les Shorts.
 - Mode copie optionnel : un clic sur une langue copie les sous-titres dans le presse-papiers au lieu de télécharger un fichier
 - Filtre [SponsorBlock](https://sponsor.ajay.app/) optionnel : sauter les segments sponsor, intro, outro et autres lors du téléchargement des sous-titres natifs (désactivé par défaut, catégories au choix)
 - Sélection multiple facultative : cochez plusieurs pistes et téléchargez-les ou copiez-les d'un coup
-- Nettoyage facultatif des annotations sonores comme [musique] ou (applaudissements) dans les sous-titres téléchargés
+- Nettoyage facultatif du texte dans les réglages : une liste de filtres pour les annotations comme [musique] ou (applaudissements) et vos propres filtres regex
 
 ## Installation
 

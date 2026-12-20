@@ -2,7 +2,8 @@ import { config } from './settings.js';
 import { t } from './i18n.js';
 import { getTimedTextUrl, getTimedTextRequest, getTimedTextVideoIds, extractPot, getOriginalCreateObjectURL } from './intercept.js';
 import { getCurrentVideoId, getPlayerElement } from './youtube.js';
-import { parseJSON3, parseXML, parseVTT, cleanToTXT, linesToTXT, linesToSRT, stripAnnotations, applyRegexFilter } from './parsers.js';
+import { parseJSON3, parseXML, parseVTT, cleanToTXT, linesToTXT, linesToSRT } from './parsers.js';
+import { filtersActive, applyFilters } from './filters.js';
 import { showToast } from './toast.js';
 import { logLine, logWarn, logError } from './diagnostics.js';
 import { fetchSegments, filterLines } from './sponsorblock.js';
@@ -63,19 +64,13 @@ export const copyToClipboard = async (text) => {
     }
 };
 
-// With the annotation cleanup on, bracketed sounds are stripped per line and
-// lines that become empty are dropped (an SRT block with no text is invalid).
-// The custom regex filter runs after it, on the same per-line text.
-const cleaningActive = () => config.cleanAnnotations || config.customFilter;
-const cleanLine = (text) => {
-    let result = config.cleanAnnotations ? stripAnnotations(text) : text;
-    if (config.customFilter) result = applyRegexFilter(result, config.customFilter, config.customFilterMode);
-    return result.trim();
-};
-const cleanLines = (lines) => cleaningActive()
+// Text cleanup runs per line through the configured filter list and drops
+// lines that become empty (an SRT block with no text is invalid).
+const cleanLine = (text) => applyFilters(text, config.filters).trim();
+const cleanLines = (lines) => filtersActive(config.filters)
     ? lines.map(line => ({ ...line, text: cleanLine(line.text) })).filter(line => line.text)
     : lines;
-const cleanText = (text) => cleaningActive()
+const cleanText = (text) => filtersActive(config.filters)
     ? text.split('\n').map(cleanLine).filter(Boolean).join('\n')
     : text;
 
@@ -100,7 +95,7 @@ export function buildCaptionText(captionObj, text, type, segments = []) {
         if (typeof captionObj.data === 'object' && captionObj.data.subtitles) {
             // VOT format
             const parsed = captionObj.data.subtitles
-                .map(p => ({ text: cleaningActive() ? cleanLine(p.text) : p.text }))
+                .map(p => ({ text: cleanLine(p.text) }))
                 .filter(p => p.text);
             if (config.format === 'txt') return parsed.map(p => p.text).join('\n');
             return parsed.map((p, i) => `${i + 1}\n00:00:00,000 --> 00:00:05,000\n${p.text}`).join('\n\n');

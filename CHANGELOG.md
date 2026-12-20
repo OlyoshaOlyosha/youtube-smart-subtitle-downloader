@@ -6,8 +6,18 @@ All notable changes to this project are documented here.
 
 ### Added
 
-- Optional cleanup of sound annotations like `[music]`, `(applause)` or `♪ … ♪` in the downloaded subtitles (a switch in the settings).
-- A custom regex filter for the output text - remove the match or whole matching lines - with a hint under the cleanup switch.
+- Text cleanup in the settings: a list of filters, each can be switched off or deleted. It starts with one built-in filter for sound annotations like `[music]`, `(applause)` or `♪ … ♪`; add your own regex filters, either removing just the match or whole matching lines.
+- Reset all settings to defaults from the diagnostics card (with a confirmation).
+- Filter icons and a trash button for every filter row.
+
+### Changed
+
+- The settings modal is wider and laid out in two columns; text cleanup has its own card next to SponsorBlock.
+- The SponsorBlock hint says that only caption tracks with timings (native YouTube captions) can be filtered.
+
+### Fixed
+
+- The old single-filter settings are migrated into the filter list, so nothing is lost on update.
 
 ## [1.6.0] - 2026-12-20
 
